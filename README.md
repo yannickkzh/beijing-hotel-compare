@@ -1,3 +1,12 @@
+---
+title: Beijing Hotel Rate Parity Dashboard
+emoji: 🏨
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+app_port: 8000
+---
+
 # Beijing Hotel Distribution & Rate Parity Intelligence Dashboard
 **北京酒店多渠道定价与收益分析平台（独立作品集项目 / Independent Academic Portfolio Project）**
 
