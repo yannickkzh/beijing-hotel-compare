@@ -7,6 +7,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.database import (
+    get_analytics_summary,
     get_districts,
     get_filter_options,
     get_hotel_by_id,
@@ -51,6 +52,12 @@ async def list_filters():
     return get_filter_options()
 
 
+@app.get("/api/analytics")
+async def analytics_summary():
+    """作品集看板统计接口：北京酒店分销规模、区域分布、星级结构与渠道胜率。"""
+    return get_analytics_summary()
+
+
 @app.get("/api/hotels/suggest", response_model=HotelSuggestResponse)
 async def hotel_suggestions(
     q: str = Query("", max_length=100, description="搜索联想关键词"),
@@ -63,10 +70,19 @@ async def hotel_suggestions(
 @app.get("/api/hotels")
 async def list_hotels(
     q: str = Query("", description="酒店名称或地址关键词"),
-    district: str = Query("", description="北京商圈/行政区筛选"),
+    district: str = Query("", description="北京行政区筛选"),
+    subway_line: str = Query("", description="北京地铁线路筛选"),
+    subway_station: str = Query("", description="北京具体地铁站筛选"),
+    min_rating: Optional[float] = Query(None, ge=0, le=5, description="最低用户评分"),
     brand: str = Query("", description="酒店品牌筛选"),
     star_tier: str = Query("", description="星级档次筛选"),
     price_tier: str = Query("", description="价格区间筛选"),
+    anchor: str = Query("tiananmen", description="距离参考地标ID"),
+    max_distance_km: Optional[float] = Query(None, gt=0, description="最大距离（公里）"),
+    sort: str = Query("recommended", description="排序：recommended/price_asc/price_desc/distance_asc/rating_desc"),
+    live_only: bool = Query(False, description="仅看已绑定实时比价源的门店"),
+    checkin: str = Query("", description="入住日期 YYYY-MM-DD（用于匹配对应日期快照）"),
+    checkout: str = Query("", description="离店日期 YYYY-MM-DD（用于匹配对应日期快照）"),
     limit: int = Query(100, ge=1, le=200, description="每页返回酒店数量"),
     offset: int = Query(0, ge=0, description="分页偏移量"),
 ):
@@ -76,6 +92,15 @@ async def list_hotels(
         brand=brand,
         star_tier=star_tier,
         price_tier=price_tier,
+        subway_line=subway_line,
+        subway_station=subway_station,
+        min_rating=min_rating,
+        anchor=anchor,
+        max_distance_km=max_distance_km,
+        sort=sort,
+        live_only=live_only,
+        checkin=checkin,
+        checkout=checkout,
         limit=limit,
         offset=offset,
     )
@@ -84,6 +109,9 @@ async def list_hotels(
         "returned": len(hotels),
         "limit": limit,
         "offset": offset,
+        "anchor": anchor,
+        "subway_station": subway_station,
+        "sort": sort,
         "hotels": hotels,
     }
 

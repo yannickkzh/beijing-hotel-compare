@@ -263,7 +263,7 @@ def test_api_endpoints():
         default_data = r_default.json()
         assert default_data["checkin"] == today.isoformat()
         assert default_data["checkout"] == (today + timedelta(days=1)).isoformat()
-        assert len(default_data["platform_statuses"]) == 3
+        assert len(default_data["platform_statuses"]) == 4
         for st in default_data["platform_statuses"]:
             _assert_valid_booking_url(st["booking_url"])
 
@@ -272,7 +272,7 @@ def test_api_endpoints():
         assert r_cmp1.status_code == 200
         data1 = r_cmp1.json()
         assert data1["cache_hit"] is False
-        assert len(data1["platform_statuses"]) == 3
+        assert len(data1["platform_statuses"]) == 4
         for st in data1["platform_statuses"]:
             _assert_valid_booking_url(st["booking_url"])
 

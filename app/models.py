@@ -4,9 +4,10 @@ from enum import Enum
 
 
 class Platform(str, Enum):
-    CTRIP = "ctrip"      # 携程
-    MEITUAN = "meituan"  # 美团
-    FLIGGY = "fliggy"    # 飞猪
+    BOOKING = "booking"              # Booking.com
+    TRIP_COM = "trip_com"            # Trip.com（携程海外版）
+    AGODA = "agoda"                  # Agoda
+    GOOGLE_HOTELS = "google_hotels"  # Google Hotels 国际聚合
 
 
 class BedType(str, Enum):
@@ -34,6 +35,7 @@ class PlatformStatus(str, Enum):
 class HotelBase(BaseModel):
     id: int
     name: str
+    name_en: str = ""
     district: str          # 所属商圈/行政区，如 国贸/CBD、王府井、三里屯
     address: str
     star_rating: float     # 星级/评分
@@ -43,6 +45,12 @@ class HotelBase(BaseModel):
     star_tier: str = "舒适中端"
     price_tier: str = "¥300-600"
     est_price: int = 450
+    distance_km: Optional[float] = None
+    nearest_subway: Optional[str] = None
+    subway_lines: List[str] = Field(default_factory=list)
+    cached_lowest_price: Optional[float] = None
+    price_source: str = "参考档位价"
+    price_updated_label: Optional[str] = None
     ctrip_id: Optional[str] = None
     meituan_id: Optional[str] = None
     fliggy_id: Optional[str] = None
@@ -112,6 +120,12 @@ class HotelCompareResponse(BaseModel):
     platform_statuses: List[PlatformFetchResult] = Field(default_factory=list)
     has_live_quotes: bool = False
     partial_failure: bool = False
+    # Rate Parity（价格一致性）收益管理诊断字段
+    parity_status: str = "no_data"
+    parity_label: str = "暂无多渠道报价"
+    parity_label_en: str = "Insufficient multi-channel data"
+    disparity_amount: float = 0.0
+    disparity_pct: float = 0.0
 
 
 class HotelSuggestion(BaseModel):
