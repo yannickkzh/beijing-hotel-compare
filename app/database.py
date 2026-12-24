@@ -64,48 +64,51 @@ def get_connection() -> sqlite3.Connection:
 
 
 def init_db() -> None:
-    """初始化北京酒店基准库表结构"""
-    conn = get_connection()
-    cur = conn.cursor()
-    cur.execute(
-        """
-        CREATE TABLE IF NOT EXISTS hotels (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            name TEXT NOT NULL,
-            name_en TEXT DEFAULT '',
-            district TEXT NOT NULL,
-            address TEXT NOT NULL,
-            star_rating REAL NOT NULL,
-            latitude REAL NOT NULL,
-            longitude REAL NOT NULL,
-            ctrip_id TEXT,
-            meituan_id TEXT,
-            fliggy_id TEXT
+    """初始化北京酒店基准库表结构（兼容 Vercel 等只读 Serverless 文件系统）"""
+    try:
+        conn = get_connection()
+        cur = conn.cursor()
+        cur.execute(
+            """
+            CREATE TABLE IF NOT EXISTS hotels (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                name TEXT NOT NULL,
+                name_en TEXT DEFAULT '',
+                district TEXT NOT NULL,
+                address TEXT NOT NULL,
+                star_rating REAL NOT NULL,
+                latitude REAL NOT NULL,
+                longitude REAL NOT NULL,
+                ctrip_id TEXT,
+                meituan_id TEXT,
+                fliggy_id TEXT
+            )
+            """
         )
-        """
-    )
-    # 兼容已有数据库：自动补充 name_en 列
-    cur.execute("PRAGMA table_info(hotels)")
-    cols = {r[1] for r in cur.fetchall()}
-    if "name_en" not in cols:
-        cur.execute("ALTER TABLE hotels ADD COLUMN name_en TEXT DEFAULT ''")
+        # 兼容已有数据库：自动补充 name_en 列
+        cur.execute("PRAGMA table_info(hotels)")
+        cols = {r[1] for r in cur.fetchall()}
+        if "name_en" not in cols:
+            cur.execute("ALTER TABLE hotels ADD COLUMN name_en TEXT DEFAULT ''")
 
-    # 按 (hotel_id, checkin, checkout) 隔离价格快照，防止不同日期串价
-    cur.execute(
-        """
-        CREATE TABLE IF NOT EXISTS price_snapshots_v2 (
-            hotel_id INTEGER NOT NULL,
-            checkin TEXT NOT NULL,
-            checkout TEXT NOT NULL,
-            lowest_price REAL NOT NULL,
-            source TEXT NOT NULL,
-            updated_at REAL NOT NULL,
-            PRIMARY KEY (hotel_id, checkin, checkout)
+        # 按 (hotel_id, checkin, checkout) 隔离价格快照，防止不同日期串价
+        cur.execute(
+            """
+            CREATE TABLE IF NOT EXISTS price_snapshots_v2 (
+                hotel_id INTEGER NOT NULL,
+                checkin TEXT NOT NULL,
+                checkout TEXT NOT NULL,
+                lowest_price REAL NOT NULL,
+                source TEXT NOT NULL,
+                updated_at REAL NOT NULL,
+                PRIMARY KEY (hotel_id, checkin, checkout)
+            )
+            """
         )
-        """
-    )
-    conn.commit()
-    conn.close()
+        conn.commit()
+        conn.close()
+    except sqlite3.OperationalError:
+        pass
 
 
 def _format_updated_label(ts: float) -> str:
@@ -128,22 +131,25 @@ def save_price_snapshot(
 ) -> None:
     if not checkin or not checkout:
         return
-    conn = get_connection()
     try:
-        conn.execute(
-            """
-            INSERT INTO price_snapshots_v2 (hotel_id, checkin, checkout, lowest_price, source, updated_at)
-            VALUES (?, ?, ?, ?, ?, ?)
-            ON CONFLICT(hotel_id, checkin, checkout) DO UPDATE SET
-                lowest_price = excluded.lowest_price,
-                source = excluded.source,
-                updated_at = excluded.updated_at
-            """,
-            (hotel_id, checkin, checkout, float(lowest_price), source, time.time()),
-        )
-        conn.commit()
-    finally:
-        conn.close()
+        conn = get_connection()
+        try:
+            conn.execute(
+                """
+                INSERT INTO price_snapshots_v2 (hotel_id, checkin, checkout, lowest_price, source, updated_at)
+                VALUES (?, ?, ?, ?, ?, ?)
+                ON CONFLICT(hotel_id, checkin, checkout) DO UPDATE SET
+                    lowest_price = excluded.lowest_price,
+                    source = excluded.source,
+                    updated_at = excluded.updated_at
+                """,
+                (hotel_id, checkin, checkout, float(lowest_price), source, time.time()),
+            )
+            conn.commit()
+        finally:
+            conn.close()
+    except sqlite3.OperationalError:
+        pass
 
 
 def _load_snapshots_map(
