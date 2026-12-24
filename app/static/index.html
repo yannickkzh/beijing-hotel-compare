@@ -1,0 +1,2019 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
+  <title>京住比价 · 北京酒店全网底价搜索</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --primary: #ff385c;
+      --primary-dark: #e11d48;
+      --primary-soft: #fff1f3;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --blue: #0284c7;
+      --blue-soft: #f0f9ff;
+      --indigo: #4f46e5;
+      --indigo-soft: #eef2ff;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --radius: 12px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.12), 0 4px 10px -4px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.14);
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-tag {
+      background: var(--primary);
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .header-sub {
+      font-size: 13px;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 20px auto;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 360px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+
+    /* Search & Autocomplete */
+    .search-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .search-wrap-outer {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--muted);
+      pointer-events: none;
+      flex-shrink: 0;
+    }
+
+    #searchInput {
+      width: 100%;
+      min-width: 0;
+      padding: 10px 36px 10px 36px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 14px;
+      transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+    }
+
+    #searchInput:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(255, 56, 92, 0.12);
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border: none;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: var(--text-secondary);
+      font-size: 15px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .search-clear-btn[hidden] {
+      display: none;
+    }
+
+    .search-clear-btn:hover {
+      background: #cbd5e1;
+      color: var(--text);
+    }
+
+    .suggest-dropdown {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 6px);
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: var(--shadow-md);
+      z-index: 60;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .suggest-dropdown[hidden] {
+      display: none;
+    }
+
+    .suggest-header {
+      padding: 8px 12px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .suggest-item {
+      padding: 10px 12px;
+      cursor: pointer;
+      border-bottom: 1px solid #f1f5f9;
+      transition: background-color 0.12s;
+    }
+
+    .suggest-item:last-child {
+      border-bottom: none;
+    }
+
+    .suggest-item:hover,
+    .suggest-item.is-active {
+      background: var(--primary-soft);
+    }
+
+    .suggest-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .suggest-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    mark.suggest-hl {
+      background: #ffe4e6;
+      color: var(--primary-dark);
+      padding: 0 2px;
+      border-radius: 3px;
+      font-weight: 700;
+    }
+
+    .suggest-price {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .suggest-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .suggest-empty {
+      padding: 16px 12px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Controls & Dates */
+    input, select, button {
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .field-select,
+    .date-input {
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .field-select:focus,
+    .date-input:focus {
+      border-color: var(--primary);
+    }
+
+    .date-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 8px;
+    }
+
+    .date-field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .date-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .inline-banner {
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .inline-banner[hidden] {
+      display: none;
+    }
+
+    .banner-error {
+      background: var(--red-soft);
+      border: 1px solid #fecaca;
+      color: #991b1b;
+    }
+
+    .banner-warn {
+      background: var(--amber-soft);
+      border: 1px solid #fde68a;
+      color: #92400e;
+    }
+
+    .banner-info {
+      background: var(--blue-soft);
+      border: 1px solid #bae6fd;
+      color: #075985;
+    }
+
+    /* Sidebar List */
+    .list-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 2px;
+      margin-bottom: 8px;
+      border-top: 1px solid #f1f5f9;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .text-btn {
+      background: none;
+      border: none;
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .text-btn:hover {
+      background: var(--primary-soft);
+    }
+
+    .hotel-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 620px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .hotel-item {
+      padding: 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s, background-color 0.15s, transform 0.1s;
+      min-width: 0;
+      background: #fff;
+    }
+
+    .hotel-item:hover {
+      border-color: #fda4af;
+      background: #fffafa;
+    }
+
+    .hotel-item.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .hotel-name {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text);
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+
+    .hotel-addr {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 6px;
+    }
+
+    .hotel-meta {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.35;
+      max-width: 100%;
+    }
+
+    .badge-district { background: #e0f2fe; color: #0369a1; }
+    .badge-brand { background: #f1f5f9; color: #334155; }
+    .badge-star { background: #fef3c7; color: #92400e; }
+    .badge-ref-price { background: #f3e8ff; color: #6b21a8; }
+    .badge-lowest { background: var(--primary); color: #fff; }
+    .badge-save { background: var(--green-soft); color: #065f46; border: 1px solid #a7f3d0; }
+    .badge-member { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+    .badge-hot { background: var(--primary-soft); color: var(--primary-dark); }
+
+    .load-more-btn {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .load-more-btn:hover:not(:disabled) {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+
+    .load-more-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* Comparison Panel */
+    .compare-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .compare-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+
+    .compare-subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .cache-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 14px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .cache-info {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .refresh-btn {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .refresh-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+    }
+
+    .refresh-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* 3-Platform Live Status Matrix */
+    .platform-matrix {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .platform-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .platform-card.is-live {
+      border-color: #a7f3d0;
+      background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%);
+    }
+
+    .platform-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .platform-brand {
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .platform-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot-ctrip { background: #2563eb; }
+    .dot-meituan { background: #eab308; }
+    .dot-fliggy { background: #f97316; }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pill-live { background: var(--green-soft); color: #065f46; }
+    .pill-rate_limited { background: var(--amber-soft); color: #92400e; }
+    .pill-auth_required { background: var(--indigo-soft); color: #3730a3; }
+    .pill-timeout { background: var(--red-soft); color: #991b1b; }
+    .pill-no_room { background: #f1f5f9; color: #475569; }
+    .pill-error { background: var(--red-soft); color: #991b1b; }
+
+    .platform-price-main {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      line-height: 1.2;
+    }
+
+    .platform-desc {
+      font-size: 12px;
+      color: var(--muted);
+      word-break: break-word;
+    }
+
+    .platform-meta {
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    .platform-go-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--text);
+      color: #fff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      transition: background-color 0.15s;
+    }
+
+    .platform-go-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Room Filters */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0;
+      align-items: center;
+    }
+
+    .filter-btn {
+      background: #f1f5f9;
+      border: 1px solid transparent;
+      cursor: pointer;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: all 0.15s;
+    }
+
+    .filter-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .filter-btn.active {
+      background: var(--text);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* Comparison Group Cards */
+    .group-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+      background: #fff;
+      min-width: 0;
+    }
+
+    .group-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .group-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .group-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    .group-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .attr-tag {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 1px 7px;
+      border-radius: 4px;
+      font-size: 11px;
+    }
+
+    .group-price-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .quote-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 11px 12px;
+      border-radius: 9px;
+      margin-top: 8px;
+      background: #f8fafc;
+      border: 1px solid #f1f5f9;
+      min-width: 0;
+    }
+
+    .quote-row.is-best {
+      background: var(--primary-soft);
+      border-color: #fecdd3;
+    }
+
+    .quote-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+      flex: 1 1 220px;
+    }
+
+    .quote-title-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .platform-name {
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .raw-room-name {
+      font-size: 13px;
+      color: var(--text-secondary);
+      word-break: break-word;
+    }
+
+    .quote-provenance {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .price-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      margin-left: auto;
+    }
+
+    .price-col {
+      text-align: right;
+    }
+
+    .price {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      line-height: 1.1;
+    }
+
+    .original-price {
+      font-size: 11px;
+      color: #94a3b8;
+      text-decoration: line-through;
+    }
+
+    .go-btn {
+      background: var(--text);
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 13px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .go-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Empty & Error States */
+    .empty {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .primary-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .primary-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .secondary-btn {
+      background: #f1f5f9;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Loading Skeletons */
+    @keyframes shimmer {
+      0% { background-position: -400px 0; }
+      100% { background-position: 400px 0; }
+    }
+
+    .skeleton-line,
+    .skeleton-box {
+      background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+      background-size: 800px 100%;
+      animation: shimmer 1.3s infinite linear;
+      border-radius: 6px;
+    }
+
+    .skeleton-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .skeleton-line {
+      height: 14px;
+      width: 100%;
+    }
+
+    .skeleton-line.short { width: 45%; }
+    .skeleton-line.mid { width: 72%; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .container {
+        grid-template-columns: minmax(0, 1fr);
+        margin: 12px auto;
+        padding: 0 12px;
+        gap: 14px;
+      }
+
+      .hotel-list {
+        max-height: 360px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      header {
+        padding: 12px 14px;
+      }
+
+      .logo {
+        font-size: 18px;
+      }
+
+      .panel {
+        padding: 12px;
+      }
+
+      .platform-matrix {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .compare-title {
+        font-size: 18px;
+      }
+
+      .price-box {
+        width: 100%;
+        justify-content: space-between;
+        padding-top: 4px;
+        border-top: 1px dashed #e2e8f0;
+      }
+
+      .price-col {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        京住比价
+        <span class="logo-tag">实时全网比价</span>
+      </div>
+      <div class="header-sub">
+        <span>北京 4,700+ 酒店 · 携程 / 美团 / 飞猪 跨平台同房型透明对比</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <aside class="panel" aria-label="酒店搜索与筛选">
+      <div class="search-box">
+        <div class="search-wrap-outer">
+          <div class="search-input-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              id="searchInput"
+              type="text"
+              autocomplete="off"
+              aria-label="搜索北京酒店名称、商圈或品牌"
+              aria-autocomplete="list"
+              aria-controls="suggestDropdown"
+              placeholder="搜索北京酒店名/地址/品牌（如：国贸、全季）"
+            />
+            <button id="clearSearchBtn" type="button" class="search-clear-btn" aria-label="清空搜索" hidden>×</button>
+          </div>
+          <div id="suggestDropdown" class="suggest-dropdown" role="listbox" hidden></div>
+        </div>
+
+        <div class="date-row">
+          <select id="districtSelect" class="field-select" aria-label="所属区域"><option value="">全部区域</option></select>
+          <select id="brandSelect" class="field-select" aria-label="酒店品牌"><option value="">全部品牌</option></select>
+        </div>
+        <div class="date-row">
+          <select id="starSelect" class="field-select" aria-label="星级档次"><option value="">全部星级</option></select>
+          <select id="priceSelect" class="field-select" aria-label="参考价格档位"><option value="">全部参考档位</option></select>
+        </div>
+        <div class="date-row">
+          <div class="date-field">
+            <label class="date-label" for="checkinInput">入住日期 (北京时间)</label>
+            <input id="checkinInput" class="date-input" type="date" />
+          </div>
+          <div class="date-field">
+            <label class="date-label" for="checkoutInput">离店日期 (北京时间)</label>
+            <input id="checkoutInput" class="date-input" type="date" />
+          </div>
+        </div>
+        <div id="dateErrorBanner" class="inline-banner banner-error" role="alert" hidden></div>
+        <div id="sidebarErrorBanner" class="inline-banner banner-warn" role="status" hidden></div>
+      </div>
+
+      <div class="list-toolbar">
+        <span id="hotelCountSummary">正在加载北京酒店库...</span>
+        <button id="resetAllBtn" type="button" class="text-btn" hidden>重置筛选</button>
+      </div>
+
+      <div id="hotelList" class="hotel-list"></div>
+      <button id="loadMoreBtn" type="button" class="load-more-btn" hidden>加载更多酒店</button>
+    </aside>
+
+    <main class="panel" id="comparePanel" aria-live="polite">
+      <div class="empty">
+        <div>请在左侧搜索或选择一家北京酒店，查看携程、美团、飞猪实时比价与官方核价入口</div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const PLATFORM_LABELS = { ctrip: "携程", meituan: "美团", fliggy: "飞猪" };
+    const STATUS_LABELS = {
+      live: "实时有房",
+      rate_limited: "反爬风控受限",
+      auth_required: "需登录查看",
+      timeout: "请求超时",
+      no_room: "暂无可售房型",
+      error: "获取异常"
+    };
+    const PAGE_SIZE = 50;
+
+    let selectedHotelId = null;
+    let currentFilter = { bed_type: "", min_breakfast: 0, free_cancel_only: false };
+    let loadedHotels = [];
+    let totalHotels = 0;
+    let currentOffset = 0;
+    let currentSuggestions = [];
+    let activeSuggestIndex = -1;
+    let lastCompareResponse = null;
+
+    let hotelsDebounceTimer = null;
+    let suggestDebounceTimer = null;
+    let hotelsAbortController = null;
+    let suggestAbortController = null;
+    let compareAbortController = null;
+
+    const searchInputEl = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const suggestDropdownEl = document.getElementById("suggestDropdown");
+    const districtSelectEl = document.getElementById("districtSelect");
+    const brandSelectEl = document.getElementById("brandSelect");
+    const starSelectEl = document.getElementById("starSelect");
+    const priceSelectEl = document.getElementById("priceSelect");
+    const checkinInputEl = document.getElementById("checkinInput");
+    const checkoutInputEl = document.getElementById("checkoutInput");
+    const dateErrorBannerEl = document.getElementById("dateErrorBanner");
+    const sidebarErrorBannerEl = document.getElementById("sidebarErrorBanner");
+    const hotelCountSummaryEl = document.getElementById("hotelCountSummary");
+    const resetAllBtn = document.getElementById("resetAllBtn");
+    const hotelListEl = document.getElementById("hotelList");
+    const loadMoreBtn = document.getElementById("loadMoreBtn");
+    const comparePanelEl = document.getElementById("comparePanel");
+
+    function escapeHtml(val) {
+      if (val === null || val === undefined) return "";
+      return String(val)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function safeUrl(url) {
+      if (typeof url !== "string") return "#";
+      const trimmed = url.trim();
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      return "#";
+    }
+
+    function getBeijingDateStr(offsetDays = 0) {
+      const bjMs = Date.now() + 8 * 3600 * 1000 + offsetDays * 86400 * 1000;
+      const d = new Date(bjMs);
+      const y = d.getUTCFullYear();
+      const m = String(d.getUTCMonth() + 1).padStart(2, "0");
+      const day = String(d.getUTCDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function isValidYmd(str) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(str)) return false;
+      const [y, m, d] = str.split("-").map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d));
+      return (
+        dt.getUTCFullYear() === y &&
+        dt.getUTCMonth() === m - 1 &&
+        dt.getUTCDate() === d
+      );
+    }
+
+    function parseUtcDayMs(str) {
+      const [y, m, d] = str.split("-").map(Number);
+      return Date.UTC(y, m - 1, d);
+    }
+
+    function validateDates(checkin, checkout) {
+      if (!isValidYmd(checkin) || !isValidYmd(checkout)) {
+        return { valid: false, message: "日期格式无效，请选择有效的入住与离店日期（YYYY-MM-DD）。" };
+      }
+      const todayStr = getBeijingDateStr(0);
+      if (checkin < todayStr) {
+        return { valid: false, message: `入住日期不能早于今天（当前北京时间 ${todayStr}）。` };
+      }
+      if (checkout <= checkin) {
+        return { valid: false, message: "离店日期必须晚于入住日期，请重新选择日期。" };
+      }
+      const nights = Math.round((parseUtcDayMs(checkout) - parseUtcDayMs(checkin)) / 86400000);
+      if (nights > 30) {
+        return { valid: false, message: "单次比价最多支持连续入住 30 晚，请缩短入离间隔。" };
+      }
+      return { valid: true, nights };
+    }
+
+    function initDefaultDates() {
+      const today = getBeijingDateStr(0);
+      const tomorrow = getBeijingDateStr(1);
+      checkinInputEl.value = today;
+      checkinInputEl.min = today;
+      checkoutInputEl.value = tomorrow;
+      checkoutInputEl.min = tomorrow;
+    }
+
+    async function parseErrorDetail(res, fallback) {
+      try {
+        const data = await res.json();
+        if (data && typeof data.detail === "string" && data.detail.trim()) {
+          return data.detail.trim();
+        }
+        if (data && typeof data.message === "string" && data.message.trim()) {
+          return data.message.trim();
+        }
+      } catch (_) {
+        // Ignore JSON parse error on non-JSON error responses
+      }
+      return fallback;
+    }
+
+    function formatIsoTime(isoStr) {
+      if (!isoStr) return "";
+      const dt = new Date(isoStr);
+      if (Number.isNaN(dt.getTime())) return String(isoStr);
+      const hh = String(dt.getHours()).padStart(2, "0");
+      const mm = String(dt.getMinutes()).padStart(2, "0");
+      const ss = String(dt.getSeconds()).padStart(2, "0");
+      return `${hh}:${mm}:${ss}`;
+    }
+
+    function updateClearAndResetButtons() {
+      clearSearchBtn.hidden = searchInputEl.value.length === 0;
+      const hasAnyFilter = Boolean(
+        searchInputEl.value.trim() ||
+        districtSelectEl.value ||
+        brandSelectEl.value ||
+        starSelectEl.value ||
+        priceSelectEl.value
+      );
+      resetAllBtn.hidden = !hasAnyFilter;
+    }
+
+    function resetAllSearchAndFilters() {
+      searchInputEl.value = "";
+      districtSelectEl.value = "";
+      brandSelectEl.value = "";
+      starSelectEl.value = "";
+      priceSelectEl.value = "";
+      currentFilter = { bed_type: "", min_breakfast: 0, free_cancel_only: false };
+      selectedHotelId = null;
+      closeSuggestDropdown();
+      updateClearAndResetButtons();
+      loadHotels({ append: false, autoSelectFirst: true });
+    }
+
+    function renderHotelListSkeleton() {
+      hotelListEl.innerHTML = Array.from({ length: 5 }, () => `
+        <div class="skeleton-card" aria-hidden="true">
+          <div class="skeleton-line mid"></div>
+          <div class="skeleton-line"></div>
+          <div class="skeleton-line short"></div>
+        </div>
+      `).join("");
+    }
+
+    function renderCompareSkeleton(hotelName) {
+      const titleText = hotelName ? escapeHtml(hotelName) : "正在加载酒店比价";
+      comparePanelEl.innerHTML = `
+        <div class="compare-head">
+          <div>
+            <h2 class="compare-title">${titleText}</h2>
+            <div class="compare-subtitle">正在并发查询携程、美团、飞猪实时房态与官方核价入口...</div>
+          </div>
+        </div>
+        <div class="platform-matrix" aria-hidden="true">
+          ${[1, 2, 3].map(() => `
+            <div class="skeleton-card">
+              <div class="skeleton-line short"></div>
+              <div class="skeleton-line mid"></div>
+              <div class="skeleton-line"></div>
+            </div>
+          `).join("")}
+        </div>
+        <div class="skeleton-card" aria-hidden="true" style="margin-bottom:12px;">
+          <div class="skeleton-line mid"></div>
+          <div class="skeleton-line"></div>
+          <div class="skeleton-line"></div>
+        </div>
+        <div class="skeleton-card" aria-hidden="true">
+          <div class="skeleton-line short"></div>
+          <div class="skeleton-line"></div>
+        </div>
+      `;
+    }
+
+    function renderCompareDateError(msg) {
+      dateErrorBannerEl.innerHTML = `<span>${escapeHtml(msg)}</span>`;
+      dateErrorBannerEl.hidden = false;
+      comparePanelEl.innerHTML = `
+        <div class="empty">
+          <div style="font-weight:700;color:#991b1b;">入离日期无效</div>
+          <div>${escapeHtml(msg)}</div>
+          <button type="button" class="secondary-btn" data-action="restore-dates">恢复默认日期（今住明离）</button>
+        </div>
+      `;
+    }
+
+    function renderEmptyComparisonState(reasonHtml) {
+      comparePanelEl.innerHTML = `
+        <div class="empty">
+          ${reasonHtml}
+          <button type="button" class="primary-btn" data-action="reset-all-filters">重置筛选条件</button>
+        </div>
+      `;
+    }
+
+    async function loadFilters() {
+      try {
+        const res = await fetch("/api/filters");
+        if (!res.ok) {
+          const msg = await parseErrorDetail(res, "筛选条件加载失败，请刷新重试。");
+          sidebarErrorBannerEl.textContent = msg;
+          sidebarErrorBannerEl.hidden = false;
+          return;
+        }
+        const data = await res.json();
+        const fill = (sel, items, defaultLabel) => {
+          sel.innerHTML = "";
+          const defOpt = document.createElement("option");
+          defOpt.value = "";
+          defOpt.textContent = defaultLabel;
+          sel.appendChild(defOpt);
+          (Array.isArray(items) ? items : []).forEach(item => {
+            const opt = document.createElement("option");
+            opt.value = item;
+            opt.textContent = item;
+            sel.appendChild(opt);
+          });
+        };
+        fill(districtSelectEl, data.districts, "全部区域");
+        fill(brandSelectEl, data.brands, "全部品牌");
+        fill(starSelectEl, data.star_tiers, "全部星级");
+        fill(priceSelectEl, data.price_tiers, "全部参考档位");
+        sidebarErrorBannerEl.hidden = true;
+      } catch (_) {
+        sidebarErrorBannerEl.textContent = "网络异常，筛选选项暂时无法加载。";
+        sidebarErrorBannerEl.hidden = false;
+      }
+    }
+
+    function highlightMatch(text, query) {
+      const safeText = String(text || "");
+      const q = String(query || "").trim();
+      if (!q) return escapeHtml(safeText);
+      const lowerText = safeText.toLowerCase();
+      const lowerQ = q.toLowerCase();
+      const idx = lowerText.indexOf(lowerQ);
+      if (idx === -1) return escapeHtml(safeText);
+      const before = safeText.slice(0, idx);
+      const match = safeText.slice(idx, idx + q.length);
+      const after = safeText.slice(idx + q.length);
+      return `${escapeHtml(before)}<mark class="suggest-hl">${escapeHtml(match)}</mark>${escapeHtml(after)}`;
+    }
+
+    function closeSuggestDropdown() {
+      suggestDropdownEl.hidden = true;
+      suggestDropdownEl.innerHTML = "";
+      currentSuggestions = [];
+      activeSuggestIndex = -1;
+    }
+
+    function renderSuggestDropdown(suggestions, query) {
+      currentSuggestions = Array.isArray(suggestions) ? suggestions : [];
+      activeSuggestIndex = -1;
+
+      const isHot = !String(query || "").trim();
+      const headerLabel = isHot ? "北京热门搜索推荐" : `匹配到 ${currentSuggestions.length} 条酒店建议`;
+
+      if (currentSuggestions.length === 0) {
+        suggestDropdownEl.innerHTML = `
+          <div class="suggest-header"><span>${escapeHtml(headerLabel)}</span></div>
+          <div class="suggest-empty">未找到“${escapeHtml(query)}”相关北京酒店，请尝试区域或品牌关键词</div>
+        `;
+        suggestDropdownEl.hidden = false;
+        return;
+      }
+
+      const itemsHtml = currentSuggestions.map((s, idx) => {
+        const hotTag = s.match_type === "hot" ? `<span class="badge badge-hot">热门</span>` : "";
+        return `
+          <div class="suggest-item" role="option" data-suggest-idx="${idx}" aria-selected="false">
+            <div class="suggest-top">
+              <div class="suggest-name">${highlightMatch(s.name, query)}</div>
+              <div class="suggest-price">参考 ¥${escapeHtml(String(s.est_price))}</div>
+            </div>
+            <div class="suggest-meta">
+              ${hotTag}
+              <span class="badge badge-district">${escapeHtml(s.district)}</span>
+              <span class="badge badge-brand">${escapeHtml(s.brand)}</span>
+              <span class="badge badge-star">${escapeHtml(s.star_tier)}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      suggestDropdownEl.innerHTML = `
+        <div class="suggest-header">
+          <span>${escapeHtml(headerLabel)}</span>
+          <span>↑↓ 选择 · Enter 确认</span>
+        </div>
+        ${itemsHtml}
+      `;
+      suggestDropdownEl.hidden = false;
+    }
+
+    function setActiveSuggestion(idx) {
+      const items = suggestDropdownEl.querySelectorAll(".suggest-item");
+      items.forEach((el, i) => {
+        const active = i === idx;
+        el.classList.toggle("is-active", active);
+        el.setAttribute("aria-selected", active ? "true" : "false");
+        if (active) {
+          el.scrollIntoView({ block: "nearest" });
+        }
+      });
+      activeSuggestIndex = idx;
+    }
+
+    function selectSuggestion(idx) {
+      const s = currentSuggestions[idx];
+      if (!s) return;
+
+      // Filter Reconciliation: clear conflicting 4-dim filters so selected hotel is always reachable
+      districtSelectEl.value = "";
+      brandSelectEl.value = "";
+      starSelectEl.value = "";
+      priceSelectEl.value = "";
+
+      searchInputEl.value = s.name;
+      selectedHotelId = s.id;
+      closeSuggestDropdown();
+      updateClearAndResetButtons();
+
+      loadHotels({ append: false, autoSelectFirst: false, skipAutoCompare: true });
+      loadComparison(s.id, { hotelNameHint: s.name });
+    }
+
+    async function fetchSuggestions(query) {
+      if (suggestAbortController) {
+        suggestAbortController.abort();
+      }
+      suggestAbortController = new AbortController();
+      const trimmed = String(query || "").trim();
+      const limit = trimmed ? 10 : 8;
+      try {
+        const params = new URLSearchParams({ q: trimmed, limit: String(limit) });
+        const res = await fetch(`/api/hotels/suggest?${params.toString()}`, {
+          signal: suggestAbortController.signal
+        });
+        if (!res.ok) {
+          closeSuggestDropdown();
+          return;
+        }
+        const data = await res.json();
+        renderSuggestDropdown(data.suggestions || [], trimmed);
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+        closeSuggestDropdown();
+      }
+    }
+
+    function scheduleSuggestions(query) {
+      clearTimeout(suggestDebounceTimer);
+      suggestDebounceTimer = setTimeout(() => {
+        fetchSuggestions(query);
+      }, 180);
+    }
+
+    function renderHotelItems() {
+      if (loadedHotels.length === 0) {
+        hotelListEl.innerHTML = `
+          <div class="empty" style="padding:28px 12px;">
+            <div>没有找到符合当前筛选条件的北京酒店</div>
+            <button type="button" class="secondary-btn" data-action="reset-all-filters">重置筛选条件</button>
+          </div>
+        `;
+        loadMoreBtn.hidden = true;
+        return;
+      }
+
+      hotelListEl.innerHTML = loadedHotels.map(h => {
+        const isActive = h.id === selectedHotelId;
+        const ratingText = typeof h.star_rating === "number" ? h.star_rating.toFixed(1) : escapeHtml(String(h.star_rating || ""));
+        return `
+          <div class="hotel-item ${isActive ? "active" : ""}" data-hotel-id="${escapeHtml(String(h.id))}" role="button" tabindex="0">
+            <div class="hotel-name">${escapeHtml(h.name)}</div>
+            <div class="hotel-addr" title="${escapeHtml(h.address)}">${escapeHtml(h.address)}</div>
+            <div class="hotel-meta">
+              <span class="badge badge-district">${escapeHtml(h.district)}</span>
+              <span class="badge badge-brand">${escapeHtml(h.brand)}</span>
+              <span class="badge badge-star">${escapeHtml(h.star_tier)} · ★${escapeHtml(ratingText)}</span>
+              <span class="badge badge-ref-price">参考档位 ${escapeHtml(h.price_tier)}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      if (loadedHotels.length < totalHotels) {
+        const remaining = totalHotels - loadedHotels.length;
+        loadMoreBtn.textContent = `加载更多（已显示 ${loadedHotels.length} / 共 ${totalHotels} 家，还有 ${remaining} 家）`;
+        loadMoreBtn.disabled = false;
+        loadMoreBtn.hidden = false;
+      } else {
+        loadMoreBtn.hidden = true;
+      }
+    }
+
+    async function loadHotels(options = {}) {
+      const {
+        append = false,
+        autoSelectFirst = true,
+        skipAutoCompare = false
+      } = options;
+
+      updateClearAndResetButtons();
+
+      if (hotelsAbortController) {
+        hotelsAbortController.abort();
+      }
+      hotelsAbortController = new AbortController();
+
+      if (!append) {
+        currentOffset = 0;
+        renderHotelListSkeleton();
+        loadMoreBtn.hidden = true;
+      } else {
+        loadMoreBtn.disabled = true;
+        loadMoreBtn.textContent = "正在加载更多酒店...";
+      }
+
+      const q = searchInputEl.value.trim();
+      const district = districtSelectEl.value;
+      const brand = brandSelectEl.value;
+      const star_tier = starSelectEl.value;
+      const price_tier = priceSelectEl.value;
+
+      const params = new URLSearchParams({
+        q,
+        district,
+        brand,
+        star_tier,
+        price_tier,
+        limit: String(PAGE_SIZE),
+        offset: String(currentOffset)
+      });
+
+      try {
+        const res = await fetch(`/api/hotels?${params.toString()}`, {
+          signal: hotelsAbortController.signal
+        });
+        if (!res.ok) {
+          const detail = await parseErrorDetail(res, "酒店列表加载失败，请稍后重试。");
+          hotelCountSummaryEl.textContent = "加载失败";
+          hotelListEl.innerHTML = `
+            <div class="inline-banner banner-error">
+              <span>${escapeHtml(detail)}</span>
+              <button type="button" class="text-btn" data-action="retry-hotels">重试</button>
+            </div>
+          `;
+          loadMoreBtn.hidden = true;
+          return;
+        }
+
+        const data = await res.json();
+        const pageHotels = Array.isArray(data.hotels) ? data.hotels : [];
+        const total = typeof data.total === "number" ? data.total : pageHotels.length;
+        totalHotels = total;
+
+        if (append) {
+          const existingIds = new Set(loadedHotels.map(h => h.id));
+          pageHotels.forEach(h => {
+            if (!existingIds.has(h.id)) loadedHotels.push(h);
+          });
+        } else {
+          loadedHotels = pageHotels;
+        }
+        currentOffset = loadedHotels.length;
+
+        if (totalHotels === 0 || loadedHotels.length === 0) {
+          hotelCountSummaryEl.textContent = "共找到 0 家酒店";
+          selectedHotelId = null;
+          if (compareAbortController) compareAbortController.abort();
+          renderHotelItems();
+          renderEmptyComparisonState(
+            `<div style="font-weight:700;color:var(--text);">未找到符合条件的北京酒店</div><div>请更换关键词或放宽区域/品牌/星级/参考档位筛选。</div>`
+          );
+          return;
+        }
+
+        hotelCountSummaryEl.textContent = `共找到 ${totalHotels} 家酒店（已加载 ${loadedHotels.length} 家）`;
+
+        const selectedInList = loadedHotels.some(h => h.id === selectedHotelId);
+        if (!append && (!selectedInList || !selectedHotelId)) {
+          if (autoSelectFirst) {
+            selectedHotelId = loadedHotels[0].id;
+            renderHotelItems();
+            if (!skipAutoCompare) {
+              loadComparison(selectedHotelId, { hotelNameHint: loadedHotels[0].name });
+            }
+            return;
+          }
+        }
+
+        renderHotelItems();
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+        hotelCountSummaryEl.textContent = "网络异常";
+        hotelListEl.innerHTML = `
+          <div class="inline-banner banner-error">
+            <span>网络请求失败，请检查服务是否正常运行。</span>
+            <button type="button" class="text-btn" data-action="retry-hotels">重试</button>
+          </div>
+        `;
+        loadMoreBtn.hidden = true;
+      }
+    }
+
+    function scheduleLoadHotels() {
+      clearTimeout(hotelsDebounceTimer);
+      hotelsDebounceTimer = setTimeout(() => {
+        loadHotels({ append: false, autoSelectFirst: true });
+      }, 200);
+    }
+
+    function renderPlatformMatrix(data) {
+      const statuses = Array.isArray(data.platform_statuses) ? data.platform_statuses : [];
+      if (statuses.length === 0) return "";
+
+      return `
+        <div class="platform-matrix">
+          ${statuses.map(p => {
+            const label = PLATFORM_LABELS[p.platform] || p.platform_label || p.platform;
+            const statusKey = p.status || "error";
+            const statusLabel = STATUS_LABELS[statusKey] || "状态未知";
+            const isLive = Boolean(p.is_live && p.lowest_price !== null && p.lowest_price !== undefined);
+            const dotClass = `dot-${escapeHtml(p.platform)}`;
+            const pillClass = `pill-${escapeHtml(statusKey)}`;
+            const href = safeUrl(p.booking_url);
+            const fetchedTime = formatIsoTime(p.fetched_at);
+
+            const bodyHtml = isLive
+              ? `
+                <div class="platform-price-main">¥${escapeHtml(String(p.lowest_price))} <span style="font-size:12px;font-weight:600;color:#64748b;">起</span></div>
+                <div class="platform-desc">共采集 ${escapeHtml(String(p.quote_count))} 个可比价房型</div>
+              `
+              : `
+                <div class="platform-desc">${escapeHtml(p.status_message || "当前无法获取实时公开报价")}</div>
+              `;
+
+            const metaParts = [];
+            if (p.source) metaParts.push(`来源: ${p.source}`);
+            if (fetchedTime) metaParts.push(fetchedTime);
+            if (typeof p.latency_ms === "number" && p.latency_ms > 0) metaParts.push(`${p.latency_ms}ms`);
+
+            return `
+              <div class="platform-card ${isLive ? "is-live" : ""}">
+                <div>
+                  <div class="platform-card-top">
+                    <div class="platform-brand">
+                      <span class="platform-dot ${dotClass}"></span>
+                      <span>${escapeHtml(label)}</span>
+                    </div>
+                    <span class="status-pill ${pillClass}">${escapeHtml(statusLabel)}</span>
+                  </div>
+                  <div style="margin-top:8px;">
+                    ${bodyHtml}
+                  </div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                  <div class="platform-meta">${escapeHtml(metaParts.join(" · "))}</div>
+                  <a class="platform-go-btn" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">去预订 / 核价 ↗</a>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function renderDegradedNotice(data) {
+      if (!data.has_live_quotes) {
+        return `
+          <div class="inline-banner banner-warn" style="margin-bottom:14px;">
+            <div>
+              <strong>诚实提示：当前三方平台开启登录态或反爬风控验证，暂无直连实时报价</strong><br />
+              <span>本系统绝不使用模拟/随机假价格误导用户。请直接点击上方携程 / 美团 / 飞猪「去预订 / 核价 ↗」按钮，已为您自动带入北京目的地、目标酒店与入离日期。</span>
+            </div>
+          </div>
+        `;
+      }
+      if (data.partial_failure) {
+        const failedNames = (data.platform_statuses || [])
+          .filter(s => s.status !== "live")
+          .map(s => PLATFORM_LABELS[s.platform] || s.platform_label || s.platform);
+        const failedText = failedNames.length > 0 ? failedNames.join("、") : "部分平台";
+        return `
+          <div class="inline-banner banner-info" style="margin-bottom:14px;">
+            <div>
+              <strong>部分平台实时核价受限：</strong>
+              <span>${escapeHtml(failedText)}暂未返回实时房型报价，其余平台实时比价结果正常展示，您也可点击上方直达链接核实最终会员价。</span>
+            </div>
+          </div>
+        `;
+      }
+      return "";
+    }
+
+    function renderComparison(data) {
+      lastCompareResponse = data;
+      const hotel = data.hotel || {};
+      const ratingText = typeof hotel.star_rating === "number" ? hotel.star_rating.toFixed(1) : escapeHtml(String(hotel.star_rating || ""));
+      const minsLeft = Math.max(1, Math.ceil((data.cache_expires_in_seconds || 0) / 60));
+      const cacheBadgeText = data.cache_hit
+        ? `⚡ 缓存命中（剩余约 ${minsLeft} 分钟）`
+        : "🔄 实时核价";
+      const fetchedTime = formatIsoTime(data.fetched_at);
+
+      const filterHtml = `
+        <div class="filters" role="group" aria-label="房型条件筛选">
+          <button type="button" class="filter-btn ${!currentFilter.bed_type && !currentFilter.min_breakfast && !currentFilter.free_cancel_only ? "active" : ""}" data-action="room-reset">全部房型</button>
+          <button type="button" class="filter-btn ${currentFilter.bed_type === "大床" ? "active" : ""}" data-action="room-bed" data-bed="大床">大床</button>
+          <button type="button" class="filter-btn ${currentFilter.bed_type === "双床" ? "active" : ""}" data-action="room-bed" data-bed="双床">双床</button>
+          <button type="button" class="filter-btn ${currentFilter.min_breakfast >= 1 ? "active" : ""}" data-action="room-breakfast">含早餐</button>
+          <button type="button" class="filter-btn ${currentFilter.free_cancel_only ? "active" : ""}" data-action="room-cancel">免费取消</button>
+        </div>
+      `;
+
+      const groups = Array.isArray(data.groups) ? data.groups : [];
+      let groupsHtml = "";
+
+      if (groups.length === 0) {
+        if (data.has_live_quotes) {
+          groupsHtml = `
+            <div class="empty">
+              <div>当前房型筛选条件下暂无匹配房型</div>
+              <button type="button" class="secondary-btn" data-action="room-reset">清除房型筛选</button>
+            </div>
+          `;
+        } else {
+          groupsHtml = `
+            <div class="empty" style="padding:26px 16px;">
+              <div>当前暂无可直接展示的实时同房型比价数据，请通过上方平台直达入口核价或稍后点击「刷新实时报价」。</div>
+              <button type="button" class="secondary-btn" data-action="force-refresh">刷新实时报价</button>
+            </div>
+          `;
+        }
+      } else {
+        groupsHtml = groups.map(g => {
+          const breakfastLabel = g.breakfast_count === 0 ? "无早" : (g.breakfast_count === 1 ? "含单早" : "含双早");
+          const windowLabel = g.has_window === false ? "无窗" : "有窗";
+          const lowestPlatLabel = PLATFORM_LABELS[g.lowest_platform] || g.lowest_platform;
+
+          return `
+            <div class="group-card">
+              <div class="group-header">
+                <div class="group-title-wrap">
+                  <div class="group-title">${escapeHtml(g.standard_key)}</div>
+                  <div class="group-tags">
+                    <span class="attr-tag">${escapeHtml(g.bed_type)}</span>
+                    <span class="attr-tag">${escapeHtml(breakfastLabel)}</span>
+                    <span class="attr-tag">${escapeHtml(g.cancel_policy)}</span>
+                    <span class="attr-tag">${escapeHtml(windowLabel)}</span>
+                  </div>
+                </div>
+                <div class="group-price-badges">
+                  <span class="badge badge-lowest">全网最低 · ${escapeHtml(lowestPlatLabel)} ¥${escapeHtml(String(g.lowest_price))}</span>
+                  ${g.savings > 0 ? `<span class="badge badge-save">省 ¥${escapeHtml(String(g.savings))}</span>` : ""}
+                </div>
+              </div>
+              ${(g.quotes || []).map((q, idx) => {
+                const pLabel = PLATFORM_LABELS[q.platform] || q.platform;
+                const qHref = safeUrl(q.deep_link);
+                const qTime = formatIsoTime(q.fetched_at);
+                const prov = [q.source ? `来源: ${q.source}` : "", qTime ? `采集于 ${qTime}` : ""].filter(Boolean).join(" · ");
+                const showOrig = typeof q.original_price === "number" && q.original_price > q.price;
+
+                return `
+                  <div class="quote-row ${idx === 0 ? "is-best" : ""}">
+                    <div class="quote-left">
+                      <div class="quote-title-line">
+                        <span class="platform-name">${escapeHtml(pLabel)}</span>
+                        <span class="raw-room-name">${escapeHtml(q.raw_room_name)}</span>
+                        ${q.is_member_only ? `<span class="badge badge-member">${escapeHtml(q.member_tag || "会员专享")}</span>` : ""}
+                      </div>
+                      ${prov ? `<div class="quote-provenance">${escapeHtml(prov)}</div>` : ""}
+                    </div>
+                    <div class="price-box">
+                      <div class="price-col">
+                        <div class="price">¥${escapeHtml(String(q.price))}</div>
+                        ${showOrig ? `<div class="original-price">¥${escapeHtml(String(q.original_price))}</div>` : ""}
+                      </div>
+                      <a class="go-btn" href="${escapeHtml(qHref)}" target="_blank" rel="noopener noreferrer">去预订 ↗</a>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `;
+        }).join("");
+      }
+
+      comparePanelEl.innerHTML = `
+        <div class="compare-head">
+          <div>
+            <h2 class="compare-title">${escapeHtml(hotel.name)}</h2>
+            <div class="compare-subtitle">
+              <span>${escapeHtml(hotel.address)}</span>
+              <span class="badge badge-district">${escapeHtml(hotel.district)}</span>
+              <span class="badge badge-brand">${escapeHtml(hotel.brand)}</span>
+              <span class="badge badge-star">${escapeHtml(hotel.star_tier)} · ★${escapeHtml(ratingText)}</span>
+              <span class="badge badge-ref-price">参考档位 ${escapeHtml(hotel.price_tier)}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cache-bar">
+          <div class="cache-info">
+            <strong>${escapeHtml(data.checkin)} 至 ${escapeHtml(data.checkout)}（共 ${escapeHtml(String(data.nights))} 晚）</strong>
+            <span>${escapeHtml(cacheBadgeText)}</span>
+            ${fetchedTime ? `<span>更新于 ${escapeHtml(fetchedTime)}</span>` : ""}
+          </div>
+          <button type="button" class="refresh-btn" data-action="force-refresh">↻ 刷新实时报价</button>
+        </div>
+
+        ${renderPlatformMatrix(data)}
+        ${renderDegradedNotice(data)}
+        ${filterHtml}
+        ${groupsHtml}
+      `;
+    }
+
+    async function loadComparison(hotelId, options = {}) {
+      if (!hotelId) return;
+      const { forceRefresh = false, hotelNameHint = "" } = options;
+
+      const checkin = checkinInputEl.value;
+      const checkout = checkoutInputEl.value;
+      const dateCheck = validateDates(checkin, checkout);
+
+      if (!dateCheck.valid) {
+        renderCompareDateError(dateCheck.message);
+        return;
+      }
+
+      dateErrorBannerEl.hidden = true;
+      dateErrorBannerEl.textContent = "";
+
+      if (compareAbortController) {
+        compareAbortController.abort();
+      }
+      compareAbortController = new AbortController();
+
+      const matchedHotel = loadedHotels.find(h => h.id === hotelId);
+      renderCompareSkeleton(hotelNameHint || (matchedHotel ? matchedHotel.name : ""));
+
+      const params = new URLSearchParams({
+        checkin,
+        checkout,
+        min_breakfast: String(currentFilter.min_breakfast),
+        free_cancel_only: String(currentFilter.free_cancel_only),
+        force_refresh: String(Boolean(forceRefresh))
+      });
+      if (currentFilter.bed_type) {
+        params.set("bed_type", currentFilter.bed_type);
+      }
+
+      try {
+        const res = await fetch(`/api/hotels/${encodeURIComponent(String(hotelId))}/compare?${params.toString()}`, {
+          signal: compareAbortController.signal
+        });
+        if (!res.ok) {
+          const detail = await parseErrorDetail(res, "比价数据获取失败，请稍后重试。");
+          comparePanelEl.innerHTML = `
+            <div class="empty">
+              <div style="font-weight:700;color:#991b1b;">无法加载该酒店比价结果</div>
+              <div>${escapeHtml(detail)}</div>
+              <button type="button" class="secondary-btn" data-action="retry-compare">重新加载比价</button>
+            </div>
+          `;
+          return;
+        }
+        const data = await res.json();
+        renderComparison(data);
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+        comparePanelEl.innerHTML = `
+          <div class="empty">
+            <div style="font-weight:700;color:#991b1b;">比价请求网络异常</div>
+            <div>请检查服务连接后重试，或稍后再次核价。</div>
+            <button type="button" class="secondary-btn" data-action="retry-compare">重新加载比价</button>
+          </div>
+        `;
+      }
+    }
+
+    // Event Listeners
+    searchInputEl.addEventListener("input", () => {
+      updateClearAndResetButtons();
+      scheduleSuggestions(searchInputEl.value);
+      scheduleLoadHotels();
+    });
+
+    searchInputEl.addEventListener("focus", () => {
+      if (suggestDropdownEl.hidden) {
+        fetchSuggestions(searchInputEl.value);
+      }
+    });
+
+    searchInputEl.addEventListener("keydown", e => {
+      const isOpen = !suggestDropdownEl.hidden && currentSuggestions.length > 0;
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        if (suggestDropdownEl.hidden) {
+          fetchSuggestions(searchInputEl.value);
+          return;
+        }
+        if (currentSuggestions.length > 0) {
+          const next = (activeSuggestIndex + 1) % currentSuggestions.length;
+          setActiveSuggestion(next);
+        }
+      } else if (e.key === "ArrowUp") {
+        if (!isOpen) return;
+        e.preventDefault();
+        const prev = (activeSuggestIndex - 1 + currentSuggestions.length) % currentSuggestions.length;
+        setActiveSuggestion(prev);
+      } else if (e.key === "Enter") {
+        if (isOpen && activeSuggestIndex >= 0) {
+          e.preventDefault();
+          selectSuggestion(activeSuggestIndex);
+        } else {
+          closeSuggestDropdown();
+          clearTimeout(hotelsDebounceTimer);
+          loadHotels({ append: false, autoSelectFirst: true });
+        }
+      } else if (e.key === "Escape") {
+        closeSuggestDropdown();
+      }
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      searchInputEl.value = "";
+      updateClearAndResetButtons();
+      closeSuggestDropdown();
+      loadHotels({ append: false, autoSelectFirst: true });
+      searchInputEl.focus();
+    });
+
+    suggestDropdownEl.addEventListener("mousedown", e => {
+      const item = e.target.closest(".suggest-item");
+      if (!item) return;
+      e.preventDefault();
+      const idx = Number(item.dataset.suggestIdx);
+      if (!Number.isNaN(idx)) {
+        selectSuggestion(idx);
+      }
+    });
+
+    document.addEventListener("click", e => {
+      if (!e.target.closest(".search-wrap-outer")) {
+        closeSuggestDropdown();
+      }
+    });
+
+    [districtSelectEl, brandSelectEl, starSelectEl, priceSelectEl].forEach(sel => {
+      sel.addEventListener("change", () => {
+        selectedHotelId = null;
+        loadHotels({ append: false, autoSelectFirst: true });
+      });
+    });
+
+    function onDateChange() {
+      const checkin = checkinInputEl.value;
+      const checkout = checkoutInputEl.value;
+      const check = validateDates(checkin, checkout);
+      if (!check.valid) {
+        renderCompareDateError(check.message);
+        return;
+      }
+      dateErrorBannerEl.hidden = true;
+      dateErrorBannerEl.textContent = "";
+      if (selectedHotelId) {
+        loadComparison(selectedHotelId);
+      }
+    }
+
+    checkinInputEl.addEventListener("change", onDateChange);
+    checkoutInputEl.addEventListener("change", onDateChange);
+
+    resetAllBtn.addEventListener("click", resetAllSearchAndFilters);
+
+    loadMoreBtn.addEventListener("click", () => {
+      loadHotels({ append: true, autoSelectFirst: false });
+    });
+
+    hotelListEl.addEventListener("click", e => {
+      const actionBtn = e.target.closest("[data-action]");
+      if (actionBtn) {
+        const action = actionBtn.dataset.action;
+        if (action === "reset-all-filters") resetAllSearchAndFilters();
+        if (action === "retry-hotels") loadHotels({ append: false, autoSelectFirst: true });
+        return;
+      }
+      const card = e.target.closest(".hotel-item");
+      if (!card) return;
+      const id = Number(card.dataset.hotelId);
+      if (!id) return;
+      selectedHotelId = id;
+      renderHotelItems();
+      loadComparison(id);
+    });
+
+    hotelListEl.addEventListener("keydown", e => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const card = e.target.closest(".hotel-item");
+      if (!card) return;
+      e.preventDefault();
+      const id = Number(card.dataset.hotelId);
+      if (!id) return;
+      selectedHotelId = id;
+      renderHotelItems();
+      loadComparison(id);
+    });
+
+    comparePanelEl.addEventListener("click", e => {
+      const btn = e.target.closest("[data-action]");
+      if (!btn) return;
+      const action = btn.dataset.action;
+      if (action === "reset-all-filters") {
+        resetAllSearchAndFilters();
+      } else if (action === "restore-dates") {
+        initDefaultDates();
+        dateErrorBannerEl.hidden = true;
+        if (selectedHotelId) loadComparison(selectedHotelId);
+      } else if (action === "retry-compare") {
+        if (selectedHotelId) loadComparison(selectedHotelId);
+      } else if (action === "force-refresh") {
+        if (selectedHotelId) loadComparison(selectedHotelId, { forceRefresh: true });
+      } else if (action === "room-reset") {
+        currentFilter = { bed_type: "", min_breakfast: 0, free_cancel_only: false };
+        if (selectedHotelId) loadComparison(selectedHotelId);
+      } else if (action === "room-bed") {
+        const bed = btn.dataset.bed || "";
+        currentFilter.bed_type = currentFilter.bed_type === bed ? "" : bed;
+        if (selectedHotelId) loadComparison(selectedHotelId);
+      } else if (action === "room-breakfast") {
+        currentFilter.min_breakfast = currentFilter.min_breakfast >= 1 ? 0 : 1;
+        if (selectedHotelId) loadComparison(selectedHotelId);
+      } else if (action === "room-cancel") {
+        currentFilter.free_cancel_only = !currentFilter.free_cancel_only;
+        if (selectedHotelId) loadComparison(selectedHotelId);
+      }
+    });
+
+    // Boot
+    initDefaultDates();
+    loadFilters().then(() => loadHotels({ append: false, autoSelectFirst: true }));
+  </script>
+</body>
+</html>
