@@ -31,12 +31,9 @@ This independent project builds a live **multi-channel hotel distribution & rate
 1. **Analytics & KPI Dashboard（行业数据洞察看板）**
    - Real-time KPIs: total baseline inventory, live-rate coverage, 16 Beijing districts, 12 major hotel groups (Marriott, Hilton, IHG, Hyatt, Shangri-La, Accor, H World, Atour, Jin Jiang, BTG Homeinns, etc.).
    - Interactive Chart.js visualizations: **Supply Distribution by District (Top 10)** & **Property Tier Segmentation**.
-2. **Automated Rate Parity Diagnosis（价格一致性自动诊断）**
-   - Computes real-time **Spread (¥)** and **Disparity %** (`(max_price - min_price) / max_price × 100%`) per property.
-   - Automatically flags properties as:
-     - `Rate Parity Maintained` (`< 2%` spread)
-     - `Minor Disparity` (`2% – 8%` spread)
-     - `Rate Undercutting Detected` (`>= 8%` spread)
+2. **Automated Rate Parity & Cross-Border Tax Calibration（价格一致性诊断与含税口径校准）**
+   - Tracks **Median / Mean / IQR / Max Undercut** against the Major OTA median benchmark (`< 2%` In Parity, `2% – 5%` Minor Variance, `> 5%` Severe Leakage) alongside **High–Low Spread** across channels.
+   - Supplements raw pre-tax Xotelo feeds with an **`n=6` paired 3-platform tax-inclusive rate fence audit** (`Ctrip CN` vs. `Trip.com` vs. `Booking.com`), confirming that China's `16.6%` compounded service charge + VAT explains apparent pre-tax disparities (3 flagship hotels verified at `0.0%` true tax-inclusive gap).
 3. **Strict Cross-Platform Entity Resolution（跨平台实体对齐算法）**
    - Combines **Haversine geospatial distance (`< 150m`)** with **strict bilingual brand-token matching** (e.g., `Home Inn ↔ 如家`, `Ji Hotel ↔ 全季`, `Marriott ↔ 万豪`) to prevent false-positive merges in dense urban blocks.
    - Applies a *precision-over-recall* policy: unmatched properties retain their verified original English names rather than attaching erroneous nearby Chinese names.
@@ -53,11 +50,12 @@ This independent project builds a live **multi-channel hotel distribution & rate
 
 ```mermaid
 flowchart LR
-    CRON["GitHub Actions (Daily 10:00 CST)"] --> SAMPLE["scripts/sample_rate_parity.py (12 STR-Tiered Hotels, T+1/T+7)"]
+    CRON["GitHub Actions (Daily 10:00 CST)"] --> SAMPLE["scripts/sample_rate_parity.py (Top 50 Dual-Ranking Cohort, T+1/T+7)"]
     SAMPLE --> CSV["data/beijing_rate_parity_samples.csv"]
-    CSV --> AGG["scripts/build_panel_summary.py"]
+    AUDIT["data/domestic_vs_inbound_audit.csv (n=6 Tax-Incl. Audit)"] --> AGG["scripts/build_panel_summary.py"]
+    CSV --> AGG
     AGG --> JSON["docs/panel_summary.json"]
-    JSON --> PAGES["GitHub Pages: 3-Tab Observatory + PDF Brief"]
+    JSON --> PAGES["GitHub Pages: 3-Tab Observatory + A4 PDF Brief"]
     DB["SQLite Baseline (7,531 Properties)"] --> EXPLORER["docs/data.json (2,784 Live-Linked)"]
     EXPLORER --> PAGES
 ```

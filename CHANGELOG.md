@@ -4,6 +4,17 @@
 
 ---
 
+## [v0.6] — 2026-12-28 · Stage B+C Analytics, n=6 Tax Calibration & Full-Site Pure-EN / Bilingual-ZH UX
+- **Issue Identified (发现问题)**:
+  1. Raw pre-tax Xotelo spreads required paired tax-inclusive verification against domestic Ctrip CN checkout totals.
+  2. Dense Tab 1 analytics overwhelmed 30-second portfolio reviewers; hardcoded summary numbers risked going stale; Chinese strings leaked into EN mode across expanded charts, Tab 2, Tab 3 PDF brief, and modals; missing tier days plotted fake zeros on the daily trend line.
+- **Resolution (迭代方案)**:
+  - Completed **n=6 paired 3-platform tax-inclusive rate fence audit** (`data/domestic_vs_inbound_audit.csv`), empirically proving `0.0%` true tax-inclusive parity at 3 flagship Beijing hotels (Mandarin Oriental Qianmen, JEN Beijing, Grand Hyatt) and validating China's `16.6%` compounded service + VAT basis.
+  - Added **Median / IQR / Max Undercut** distribution metrics, **Top 15 Undercut**, **Ranking Source** & **Brand Governance** group comparisons, and dynamic per-platform date deep-link builder (`34/36` verified exact base URLs in `data/sample_deep_links.json`).
+  - Redesigned Tab 1 with an **auto-synced 30-Second Executive Takeaways** header and collapsible detailed analytics (`<details>` with Chart.js `resize()` guard), fixed `null` gap handling on `daily_trend`, added `cache: "no-store"`, and enforced **100% pure English in EN mode / bilingual Chinese+English in ZH mode** across all 3 Tabs and A4 PDF export.
+
+---
+
 ## [v0.5] — 2026-12-28 · Top 50 Dual-Ranking Golden Cohort (北京双榜 Top 50 黄金队列)
 - **Issue Identified (发现问题)**: Automated candidate ranking prioritized properties with existing Chinese names, inadvertently pulling suburban/airport/duplicate listings into the top 50 while burying flagship Beijing icons stored under English-only names.
 - **Resolution (迭代方案)**:
