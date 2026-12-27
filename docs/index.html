@@ -380,31 +380,31 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload</pre>
 
     const I18N = {
       en: {
-        brandTitle: "Beijing Hotel Rate Parity Observatory · 北京酒店多渠道定价观测台",
-        headerSub: "Serverless Longitudinal Pipeline 无服务器纵向数据管道 · Beijing Hospitality Institute",
-        tab1: "1. Empirical Observatory · 实证监测看板",
-        tab2: "2. 7,531 Hotel Explorer · 全城基准库",
-        tab3: "3. Research Brief & Glossary · 简报与术语",
-        kObsLabel: "Total Observations · 累计观测样本 (N)",
-        kDispLabel: "Median Undercut · 破价中位数",
-        kUnderLabel: "Severe Leakage Rate · 严重破价率 (>5%)",
-        kUpdLabel: "Latest Automated Run · 最新采样 (UTC+8)",
-        cWinTitle: "Lowest-Rate Win Rate · 渠道最低价胜率",
-        cTrendTitle: "Daily Rate Spread Trend · 日度离散趋势 (%)",
-        cLeadTitle: "Lead-Time Spread · 提前期价差 (T+1 vs T+7)",
-        matrixTitle: "Latest Verified Rate Matrix · 最新真实跨渠道报价矩阵",
-        matrixSub: "Pre-tax Room-Only Base Rate 基础房型税前参考价 (Xotelo / TripAdvisor) · 点击任意渠道核验实时价",
-        taxToggleText: "Est. Tax-Inclusive 估算含税参考 (+16.6% VAT & Service)",
-        thHotel: "Property / STR Segment 酒店与档次",
-        thLead: "Stay & Lead 入住与提前期",
-        thBench: "Benchmark 基准价",
-        thLowest: "Lowest 最低渠道",
-        thFlag: "RAG Status 预警状态",
-        thOffers: "All Channel Offers 全部渠道报价",
-        cDistTitle: "Supply by District (Top 10) · 行政区供给分布",
-        cTierTitle: "Tier Segmentation · 星级与档次结构",
-        lDist: "District 行政区", lSubway: "Subway 地铁线", lStation: "Station 站点",
-        lTier: "Tier 档次", lRating: "Rating 评分", lPriceCap: "Max Price 最高参考价",
+        brandTitle: "Beijing Hotel Rate Parity Observatory",
+        headerSub: "Serverless Longitudinal Pipeline · Beijing Hospitality Institute",
+        tab1: "1. Empirical Observatory",
+        tab2: "2. 7,531 Hotel Explorer",
+        tab3: "3. Research Brief & Glossary",
+        kObsLabel: "Total Observations (N)",
+        kDispLabel: "Median Undercut",
+        kUnderLabel: "Severe Leakage Rate (>5%)",
+        kUpdLabel: "Latest Automated Run (UTC+8)",
+        cWinTitle: "Lowest-Rate Win Rate by Channel",
+        cTrendTitle: "Daily Rate Spread Trend (%)",
+        cLeadTitle: "Lead-Time Spread (T+1 vs T+7)",
+        matrixTitle: "Latest Verified Rate Matrix",
+        matrixSub: "Pre-tax Room-Only Base Rate (Xotelo / TripAdvisor) · Click any offer to verify live rates",
+        taxToggleText: "Est. Tax-Inclusive (+16.6% VAT & Service)",
+        thHotel: "Property / STR Segment",
+        thLead: "Stay & Lead",
+        thBench: "Benchmark",
+        thLowest: "Lowest Channel",
+        thFlag: "RAG Status",
+        thOffers: "All Channel Offers",
+        cDistTitle: "Supply by District (Top 10)",
+        cTierTitle: "Tier Segmentation",
+        lDist: "District", lSubway: "Subway", lStation: "Station",
+        lTier: "Tier", lRating: "Rating", lPriceCap: "Max Price",
       },
       zh: {
         brandTitle: "北京酒店多渠道定价观测台 · Beijing Hotel Rate Parity Observatory",
@@ -448,6 +448,7 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload</pre>
       document.querySelectorAll("[data-zh-only]").forEach(el => {
         el.style.display = LANG === "en" ? "none" : "";
       });
+      document.getElementById("langBtn").textContent = LANG === "en" ? "EN / 中文" : "中文 / EN";
       document.getElementById("brandTitle").textContent = t.brandTitle;
       document.getElementById("headerSub").textContent = t.headerSub;
       document.getElementById("tabBtn1").textContent = t.tab1;
