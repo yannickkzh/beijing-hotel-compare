@@ -180,6 +180,29 @@
         </div>
       </div>
 
+      <div class="charts-grid-3">
+        <div class="card chart-card">
+          <div class="card-title">Top 15 Undercut Properties · 破价最严重 Top 15 (Median %)</div>
+          <div class="chart-box"><canvas id="top15Chart"></canvas></div>
+        </div>
+        <div class="card chart-card">
+          <div class="card-title">By Ranking Source · 双榜分组破价对比 (Median &amp; IQR)</div>
+          <div class="chart-box"><canvas id="rankingChart"></canvas></div>
+        </div>
+        <div class="card chart-card">
+          <div class="card-title">By Brand Governance · 国际/本土/独立分组对比</div>
+          <div class="chart-box"><canvas id="brandChart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="card" id="fenceCard">
+        <div class="card-title">
+          <span>Cross-Border Rate Fence &amp; Tax Calibration Audit · 境内外价格围栏与含税口径校准</span>
+          <span class="badge b-blue">Calibration Subsample</span>
+        </div>
+        <div id="fenceBody" class="card-sub" style="margin-bottom:0;">Loading audit status...</div>
+      </div>
+
       <div class="card">
         <div class="controls-row">
           <div>
@@ -196,6 +219,20 @@
           <span class="badge b-amber">2–5% 轻度价差 · Minor Variance</span>
           <span class="badge b-red">&gt;5% 严重破价 · Severe Leakage</span>
           <span style="margin-left:8px;font-weight:500;" id="taxNoteText">表观价差 vs 真实价差 (Apparent vs. True Disparity)：中国大陆酒店通常含约 16.6% 复利税费（10% 服务费 Service Charge + 6% 增值税 VAT）。</span>
+        </div>
+        <div class="controls-row" style="margin-bottom:8px;">
+          <input id="matrixSearch" type="text" placeholder="Search Top 50 matrix · 搜索榜单酒店" style="max-width:260px;padding:6px 10px;font-size:12px;" />
+          <select id="matrixSource" style="width:auto;padding:6px 10px;font-size:12px;">
+            <option value="">All Ranking Sources · 全部榜单</option>
+            <option value="Dual_Top">Dual_Top · 双榜共识</option>
+            <option value="TripAdvisor_Top">TripAdvisor_Top · 入境偏好</option>
+            <option value="Ctrip_Top">Ctrip_Top · 国内口碑</option>
+          </select>
+          <select id="matrixSort" style="width:auto;padding:6px 10px;font-size:12px;">
+            <option value="undercut_desc">Undercut % ↓ · 破价从高到低</option>
+            <option value="lead_asc">Lead Time ↑ · T+1 优先</option>
+            <option value="price_asc">Lowest Price ↑ · 最低价从低到高</option>
+          </select>
         </div>
         <div class="table-scroll">
           <table>
@@ -399,7 +436,8 @@
       const k = PANEL.kpis || {};
       document.getElementById("kObs").textContent = Number(k.observations || 0).toLocaleString();
       document.getElementById("kObsSub").textContent = `${k.sample_hotels || 0} hotels · ${k.sample_days || 0} day(s)`;
-      document.getElementById("kDisp").textContent = `${Number(k.mean_disparity_pct || 0).toFixed(1)}%`;
+      document.getElementById("kDisp").textContent = `${Number(k.median_disparity_pct ?? k.mean_disparity_pct ?? 0).toFixed(1)}%`;
+      document.getElementById("kDispSub").textContent = `Mean ${Number(k.mean_disparity_pct || 0).toFixed(1)}% · IQR ${Number(k.iqr_pct || 0).toFixed(1)} pp · Max ${Number(k.max_undercut_pct || 0).toFixed(1)}%`;
       document.getElementById("kUnder").textContent = `${Number(k.undercut_rate_pct || 0).toFixed(1)}%`;
       document.getElementById("kUnderSub").textContent = `Wholesaler Win Share: ${Number(k.wholesaler_win_share_pct || 0).toFixed(1)}%`;
       document.getElementById("kUpd").textContent = (k.latest_sampled_at || k.latest_date || "—").slice(0, 16).replace("T", " ");
@@ -472,13 +510,83 @@
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom", labels: { boxWidth: 10, font: { size: 10 } } } }, scales: { y: { beginAtZero: true } } }
       });
 
+      // Top 15 Undercut Chart
+      destroyChart("top15");
+      const t15 = (PANEL.top15_undercut || []).slice(0, 15);
+      if (t15.length && document.getElementById("top15Chart")) {
+        charts.top15 = new Chart(document.getElementById("top15Chart"), {
+          type: "bar",
+          data: {
+            labels: t15.map(x => (x.hotel_zh || x.hotel_en).slice(0, 12)),
+            datasets: [
+              { label: "Median %", data: t15.map(x => x.median), backgroundColor: "#e11d48", borderRadius: 3 },
+              { label: "Max %", data: t15.map(x => x.max), backgroundColor: "rgba(11,27,58,0.28)", borderRadius: 3 },
+            ]
+          },
+          options: { indexAxis: "y", responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom", labels: { boxWidth: 10, font: { size: 10 } } } }, scales: { x: { beginAtZero: true } } }
+        });
+      }
+
+      // By Ranking Source Chart
+      destroyChart("ranking");
+      const rs = PANEL.ranking_source_summary || [];
+      if (rs.length && document.getElementById("rankingChart")) {
+        charts.ranking = new Chart(document.getElementById("rankingChart"), {
+          type: "bar",
+          data: {
+            labels: rs.map(x => x.group),
+            datasets: [
+              { label: "Median %", data: rs.map(x => x.median), backgroundColor: "#0066ff", borderRadius: 4 },
+              { label: "IQR (pp)", data: rs.map(x => x.iqr), backgroundColor: "#10b981", borderRadius: 4 },
+            ]
+          },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom", labels: { boxWidth: 10, font: { size: 10 } } } }, scales: { y: { beginAtZero: true } } }
+        });
+      }
+
+      // By Brand Governance Chart
+      destroyChart("brand");
+      const bs = PANEL.brand_type_summary || [];
+      if (bs.length && document.getElementById("brandChart")) {
+        charts.brand = new Chart(document.getElementById("brandChart"), {
+          type: "bar",
+          data: {
+            labels: bs.map(x => x.group),
+            datasets: [
+              { label: "Median %", data: bs.map(x => x.median), backgroundColor: "#0b1b3a", borderRadius: 4 },
+              { label: "IQR (pp)", data: bs.map(x => x.iqr), backgroundColor: "#f59e0b", borderRadius: 4 },
+            ]
+          },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom", labels: { boxWidth: 10, font: { size: 10 } } } }, scales: { y: { beginAtZero: true } } }
+        });
+      }
+
+      // Cross-Border Rate Fence & Tax Calibration Audit
+      const fenceEl = document.getElementById("fenceBody");
+      const auditRows = PANEL.domestic_audit || [];
+      if (fenceEl) {
+        if (!auditRows.length) {
+          fenceEl.innerHTML = `<div class="parity-banner" style="margin:6px 0 0;">⏳ <strong>Awaiting Calibration Subsample (n=6) · 待填入人工抽检数据</strong>：请在 <code>data/domestic_vs_inbound_audit.csv</code> 中填入 6 家酒店「携程国内版含税终价 vs Trip.com vs Booking.com」同房型核验数据，本模块将自动渲染表观/真实含税价差校准表。</div>`;
+        } else {
+          fenceEl.innerHTML = `<div class="table-scroll" style="margin-top:8px;"><table><thead><tr><th>Date</th><th>Hotel</th><th>Policy Match</th><th>Ctrip CN (Tax-Incl.)</th><th>Trip.com Est.</th><th>Booking Est.</th><th>Xotelo Apparent %</th><th>Fence Gap %</th></tr></thead><tbody>${auditRows.map(a => `<tr><td>${esc(a.audit_date)}</td><td>${esc(a.hotel_name)}</td><td>${esc(a.room_policy_match||"")}</td><td>¥${esc(a.ctrip_cn_tax_incl_cny)}</td><td>¥${esc(a.trip_com_est_tax_incl_cny)}</td><td>¥${esc(a.booking_est_tax_incl_cny)}</td><td>${esc(a.xotelo_apparent_disparity_pct||"")}%</td><td><strong>${esc(a.fence_gap_pct)}%</strong></td></tr>`).join("")}</tbody></table></div>`;
+        }
+      }
+
       renderMatrix();
       renderBrief();
     }
 
     function renderMatrix(){
       const tbody = document.getElementById("matrixBody");
-      const rows = (PANEL && PANEL.latest_matrix) || [];
+      let rows = [...((PANEL && PANEL.latest_matrix) || [])];
+      const mq = (document.getElementById("matrixSearch")?.value || "").trim().toLowerCase();
+      const ms = document.getElementById("matrixSource")?.value || "";
+      const msort = document.getElementById("matrixSort")?.value || "undercut_desc";
+      if (mq) rows = rows.filter(r => (r.hotel_zh || "").toLowerCase().includes(mq) || (r.hotel_en || "").toLowerCase().includes(mq));
+      if (ms) rows = rows.filter(r => r.ranking_source === ms);
+      if (msort === "undercut_desc") rows.sort((a, b) => b.undercut_pct - a.undercut_pct);
+      else if (msort === "lead_asc") rows.sort((a, b) => a.lead_days - b.lead_days || b.undercut_pct - a.undercut_pct);
+      else if (msort === "price_asc") rows.sort((a, b) => a.lowest_price - b.lowest_price);
       if (!rows.length) {
         tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--muted);">No panel observations yet.</td></tr>`;
         return;
@@ -509,10 +617,14 @@
       const rb = (PANEL && PANEL.research_brief) || {};
       const k = (PANEL && PANEL.kpis) || {};
       if (!rb.title) return;
+      const execSummary = LANG === "zh" ? (rb.exec_summary_zh || rb.abstract) : (rb.exec_summary_en || rb.abstract);
       document.getElementById("briefPaper").innerHTML = `
         <h1>${esc(rb.title)}</h1>
         <div style="font-size:13px;color:var(--muted);margin-bottom:4px;">${esc(rb.subtitle)}</div>
         <div style="font-size:12px;color:var(--sub);margin-bottom:14px;">${esc(rb.author)} · Latest Automated Snapshot: ${esc((k.latest_sampled_at || "").slice(0, 16).replace("T", " "))} (UTC+8)</div>
+        <div class="parity-banner" style="background:#eff6ff;border-color:#bfdbfe;color:#1e3a8a;margin-bottom:14px;">
+          <strong>Executive Summary · 核心摘要 (${LANG === "zh" ? "中文" : "EN"})：</strong>${esc(execSummary)}
+        </div>
         <h2>1. Abstract</h2>
         <p>${esc(rb.abstract)}</p>
         <h2>2. Methodology &amp; Automated ETL Pipeline</h2>
@@ -715,6 +827,10 @@
         SHOW_TAX_INCL = e.target.checked;
         renderMatrix();
       };
+      ["matrixSearch", "matrixSource", "matrixSort"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener(id === "matrixSearch" ? "input" : "change", renderMatrix);
+      });
 
       // Load both JSON bundles safely
       const [pRes, dRes] = await Promise.all([

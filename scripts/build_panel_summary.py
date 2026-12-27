@@ -1,6 +1,12 @@
 """
-将 data/beijing_rate_parity_samples.csv 聚合生成轻量级 docs/panel_summary.json，
-供 GitHub Pages 静态看板（Tab 1 实证面板 & Tab 3 英文研究简报）直接读取展示。
+将 data/beijing_rate_parity_samples.csv 聚合生成轻量级 docs/panel_summary.json（阶段 B 硕士级统计增强版）。
+包含：
+  - 全局 KPI：N、天数、样本酒店数、Mean / Median / Q1 / Q3 / IQR / Max Undercut %、>5% 严重破价率
+  - 渠道最低价胜率（Major OTA / Official Direct / Wholesaler Meta）
+  - 分组对比：ranking_source（Dual_Top / TripAdvisor_Top / Ctrip_Top）与 brand_type（International / Domestic / Independent）
+  - Top 15 破价最严重酒店（Min / Median / Max 区间对比）
+  - 境内外价格围栏与含税口径校准（data/domestic_vs_inbound_audit.csv）
+  - 自动生成研究简报 research_brief（含中英双语 exec_summary_en / exec_summary_zh）
 """
 import csv
 import json
@@ -13,6 +19,7 @@ from urllib.parse import quote
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 CSV_PATH = ROOT_DIR / "data" / "beijing_rate_parity_samples.csv"
+COHORT_PATH = ROOT_DIR / "data" / "top50_cohort.csv"
 DEEP_LINKS_PATH = ROOT_DIR / "data" / "sample_deep_links.json"
 AUDIT_CSV_PATH = ROOT_DIR / "data" / "domestic_vs_inbound_audit.csv"
 OUT_JSON = ROOT_DIR / "docs" / "panel_summary.json"
@@ -21,19 +28,51 @@ _CST = timezone(timedelta(hours=8))
 
 def classify_channel(vendor_name: str, vendor_code: str = "") -> str:
     text = f"{vendor_name} {vendor_code}".lower()
-    if any(k in text for k in ("official", "hoteljen", "mandarinoriental", "peninsula", "hyatt", "hilton", "ihg", "shangri-la")):
+    if any(k in text for k in ("official", "hoteljen", "mandarinoriental", "peninsula", "hyatt", "hilton", "ihg", "shangri-la", "marriott", "rosewood", "fourseasons", "bulgari", "bvlgari")):
         return "Official / Direct"
     if any(k in text for k in ("booking", "trip.com", "ctrip", "agoda", "expedia", "hotels.com")):
         return "Major OTA"
     return "Wholesaler / Meta"
 
 
-def _parity_badge(abs_disparity_pct: float) -> str:
-    if abs_disparity_pct < 2.0:
+def _parity_badge(undercut_pct: float) -> str:
+    if undercut_pct < 2.0:
         return "in_parity"
-    if abs_disparity_pct <= 5.0:
+    if undercut_pct <= 5.0:
         return "minor_variance"
     return "severe_leakage"
+
+
+def _calc_dist_stats(vals: List[float]) -> Dict[str, float]:
+    """计算稳健分布统计（兼容 n < 4 小样本，绝不返回 NaN）。"""
+    if not vals:
+        return {"n": 0, "mean": 0.0, "median": 0.0, "q1": 0.0, "q3": 0.0, "iqr": 0.0, "min": 0.0, "max": 0.0}
+    s = sorted(float(v) for v in vals)
+    n = len(s)
+    mean_v = statistics.mean(s)
+    med_v = statistics.median(s)
+    if n >= 4:
+        qs = statistics.quantiles(s, n=4, method="inclusive")
+        q1_v, q3_v = qs[0], qs[2]
+    else:
+        q1_v, q3_v = s[0], s[-1]
+    return {
+        "n": n,
+        "mean": round(mean_v, 1),
+        "median": round(med_v, 1),
+        "q1": round(q1_v, 1),
+        "q3": round(q3_v, 1),
+        "iqr": round(max(0.0, q3_v - q1_v), 1),
+        "min": round(s[0], 1),
+        "max": round(s[-1], 1),
+    }
+
+
+def _load_cohort_map() -> Dict[str, Dict[str, str]]:
+    if not COHORT_PATH.exists():
+        return {}
+    with COHORT_PATH.open("r", encoding="utf-8-sig", newline="") as f:
+        return {r["hotel_key"].strip(): r for r in csv.DictReader(f) if (r.get("hotel_key") or "").strip()}
 
 
 def _load_deep_links() -> Dict[str, Any]:
@@ -48,14 +87,11 @@ def _load_deep_links() -> Dict[str, Any]:
 def _load_audit_rows() -> List[Dict[str, Any]]:
     if not AUDIT_CSV_PATH.exists():
         return []
-    out: List[Dict[str, Any]] = []
     with AUDIT_CSV_PATH.open("r", encoding="utf-8-sig", newline="") as f:
         lines = [line for line in f if line.strip() and not line.lstrip().startswith("#")]
     if len(lines) <= 1:
         return []
-    for r in csv.DictReader(lines):
-        out.append(dict(r))
-    return out
+    return [dict(r) for r in csv.DictReader(lines)]
 
 
 def _build_channel_url(vendor_name: str, hotel_en: str, hotel_key: str, checkin: str, checkout: str, deep_links: Dict[str, Any]) -> tuple[str, bool]:
@@ -84,6 +120,7 @@ def _build_channel_url(vendor_name: str, hotel_en: str, hotel_key: str, checkin:
 
 
 def build_summary() -> Dict[str, Any]:
+    cohort_map = _load_cohort_map()
     deep_links = _load_deep_links()
     audit_rows = _load_audit_rows()
 
@@ -100,48 +137,46 @@ def build_summary() -> Dict[str, Any]:
                 sampled_at = (r.get("sampled_at") or "").strip()
                 if not sampled_at:
                     continue
+                hk = (r.get("hotel_key") or "").strip()
+                meta = cohort_map.get(hk, {})
                 r["_price"] = price
                 r["_sample_date"] = sampled_at[:10]
                 r["_lead"] = int(r.get("lead_days") or 1)
                 r["_cat"] = (r.get("channel_category") or "").strip() or classify_channel(
                     r.get("vendor_name", ""), r.get("vendor_code", "")
                 )
+                r["_ranking_source"] = (r.get("ranking_source") or "").strip() or meta.get("ranking_source", "Unclassified")
+                r["_brand_type"] = (r.get("brand_type") or "").strip() or meta.get("brand_type", "Unclassified")
+                r["_zh"] = (r.get("hotel_zh") or "").strip() or meta.get("name_zh", r.get("hotel_en", ""))
+                r["_en"] = (r.get("hotel_en") or "").strip() or meta.get("name_en", "")
                 rows.append(r)
 
     if not rows:
-        return {
-            "generated_at": datetime.now(_CST).isoformat(timespec="seconds"),
-            "kpis": {"observations": 0, "sample_days": 0, "sample_hotels": 0, "mean_disparity_pct": 0.0, "undercut_rate_pct": 0.0, "latest_sampled_at": ""},
-            "channel_win_rates": [],
-            "daily_trend": [],
-            "lead_time_comparison": [],
-            "latest_matrix": [],
-            "tier_summary": [],
-            "domestic_audit": audit_rows,
-            "research_brief": {},
-        }
+        return {"generated_at": datetime.now(_CST).isoformat(timespec="seconds"), "kpis": {"observations": 0}, "latest_matrix": []}
 
-    # 分组键：(sample_date, hotel_key, lead_days)
     groups: Dict[tuple, List[Dict[str, Any]]] = defaultdict(list)
     for r in rows:
         groups[(r["_sample_date"], r["hotel_key"], r["_lead"])].append(r)
 
     win_counter: Counter = Counter()
     win_category: Dict[str, str] = {}
-    disparities_all: List[float] = []
+    undercuts_all: List[float] = []
     undercut_count = 0
     total_group_obs = 0
 
     daily_by_tier: Dict[str, Dict[str, List[float]]] = defaultdict(lambda: defaultdict(list))
     lead_by_tier: Dict[str, Dict[int, List[float]]] = defaultdict(lambda: defaultdict(list))
     tier_disparities: Dict[str, List[float]] = defaultdict(list)
+    ranking_undercuts: Dict[str, List[float]] = defaultdict(list)
+    brand_undercuts: Dict[str, List[float]] = defaultdict(list)
+    hotel_undercuts: Dict[str, Dict[str, Any]] = {}
+
     sample_dates = sorted({r["_sample_date"] for r in rows})
     latest_date = sample_dates[-1]
     latest_sampled_at = max(r["sampled_at"] for r in rows)
 
     group_records = []
     for (s_date, h_key, lead), g_rows in groups.items():
-        # 按渠道去重取最低价
         vendor_best: Dict[str, Dict[str, Any]] = {}
         for r in g_rows:
             vn = r["vendor_name"]
@@ -153,43 +188,49 @@ def build_summary() -> Dict[str, Any]:
 
         lowest = offers[0]
         highest = offers[-1]
-        # 计算基准价：优先 Major OTA 中位数，否则使用 Booking/Trip.com 或整体最高价
         major_prices = [o["_price"] for o in offers if o["_cat"] == "Major OTA"]
         benchmark = statistics.median(major_prices) if major_prices else statistics.median(o["_price"] for o in offers)
         if benchmark <= 0:
             continue
 
-        # 最低价相对基准价的偏离幅度（正值代表破价幅度%）
+        # 统一非负口径：undercut_pct >= 0 表示相对基准价的破价幅度
         undercut_pct = round(max(0.0, (benchmark - lowest["_price"]) / benchmark * 100.0), 2)
         spread_pct = round((highest["_price"] - lowest["_price"]) / highest["_price"] * 100.0, 2)
 
         win_counter[lowest["vendor_name"]] += 1
         win_category[lowest["vendor_name"]] = lowest["_cat"]
-        disparities_all.append(undercut_pct)
+        undercuts_all.append(undercut_pct)
         total_group_obs += 1
         if undercut_pct > 5.0:
             undercut_count += 1
 
         tier = lowest["tier"]
+        rsrc = lowest["_ranking_source"]
+        btype = lowest["_brand_type"]
+
         daily_by_tier[s_date][tier].append(spread_pct)
         lead_by_tier[tier][lead].append(spread_pct)
         tier_disparities[tier].append(spread_pct)
+        if rsrc != "Unclassified":
+            ranking_undercuts[rsrc].append(undercut_pct)
+        if btype != "Unclassified":
+            brand_undercuts[btype].append(undercut_pct)
+
+        h_entry = hotel_undercuts.setdefault(h_key, {
+            "hotel_key": h_key, "hotel_zh": lowest["_zh"], "hotel_en": lowest["_en"],
+            "tier": tier, "ranking_source": rsrc, "brand_type": btype, "vals": [],
+        })
+        h_entry["vals"].append(undercut_pct)
 
         group_records.append((s_date, h_key, lead, offers, lowest, highest, benchmark, undercut_pct, spread_pct))
 
-    # 渠道最低价胜率
+    global_stats = _calc_dist_stats(undercuts_all)
     total_wins = sum(win_counter.values()) or 1
     channel_win_rates = [
-        {
-            "channel": ch,
-            "category": win_category[ch],
-            "wins": cnt,
-            "win_rate_pct": round(cnt / total_wins * 100.0, 1),
-        }
+        {"channel": ch, "category": win_category[ch], "wins": cnt, "win_rate_pct": round(cnt / total_wins * 100.0, 1)}
         for ch, cnt in win_counter.most_common()
     ]
 
-    # 日度趋势（兼容单日与多日）
     tiers_present = sorted({r["tier"] for r in rows})
     daily_trend = []
     for d in sample_dates:
@@ -202,109 +243,128 @@ def build_summary() -> Dict[str, Any]:
         entry["Overall"] = round(statistics.mean(all_vals), 1) if all_vals else 0.0
         daily_trend.append(entry)
 
-    # 提前期对比（T+1 vs T+7）
-    lead_time_comparison = []
-    for t in tiers_present:
-        t1_vals = lead_by_tier[t].get(1, [])
-        t7_vals = lead_by_tier[t].get(7, [])
-        lead_time_comparison.append(
-            {
-                "tier": t,
-                "t1_avg_spread_pct": round(statistics.mean(t1_vals), 1) if t1_vals else 0.0,
-                "t7_avg_spread_pct": round(statistics.mean(t7_vals), 1) if t7_vals else 0.0,
-            }
-        )
-
-    # 档次汇总
-    tier_summary = [
+    lead_time_comparison = [
         {
             "tier": t,
-            "avg_spread_pct": round(statistics.mean(vals), 1),
-            "sample_count": len(vals),
+            "t1_avg_spread_pct": round(statistics.mean(lead_by_tier[t][1]), 1) if lead_by_tier[t].get(1) else 0.0,
+            "t7_avg_spread_pct": round(statistics.mean(lead_by_tier[t][7]), 1) if lead_by_tier[t].get(7) else 0.0,
         }
+        for t in tiers_present
+    ]
+
+    ranking_source_summary = [
+        {"group": g, **_calc_dist_stats(v)}
+        for g, v in sorted(ranking_undercuts.items(), key=lambda x: -statistics.median(x[1]))
+    ]
+    brand_type_summary = [
+        {"group": g, **_calc_dist_stats(v)}
+        for g, v in sorted(brand_undercuts.items(), key=lambda x: -statistics.median(x[1]))
+    ]
+
+    hotel_dist_list = []
+    for h_entry in hotel_undercuts.values():
+        st = _calc_dist_stats(h_entry["vals"])
+        hotel_dist_list.append({
+            "hotel_key": h_entry["hotel_key"],
+            "hotel_zh": h_entry["hotel_zh"],
+            "hotel_en": h_entry["hotel_en"],
+            "tier": h_entry["tier"],
+            "ranking_source": h_entry["ranking_source"],
+            "brand_type": h_entry["brand_type"],
+            **st,
+        })
+    hotel_dist_list.sort(key=lambda x: (-x["median"], -x["max"]))
+    top15_undercut = hotel_dist_list[:15]
+
+    tier_summary = [
+        {"tier": t, "avg_spread_pct": round(statistics.mean(vals), 1), "sample_count": len(vals)}
         for t, vals in sorted(tier_disparities.items(), key=lambda x: -statistics.mean(x[1]))
         if vals
     ]
 
-    # 最新一日真实跨渠道报价矩阵
     latest_matrix = []
     for (s_date, h_key, lead, offers, lowest, highest, benchmark, undercut_pct, spread_pct) in group_records:
         if s_date != latest_date:
             continue
         formatted_offers = []
         for o in offers:
-            url, is_exact = _build_channel_url(o["vendor_name"], o["hotel_en"], h_key, o["checkin"], o["checkout"], deep_links)
+            url, is_exact = _build_channel_url(o["vendor_name"], o["_en"], h_key, o["checkin"], o["checkout"], deep_links)
             delta_pct = round((o["_price"] - benchmark) / benchmark * 100.0, 1)
-            formatted_offers.append(
-                {
-                    "vendor": o["vendor_name"],
-                    "category": o["_cat"],
-                    "price": round(o["_price"], 0),
-                    "has_tax": o.get("has_tax") == "yes",
-                    "delta_vs_benchmark_pct": delta_pct,
-                    "url": url,
-                    "is_exact": is_exact,
-                }
-            )
-        latest_matrix.append(
-            {
-                "hotel_zh": lowest["hotel_zh"],
-                "hotel_en": lowest["hotel_en"],
-                "hotel_key": h_key,
-                "tier": lowest["tier"],
-                "lead_days": lead,
-                "checkin": lowest["checkin"],
-                "checkout": lowest["checkout"],
-                "benchmark_price": round(benchmark, 0),
-                "lowest_vendor": lowest["vendor_name"],
-                "lowest_category": lowest["_cat"],
-                "lowest_price": round(lowest["_price"], 0),
-                "highest_price": round(highest["_price"], 0),
-                "spread_pct": spread_pct,
-                "undercut_pct": undercut_pct,
-                "parity_flag": _parity_badge(undercut_pct),
-                "offers": formatted_offers,
-            }
-        )
+            formatted_offers.append({
+                "vendor": o["vendor_name"],
+                "category": o["_cat"],
+                "price": round(o["_price"], 0),
+                "has_tax": o.get("has_tax") == "yes",
+                "delta_vs_benchmark_pct": delta_pct,
+                "url": url,
+                "is_exact": is_exact,
+            })
+        latest_matrix.append({
+            "hotel_zh": lowest["_zh"],
+            "hotel_en": lowest["_en"],
+            "hotel_key": h_key,
+            "tier": lowest["tier"],
+            "ranking_source": lowest["_ranking_source"],
+            "brand_type": lowest["_brand_type"],
+            "lead_days": lead,
+            "checkin": lowest["checkin"],
+            "checkout": lowest["checkout"],
+            "benchmark_price": round(benchmark, 0),
+            "lowest_vendor": lowest["vendor_name"],
+            "lowest_category": lowest["_cat"],
+            "lowest_price": round(lowest["_price"], 0),
+            "highest_price": round(highest["_price"], 0),
+            "spread_pct": spread_pct,
+            "undercut_pct": undercut_pct,
+            "parity_flag": _parity_badge(undercut_pct),
+            "offers": formatted_offers,
+        })
     latest_matrix.sort(key=lambda x: (x["lead_days"], -x["undercut_pct"]))
 
-    # 全局 KPI
-    mean_disp = round(statistics.mean(disparities_all), 1) if disparities_all else 0.0
     undercut_rate = round(undercut_count / total_group_obs * 100.0, 1) if total_group_obs else 0.0
     wholesaler_wins = sum(c["wins"] for c in channel_win_rates if c["category"] == "Wholesaler / Meta")
     wholesaler_win_share = round(wholesaler_wins / total_wins * 100.0, 1)
-
     unique_hotels = sorted({r["hotel_key"] for r in rows})
     top_channel = channel_win_rates[0]["channel"] if channel_win_rates else "N/A"
     top_channel_pct = channel_win_rates[0]["win_rate_pct"] if channel_win_rates else 0.0
     most_volatile_tier = tier_summary[0]["tier"] if tier_summary else "N/A"
     most_volatile_pct = tier_summary[0]["avg_spread_pct"] if tier_summary else 0.0
 
+    exec_summary_en = (
+        f"Across {len(unique_hotels)} Beijing benchmark hotels ({len(rows)} channel-rate quotes over {len(sample_dates)} day(s)), "
+        f"median undercut vs. Major OTA benchmark is {global_stats['median']:.1f}% (IQR: {global_stats['iqr']:.1f} pp, "
+        f"P25–P75: {global_stats['q1']:.1f}%–{global_stats['q3']:.1f}%, Max: {global_stats['max']:.1f}%). "
+        f"Severe leakage (>5%) occurs in {undercut_rate:.1f}% of observations, with secondary wholesalers accounting for {wholesaler_win_share:.1f}% of lowest-rate wins."
+    )
+    exec_summary_zh = (
+        f"基于北京 {len(unique_hotels)} 家标杆酒店（累计 {len(rows)} 条真实报价、覆盖 {len(sample_dates)} 天），"
+        f"相对主流 OTA 中位数基准的破价中位数为 {global_stats['median']:.1f}%（四分位距 IQR: {global_stats['iqr']:.1f} pp，"
+        f"P25–P75: {global_stats['q1']:.1f}%–{global_stats['q3']:.1f}%，极值 Max: {global_stats['max']:.1f}%）。"
+        f"严重破价（>5%）占比 {undercut_rate:.1f}%，批发商/元搜索渠道占最低价胜率的 {wholesaler_win_share:.1f}%。"
+    )
+
     research_brief = {
-        "title": "Cross-Channel Rate Parity & Wholesaler Leakage in Beijing's International Hotel Market",
+        "title": "Cross-Channel Rate Parity & Wholesaler Leakage in Beijing's Top 50 Hotel Market",
         "subtitle": f"Empirical Evidence from an Automated Longitudinal Panel ({sample_dates[0]} to {latest_date})",
         "author": "Yukun Zhang (Yannick) · BSc in Hospitality Management, Beijing Hospitality Institute",
-        "abstract": (
-            f"This brief examines multi-channel rate parity across {len(unique_hotels)} STR-stratified Beijing hotels "
-            f"({len(rows)} channel-rate observations across {len(sample_dates)} sampling day(s), evaluated at T+1 and T+7 lead times). "
-            f"Using Major OTA median rates as the parity benchmark, average lowest-rate undercut reaches {mean_disp:.1f}%, "
-            f"with {undercut_rate:.1f}% of property-date observations exhibiting severe leakage (>5% below benchmark)."
-        ),
+        "exec_summary_en": exec_summary_en,
+        "exec_summary_zh": exec_summary_zh,
+        "abstract": exec_summary_en,
         "findings": [
-            f"Leading lowest-rate channel: {top_channel} captured {top_channel_pct:.1f}% of all lowest-rate wins across the observed panel.",
-            f"Wholesaler/Meta-leakage share: Secondary wholesalers and meta channels accounted for {wholesaler_win_share:.1f}% of lowest-rate occurrences.",
-            f"Highest price dispersion segment: {most_volatile_tier} exhibited the widest average high-low spread ({most_volatile_pct:.1f}%).",
-            "Lead-time divergence: Comparing T+1 (last-minute) against T+7 (advance purchase) reveals heterogeneous yield protection versus wholesale leakage across hotel tiers.",
+            f"Right-skewed undercut distribution: Mean ({global_stats['mean']:.1f}%) vs. Median ({global_stats['median']:.1f}%), IQR {global_stats['iqr']:.1f} pp, Max {global_stats['max']:.1f}%.",
+            f"Leading lowest-rate channel: {top_channel} captured {top_channel_pct:.1f}% of all lowest-rate wins.",
+            f"Wholesaler/Meta-leakage share: Secondary wholesalers accounted for {wholesaler_win_share:.1f}% of lowest-rate occurrences.",
+            f"Highest dispersion tier: {most_volatile_tier} exhibited the widest average high-low spread ({most_volatile_pct:.1f}%).",
         ],
         "implications": [
-            "Audit static B2B wholesaler allotments via periodic test bookings to identify unauthorized room-rate leakage onto public metasearch sites.",
-            "Deploy Closed User Group (CUG) member rates for T+1 distress inventory rather than lowering public BAR, protecting brand price integrity.",
-            "Standardize tax-inclusive display monitoring across inbound international channels to separate apparent tax-basis variance from true rate undercutting.",
+            "Audit static B2B wholesaler allotments via periodic test bookings to pinpoint unauthorized public metasearch leakage.",
+            "Deploy Closed User Group (CUG) member rates for T+1 distress inventory rather than discounting public BAR.",
+            "Calibrate apparent pre-tax spreads with periodic tax-inclusive domestic vs. inbound spot-checks.",
         ],
         "limitations": [
-            "Pre-tax entry-level base rates only: Xotelo/TripAdvisor feeds do not decompose bed types, breakfast inclusions, or cancellation flexibility.",
-            "China mainland hotels typically incur ~16.6% combined service charge and VAT (10% + 6% compounded); variances under 2%–5% may reflect tax-display differences rather than contractual breaches.",
-            "Scope focuses on international inbound distribution channels (Booking.com, Trip.com, Agoda, TripAdvisor) due to strict login walls on domestic CN OTAs.",
+            "Pre-tax entry-level base rates only: Xotelo/TripAdvisor feeds omit bed types, breakfast, and cancellation attributes.",
+            "China mainland hotels typically incur ~16.6% compounded service charge and VAT (10% + 6%); variances under 2%–5% may reflect display basis differences.",
+            "Four domestic/luxury benchmarks (Fairmont Beijing, China World Hotel, Legendale, VUE Houhai) lacked mappings in the Xotelo feed and are documented as inbound distribution blind spots.",
         ],
     }
 
@@ -314,7 +374,12 @@ def build_summary() -> Dict[str, Any]:
             "observations": len(rows),
             "sample_days": len(sample_dates),
             "sample_hotels": len(unique_hotels),
-            "mean_disparity_pct": mean_disp,
+            "mean_disparity_pct": global_stats["mean"],
+            "median_disparity_pct": global_stats["median"],
+            "q1_pct": global_stats["q1"],
+            "q3_pct": global_stats["q3"],
+            "iqr_pct": global_stats["iqr"],
+            "max_undercut_pct": global_stats["max"],
             "undercut_rate_pct": undercut_rate,
             "wholesaler_win_share_pct": wholesaler_win_share,
             "latest_date": latest_date,
@@ -324,6 +389,9 @@ def build_summary() -> Dict[str, Any]:
         "daily_trend": daily_trend,
         "tiers_present": tiers_present,
         "lead_time_comparison": lead_time_comparison,
+        "ranking_source_summary": ranking_source_summary,
+        "brand_type_summary": brand_type_summary,
+        "top15_undercut": top15_undercut,
         "tier_summary": tier_summary,
         "latest_matrix": latest_matrix,
         "domestic_audit": audit_rows,
@@ -335,4 +403,5 @@ if __name__ == "__main__":
     summary = build_summary()
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"已生成 {OUT_JSON}：观测数={summary['kpis']['observations']}，样本天数={summary['kpis']['sample_days']}，平均破价={summary['kpis']['mean_disparity_pct']}%")
+    k = summary["kpis"]
+    print(f"已生成 {OUT_JSON}：N={k['observations']}, 天数={k['sample_days']}, 酒店={k['sample_hotels']}, Median={k['median_disparity_pct']}%, IQR={k['iqr_pct']} pp, Max={k['max_undercut_pct']}%")
