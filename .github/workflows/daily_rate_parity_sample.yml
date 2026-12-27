@@ -27,9 +27,12 @@ jobs:
       - name: Run stratified Rate Parity sampling
         run: python scripts/sample_rate_parity.py
 
-      - name: Commit and push CSV sample
+      - name: Build panel summary JSON
+        run: python scripts/build_panel_summary.py
+
+      - name: Commit and push CSV sample and panel summary
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/beijing_rate_parity_samples.csv
-          git diff --cached --quiet || (git commit -m "data: daily Beijing hotel rate parity sample" && git push origin main)
+          git add data/beijing_rate_parity_samples.csv docs/panel_summary.json
+          git diff --cached --quiet || (git commit -m "data: daily Beijing hotel rate parity sample & summary" && git push origin main)

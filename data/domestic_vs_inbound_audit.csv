@@ -1,0 +1,3 @@
+audit_date,hotel_name,segment,ctrip_cn_tax_incl_cny,trip_com_est_tax_incl_cny,booking_est_tax_incl_cny,fence_gap_pct,notes
+# 示例（人工双周抽检后可取消注释替换真实数据）:
+# 2026-12-28,北京前门文华东方酒店,Luxury,12800,13250,13500,5.2,携程国内版含税 vs 海外版折算含税抽检（+16.6%参考）

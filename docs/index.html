@@ -1,311 +1,755 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Beijing Hotel Distribution & Rate Parity Dashboard</title>
+  <title>Beijing Hotel Distribution & Rate Parity Observatory</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <style>
-    :root {
-      --bg:#f3f6fb; --card:#fff; --navy:#0b1b3a; --primary:#0066ff; --accent:#ff385c;
-      --accent-soft:#fff1f3; --text:#0f172a; --sub:#475569; --muted:#64748b; --border:#e2e8f0;
-      --green:#059669; --green-soft:#ecfdf5; --amber:#b45309; --amber-soft:#fffbeb;
-      --radius:12px; --shadow:0 1px 3px rgba(15,23,42,.06);
+    :root{
+      --bg:#f4f6fa;--card:#fff;--navy:#0b1b3a;--primary:#0066ff;--accent:#e11d48;
+      --accent-soft:#fff1f2;--text:#0f172a;--sub:#475569;--muted:#64748b;--border:#e2e8f0;
+      --green:#059669;--green-soft:#ecfdf5;--amber:#b45309;--amber-soft:#fffbeb;
+      --red:#be123c;--red-soft:#fff1f2;--purple:#6d28d9;--purple-soft:#f5f3ff;
+      --radius:12px;--shadow:0 1px 3px rgba(15,23,42,.06);
     }
     *{box-sizing:border-box;margin:0;padding:0;}
-    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.5;}
-    header{background:linear-gradient(135deg,#0b1b3a,#102a5c);color:#fff;padding:16px 20px;position:sticky;top:0;z-index:40;box-shadow:0 2px 12px rgba(11,27,58,.18);}
-    .header-inner{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
-    .logo{font-size:19px;font-weight:800;display:flex;align-items:center;gap:10px;}
-    .logo-badge{background:var(--accent);padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700;}
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.55;}
+    header{background:linear-gradient(135deg,#0b1b3a 0%,#132f63 100%);color:#fff;padding:16px 20px;position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(11,27,58,.18);}
+    .header-inner{max-width:1300px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+    .brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;}
+    .brand-pill{background:var(--accent);font-size:10px;font-weight:700;padding:2px 8px;border-radius:12px;letter-spacing:.03em;text-transform:uppercase;}
     .header-right{display:flex;align-items:center;gap:10px;font-size:12px;color:#cbd5e1;flex-wrap:wrap;}
-    .lang-btn{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:16px;padding:4px 12px;font-size:12px;font-weight:700;cursor:pointer;}
-    .wrap{max-width:1280px;margin:16px auto;padding:0 16px;}
-    .kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px;}
-    .kpi-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);}
+    .lang-btn{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.32);border-radius:16px;padding:4px 12px;font-size:12px;font-weight:700;cursor:pointer;}
+    .lang-btn:hover{background:rgba(255,255,255,.25);}
+
+    .tabs-bar{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:60px;z-index:40;}
+    .tabs-inner{max-width:1300px;margin:0 auto;padding:0 16px;display:flex;gap:4px;overflow-x:auto;}
+    .tab-btn{border:none;background:transparent;padding:12px 16px;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;}
+    .tab-btn.active{color:var(--primary);border-bottom-color:var(--primary);}
+    .tab-btn:hover{color:var(--text);}
+
+    .wrap{max-width:1300px;margin:18px auto 32px;padding:0 16px;}
+    .tab-pane{display:none;}
+    .tab-pane.active{display:block;}
+
+    .kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px;}
+    .kpi-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);}
     .kpi-label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;}
-    .kpi-val{font-size:24px;font-weight:800;color:var(--navy);margin-top:2px;}
-    .kpi-sub{font-size:11px;color:var(--green);font-weight:600;margin-top:2px;}
-    .charts-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:12px;margin-bottom:14px;}
-    .chart-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);height:230px;display:flex;flex-direction:column;}
-    .chart-title{font-size:13px;font-weight:700;margin-bottom:8px;}
+    .kpi-val{font-size:25px;font-weight:800;color:var(--navy);margin-top:2px;line-height:1.2;}
+    .kpi-sub{font-size:11px;color:var(--green);font-weight:600;margin-top:3px;}
+
+    .charts-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px;}
+    .charts-grid-2{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;margin-bottom:14px;}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);margin-bottom:14px;}
+    .chart-card{height:255px;display:flex;flex-direction:column;margin-bottom:0;}
+    .card-title{font-size:14px;font-weight:800;color:var(--text);margin-bottom:4px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+    .card-sub{font-size:12px;color:var(--muted);margin-bottom:10px;}
     .chart-box{position:relative;flex:1;min-height:0;}
+
+    .controls-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:10px;}
+    .toggle-pill{display:inline-flex;align-items:center;gap:6px;background:#f1f5f9;border:1px solid var(--border);border-radius:18px;padding:5px 12px;font-size:12px;font-weight:600;cursor:pointer;}
+    .badge{display:inline-block;padding:2px 7px;border-radius:10px;font-size:11px;font-weight:700;white-space:nowrap;}
+    .b-green{background:var(--green-soft);color:var(--green);}
+    .b-amber{background:var(--amber-soft);color:var(--amber);}
+    .b-red{background:var(--red-soft);color:var(--red);}
+    .b-blue{background:#e0f2fe;color:#0369a1;}
+    .b-purple{background:var(--purple-soft);color:var(--purple);}
+    .b-gray{background:#f1f5f9;color:#475569;}
+
+    .table-scroll{overflow-x:auto;}
+    table{width:100%;border-collapse:collapse;font-size:12.5px;}
+    th{text-align:left;padding:9px 10px;background:#f8fafc;border-bottom:1px solid var(--border);color:var(--sub);font-weight:700;white-space:nowrap;}
+    td{padding:10px;border-bottom:1px solid #f1f5f9;vertical-align:top;}
+    .offer-chip{display:inline-flex;align-items:center;gap:4px;background:#f8fafc;border:1px solid var(--border);border-radius:6px;padding:2px 7px;margin:2px 3px 2px 0;text-decoration:none;color:var(--text);font-size:11.5px;white-space:nowrap;}
+    .offer-chip:hover{border-color:var(--primary);color:var(--primary);}
+    .offer-chip.is-best{background:var(--red-soft);border-color:#fecdd3;color:var(--red);font-weight:700;}
+    .offer-chip.is-wholesaler{border-style:dashed;}
+
+    .parity-banner{padding:10px 14px;border-radius:10px;font-size:12.5px;font-weight:600;margin:10px 0;border:1px solid var(--border);background:#f8fafc;color:var(--sub);}
+    .legend-row{display:flex;flex-wrap:wrap;gap:8px;font-size:11px;color:var(--muted);margin-top:6px;}
+
+    /* Tab 2 Explorer */
     .filter-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow);margin-bottom:14px;}
-    .search-row{display:grid;grid-template-columns:minmax(220px,2fr) 150px 150px 180px;gap:8px;margin-bottom:10px;}
-    .filter-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) auto;gap:8px;align-items:end;}
+    .search-row{display:grid;grid-template-columns:minmax(220px,2fr) 150px 150px 190px;gap:8px;margin-bottom:10px;}
+    .filter-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) auto;gap:8px;align-items:end;}
     .search-wrap{position:relative;display:flex;align-items:center;}
     .search-icon{position:absolute;left:11px;width:15px;height:15px;color:var(--muted);pointer-events:none;}
-    input,select{width:100%;padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:13px;background:#fff;outline:none;}
+    input[type=text],input[type=date],select{width:100%;padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:13px;background:#fff;outline:none;}
     #qInput{padding-left:34px;}
     label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:3px;}
-    .btn{padding:8px 12px;border-radius:8px;border:1px solid var(--border);background:#f1f5f9;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;}
+    .btn{padding:8px 12px;border-radius:8px;border:1px solid var(--border);background:#f1f5f9;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;}
     .btn-primary{background:var(--primary);border-color:var(--primary);color:#fff;}
-    .main-grid{display:grid;grid-template-columns:minmax(320px,460px) minmax(0,1fr);gap:14px;align-items:start;}
+    .explorer-grid{display:grid;grid-template-columns:minmax(320px,460px) minmax(0,1fr);gap:14px;align-items:start;}
     .list-col{display:flex;flex-direction:column;gap:9px;max-height:680px;overflow-y:auto;}
-    .card{background:#fff;border:1.5px solid var(--border);border-radius:var(--radius);padding:12px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;box-shadow:var(--shadow);}
-    .card:hover{border-color:var(--primary);}
-    .card.active{border-color:var(--accent);background:var(--accent-soft);}
-    .h-name{font-size:14px;font-weight:700;word-break:break-word;}
-    .h-en{font-size:11px;color:var(--muted);margin:2px 0;}
-    .h-geo{font-size:11px;color:#0369a1;margin:4px 0;}
-    .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;}
-    .tag{font-size:11px;font-weight:600;padding:1px 6px;border-radius:4px;}
-    .tag-d{background:#e0f2fe;color:#0369a1;}
-    .tag-b{background:#f1f5f9;color:#334155;}
-    .tag-t{background:var(--amber-soft);color:var(--amber);}
-    .tag-r{background:#dbeafe;color:#1d4ed8;}
-    .price-col{text-align:right;min-width:78px;flex-shrink:0;}
-    .price-num{font-size:18px;font-weight:800;color:var(--accent);}
-    .detail{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);position:sticky;top:76px;}
-    .ota-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0;}
-    .ota-card{border:1px solid var(--border);border-radius:10px;padding:12px;background:#f8fafc;display:flex;flex-direction:column;gap:8px;}
+    .h-card{background:#fff;border:1.5px solid var(--border);border-radius:var(--radius);padding:12px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;box-shadow:var(--shadow);}
+    .h-card:hover{border-color:var(--primary);}
+    .h-card.active{border-color:var(--accent);background:var(--accent-soft);}
+    .detail-sticky{position:sticky;top:116px;}
+    .ota-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px;}
+    .ota-card{border:1px solid var(--border);border-radius:10px;padding:12px;background:#f8fafc;display:flex;flex-direction:column;gap:6px;}
     .ota-btn{display:block;text-align:center;text-decoration:none;background:var(--navy);color:#fff;padding:7px 10px;border-radius:6px;font-size:12px;font-weight:700;}
-    .ota-btn:hover{opacity:.9;}
-    .parity-box{padding:10px 14px;border-radius:10px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;font-size:13px;margin:10px 0;}
-    footer{text-align:center;font-size:12px;color:var(--muted);padding:24px 16px;}
-    @media(max-width:960px){
+
+    /* Tab 3 Brief */
+    .brief-paper{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:28px 34px;box-shadow:var(--shadow);max-width:960px;margin:0 auto;}
+    .brief-paper h1{font-size:22px;color:var(--navy);margin-bottom:4px;}
+    .brief-paper h2{font-size:15px;color:var(--navy);margin:18px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--border);}
+    .brief-paper p,.brief-paper li{font-size:13.5px;color:var(--text);margin-bottom:6px;}
+    .brief-paper ul{padding-left:20px;}
+
+    footer{text-align:center;font-size:12px;color:var(--muted);padding:22px 16px;}
+    @media(max-width:1024px){
       .kpi-grid{grid-template-columns:repeat(2,1fr);}
-      .charts-grid,.main-grid,.search-row{grid-template-columns:1fr;}
+      .charts-grid-3,.charts-grid-2,.explorer-grid,.search-row{grid-template-columns:1fr;}
       .filter-row{grid-template-columns:repeat(2,1fr);}
-      .detail{position:static;}
+      .detail-sticky{position:static;}
+      .tabs-bar{top:56px;}
+    }
+    @media print{
+      header,.tabs-bar,.no-print,footer{display:none!important;}
+      body{background:#fff;}
+      .wrap{margin:0;padding:0;max-width:none;}
+      .tab-pane{display:none!important;}
+      #tab-brief{display:block!important;}
+      .brief-paper{border:none;box-shadow:none;padding:0;max-width:none;}
     }
   </style>
 </head>
 <body>
   <header>
     <div class="header-inner">
-      <div class="logo">京住比价 <span class="logo-badge">Rate Parity Portfolio</span></div>
+      <div class="brand">
+        <span id="brandTitle">Beijing Hotel Rate Parity Observatory</span>
+        <span class="brand-pill">Live Panel</span>
+      </div>
       <div class="header-right">
-        <span id="hSub">Beijing Hotel Multi-Channel Distribution Dashboard · Beijing Hospitality Institute</span>
-        <button id="langBtn" class="lang-btn" type="button">EN / 中文</button>
+        <span id="headerSub">Serverless Longitudinal Pipeline · Beijing Hospitality Institute</span>
+        <button id="langBtn" class="lang-btn" type="button">中文 / EN</button>
       </div>
     </div>
   </header>
 
-  <div class="wrap">
-    <div class="kpi-grid">
-      <div class="kpi-card"><div class="kpi-label" id="k1l">全城基准库酒店</div><div class="kpi-val" id="kTotal">—</div><div class="kpi-sub">AMap + TripAdvisor/Xotelo</div></div>
-      <div class="kpi-card"><div class="kpi-label" id="k2l">国际渠道可直达门店</div><div class="kpi-val" id="kLive">—</div><div class="kpi-sub">Booking / Trip.com / Agoda</div></div>
-      <div class="kpi-card"><div class="kpi-label" id="k3l">覆盖北京行政区</div><div class="kpi-val">16</div><div class="kpi-sub">15 Subway Lines Linked</div></div>
-      <div class="kpi-card"><div class="kpi-label" id="k4l">主流酒店集团</div><div class="kpi-val">12</div><div class="kpi-sub" id="kSnap">Static Cloud Portfolio Build</div></div>
+  <nav class="tabs-bar">
+    <div class="tabs-inner">
+      <button class="tab-btn active" data-tab="observatory" type="button" id="tabBtn1">1. Empirical Parity Observatory</button>
+      <button class="tab-btn" data-tab="explorer" type="button" id="tabBtn2">2. Beijing 7,531 Hotel Explorer</button>
+      <button class="tab-btn" data-tab="brief" type="button" id="tabBtn3">3. Research Brief & Methodology</button>
     </div>
+  </nav>
 
-    <div class="charts-grid">
-      <div class="chart-card"><div class="chart-title" id="c1t">北京 Top 10 行政区酒店供给分布 (Supply by District)</div><div class="chart-box"><canvas id="distChart"></canvas></div></div>
-      <div class="chart-card"><div class="chart-title" id="c2t">酒店星级/档次结构 (Tier Segmentation)</div><div class="chart-box"><canvas id="tierChart"></canvas></div></div>
-    </div>
-
-    <div class="filter-card">
-      <div class="search-row">
-        <div class="search-wrap">
-          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input id="qInput" type="text" placeholder="Search Chinese/English name (e.g. Mandarin, 全季, Marriott)" />
+  <main class="wrap">
+    <!-- TAB 1: Empirical Parity Observatory -->
+    <section id="tab-observatory" class="tab-pane active">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label" id="kObsLabel">Total Observations (N)</div>
+          <div class="kpi-val" id="kObs">—</div>
+          <div class="kpi-sub" id="kObsSub">Loading panel CSV...</div>
         </div>
-        <input id="ciInput" type="date" />
-        <input id="coInput" type="date" />
-        <select id="anchorSel"></select>
+        <div class="kpi-card">
+          <div class="kpi-label" id="kDispLabel">Mean Undercut vs. Benchmark</div>
+          <div class="kpi-val" id="kDisp">—</div>
+          <div class="kpi-sub" id="kDispSub">Benchmark: Major OTA Median</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" id="kUnderLabel">Severe Leakage Rate (&gt;5%)</div>
+          <div class="kpi-val" id="kUnder">—</div>
+          <div class="kpi-sub" id="kUnderSub">Wholesaler Win Share: —</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" id="kUpdLabel">Latest Automated Run (UTC+8)</div>
+          <div class="kpi-val" id="kUpd" style="font-size:18px;padding-top:4px;">—</div>
+          <div class="kpi-sub" id="kUpdSub">GitHub Actions Daily Cron</div>
+        </div>
       </div>
-      <div class="filter-row">
-        <div><label id="lDist">行政区</label><select id="distSel"><option value="">全部区域 / All</option></select></div>
-        <div><label id="lSubway">地铁线</label><select id="subSel"><option value="">全部地铁线 / All</option></select></div>
-        <div><label id="lStation">具体站点</label><select id="staSel" disabled><option value="">先选地铁线</option></select></div>
-        <div><label id="lTier">星级档次</label><select id="tierSel"><option value="">全部星级 / All</option><option value="奢华五星">奢华五星 Luxury</option><option value="高端四星/五星">高端四星/五星 Upscale</option><option value="舒适中端">舒适中端 Midscale</option><option value="经济连锁">经济连锁 Economy</option></select></div>
-        <div><label id="lSort">排序</label><select id="sortSel"><option value="dist">距离最近 Distance ↑</option><option value="rating">评分最高 Rating ↓</option><option value="price">参考档位 Price ↑</option></select></div>
-        <button id="resetBtn" class="btn" type="button">重置 / Reset</button>
-      </div>
-      <div id="metaInfo" style="font-size:12px;color:var(--muted);margin-top:8px;">Loading dataset...</div>
-    </div>
 
-    <div class="main-grid">
-      <div id="listCol" class="list-col"></div>
-      <aside id="detailPanel" class="detail"><div style="color:var(--muted);font-size:13px;">Select a property on the left to inspect multi-channel booking links & live rate parity details.</div></aside>
-    </div>
-  </div>
+      <div id="earlyPanelBanner" class="parity-banner" style="background:#eff6ff;border-color:#bfdbfe;color:#1e40af;margin-top:0;margin-bottom:12px;" hidden></div>
+
+      <div class="charts-grid-3">
+        <div class="card chart-card">
+          <div class="card-title" id="cWinTitle">Lowest-Rate Win Rate by Channel</div>
+          <div class="chart-box"><canvas id="winChart"></canvas></div>
+        </div>
+        <div class="card chart-card">
+          <div class="card-title" id="cTrendTitle">Daily Rate Spread Trend (%)</div>
+          <div class="chart-box"><canvas id="trendChart"></canvas></div>
+        </div>
+        <div class="card chart-card">
+          <div class="card-title" id="cLeadTitle">Lead-Time Spread (T+1 vs. T+7)</div>
+          <div class="chart-box"><canvas id="leadChart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="controls-row">
+          <div>
+            <div class="card-title" id="matrixTitle">Latest Verified Cross-Channel Rate Matrix</div>
+            <div class="card-sub" id="matrixSub">Pre-tax room-only base rates (Xotelo / TripAdvisor). Click any offer chip to verify live rates.</div>
+          </div>
+          <label class="toggle-pill">
+            <input id="taxToggle" type="checkbox" />
+            <span id="taxToggleText">Est. Tax-Inclusive (+16.6% China VAT &amp; Service Ref.)</span>
+          </label>
+        </div>
+        <div class="parity-banner" id="parityLegend">
+          <span class="badge b-green">&lt;2% 价格一致 · In Parity</span>
+          <span class="badge b-amber">2–5% 轻度价差 · Minor Variance</span>
+          <span class="badge b-red">&gt;5% 严重破价 · Severe Leakage</span>
+          <span style="margin-left:8px;font-weight:500;" id="taxNoteText">表观价差 vs 真实价差 (Apparent vs. True Disparity)：中国大陆酒店通常含约 16.6% 复利税费（10% 服务费 Service Charge + 6% 增值税 VAT）。</span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th id="thHotel">Property / STR Segment</th>
+                <th id="thLead">Stay &amp; Lead</th>
+                <th id="thBench">Benchmark</th>
+                <th id="thLowest">Lowest Channel</th>
+                <th id="thFlag">Parity Status</th>
+                <th id="thOffers">All Channel Offers</th>
+              </tr>
+            </thead>
+            <tbody id="matrixBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Beijing 7,531 Hotel Explorer -->
+    <section id="tab-explorer" class="tab-pane">
+      <div class="charts-grid-2">
+        <div class="card chart-card">
+          <div class="card-title" id="cDistTitle">Supply Distribution by District (Top 10)</div>
+          <div class="chart-box"><canvas id="distChart"></canvas></div>
+        </div>
+        <div class="card chart-card">
+          <div class="card-title" id="cTierTitle">Property Tier Segmentation</div>
+          <div class="chart-box"><canvas id="tierChart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="filter-card">
+        <div class="search-row">
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="qInput" type="text" placeholder="Search EN / ZH name (e.g., Mandarin, Atour, 全季)" />
+          </div>
+          <input id="ciInput" type="date" />
+          <input id="coInput" type="date" />
+          <select id="anchorSel"></select>
+        </div>
+        <div class="filter-row">
+          <div><label id="lDist">District</label><select id="distSel"><option value="">All Districts</option></select></div>
+          <div><label id="lSubway">Subway Line</label><select id="subSel"><option value="">All Lines</option></select></div>
+          <div><label id="lStation">Station</label><select id="staSel" disabled><option value="">Select line first</option></select></div>
+          <div><label id="lTier">Tier Segment</label><select id="tierSel"><option value="">All Tiers</option><option value="奢华五星">Luxury (奢华五星)</option><option value="高端四星/五星">Upscale (高端四/五星)</option><option value="舒适中端">Midscale (舒适中端)</option><option value="经济连锁">Economy (经济连锁)</option></select></div>
+          <div><label id="lRating">Guest Rating</label><select id="ratingSel"><option value="0">All Ratings</option><option value="4.0">4.0+</option><option value="4.5">4.5+</option><option value="4.8">4.8+</option></select></div>
+          <div>
+            <label for="priceRange"><span id="lPriceCap">Max Ref. Price</span>: <strong id="priceCapVal">¥2500</strong></label>
+            <input id="priceRange" type="range" min="200" max="2500" step="50" value="2500" />
+          </div>
+          <button id="resetBtn" class="btn" type="button">Reset</button>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;flex-wrap:wrap;gap:8px;">
+          <div id="metaInfo" style="font-size:12px;color:var(--muted);">Loading baseline dataset...</div>
+          <select id="sortSel" style="width:auto;padding:4px 8px;font-size:12px;">
+            <option value="dist">Distance ↑</option>
+            <option value="rating">Rating ↓</option>
+            <option value="price">Ref. Price ↑</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="explorer-grid">
+        <div id="listCol" class="list-col"></div>
+        <aside id="detailPanel" class="card detail-sticky">
+          <div style="color:var(--muted);font-size:13px;">Select a property on the left to inspect pre-filled OTA links and data-confidence metadata.</div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 3: Executive Research Brief -->
+    <section id="tab-brief" class="tab-pane">
+      <div class="controls-row no-print" style="max-width:960px;margin:0 auto 12px;">
+        <div style="font-size:13px;color:var(--sub);" id="briefHint">Auto-generated from live longitudinal CSV panel data. Ready for A4 PDF export.</div>
+        <button class="btn btn-primary" type="button" onclick="window.print()">Export PDF Brief</button>
+      </div>
+      <article class="brief-paper" id="briefPaper">
+        <h1>Loading research brief...</h1>
+      </article>
+    </section>
+  </main>
 
   <footer>
-    Independent Academic Portfolio Project · Author: Yukun Zhang (Yannick), <strong>Beijing Hospitality Institute</strong><br/>
-    <a href="https://github.com/yannickkzh/beijing-hotel-compare" target="_blank" rel="noopener">GitHub Source & Architecture Docs</a>
+    Independent Academic Portfolio · Author: Yukun Zhang (Yannick), <strong>Beijing Hospitality Institute</strong><br/>
+    <a href="https://github.com/yannickkzh/beijing-hotel-compare" target="_blank" rel="noopener">GitHub Repository &amp; Automated ETL Source</a>
   </footer>
 
   <script>
+    const TAX_MULT = 1.166;
+    let PANEL = null;
     let DATA = null;
-    let LANG = "zh";
+    let LANG = localStorage.getItem("bhi_lang") || "en";
+    let SHOW_TAX_INCL = false;
     let SELECTED_ID = null;
+    let charts = {};
+
+    const I18N = {
+      en: {
+        brandTitle: "Beijing Hotel Rate Parity Observatory · 北京酒店多渠道定价观测台",
+        headerSub: "Serverless Longitudinal Pipeline 无服务器纵向数据管道 · Beijing Hospitality Institute",
+        tab1: "1. Empirical Observatory · 实证监测看板",
+        tab2: "2. 7,531 Hotel Explorer · 全城基准库",
+        tab3: "3. Research Brief & Glossary · 简报与术语",
+        kObsLabel: "Total Observations · 累计观测样本 (N)",
+        kDispLabel: "Mean Undercut · 平均破价幅度",
+        kUnderLabel: "Severe Leakage Rate · 严重破价率 (>5%)",
+        kUpdLabel: "Latest Automated Run · 最新采样 (UTC+8)",
+        cWinTitle: "Lowest-Rate Win Rate · 渠道最低价胜率",
+        cTrendTitle: "Daily Rate Spread Trend · 日度离散趋势 (%)",
+        cLeadTitle: "Lead-Time Spread · 提前期价差 (T+1 vs T+7)",
+        matrixTitle: "Latest Verified Rate Matrix · 最新真实跨渠道报价矩阵",
+        matrixSub: "Pre-tax Room-Only Base Rate 基础房型税前参考价 (Xotelo / TripAdvisor) · 点击任意渠道核验实时价",
+        taxToggleText: "Est. Tax-Inclusive 估算含税参考 (+16.6% VAT & Service)",
+        thHotel: "Property / STR Segment 酒店与档次",
+        thLead: "Stay & Lead 入住与提前期",
+        thBench: "Benchmark 基准价",
+        thLowest: "Lowest 最低渠道",
+        thFlag: "RAG Status 预警状态",
+        thOffers: "All Channel Offers 全部渠道报价",
+        cDistTitle: "Supply by District (Top 10) · 行政区供给分布",
+        cTierTitle: "Tier Segmentation · 星级与档次结构",
+        lDist: "District 行政区", lSubway: "Subway 地铁线", lStation: "Station 站点",
+        lTier: "Tier 档次", lRating: "Rating 评分", lPriceCap: "Max Price 最高参考价",
+      },
+      zh: {
+        brandTitle: "北京酒店多渠道定价观测台 · Beijing Hotel Rate Parity Observatory",
+        headerSub: "无服务器纵向数据管道 Serverless Longitudinal Pipeline · Beijing Hospitality Institute",
+        tab1: "1. 实证监测看板 · Empirical Observatory",
+        tab2: "2. 全城基准库 · 7,531 Hotel Explorer",
+        tab3: "3. 研究简报与术语表 · Brief & Glossary",
+        kObsLabel: "累计观测样本 · Total Observations (N)",
+        kDispLabel: "平均破价幅度 · Mean Undercut",
+        kUnderLabel: "严重破价率 (>5%) · Severe Leakage Rate",
+        kUpdLabel: "最新自动采样 (UTC+8) · Latest Run",
+        cWinTitle: "渠道最低价胜率 · Lowest-Rate Win Rate",
+        cTrendTitle: "日度价差离散趋势 · Daily Spread Trend (%)",
+        cLeadTitle: "提前期价差对比 · Lead-Time Spread (T+1 vs T+7)",
+        matrixTitle: "最新真实跨渠道报价矩阵 · Latest Verified Rate Matrix",
+        matrixSub: "基础房型税前参考价 Pre-tax Room-Only Base Rate (Xotelo / TripAdvisor) · 点击标签核验实时价",
+        taxToggleText: "估算含税参考 (+16.6% 增值税及服务费) · Est. Tax-Inclusive",
+        thHotel: "酒店与档次 · Property / STR Segment",
+        thLead: "入住与提前期 · Stay & Lead",
+        thBench: "基准价 · Benchmark",
+        thLowest: "最低渠道 · Lowest",
+        thFlag: "RAG 预警 · Parity Status",
+        thOffers: "全部渠道报价 · All Offers",
+        cDistTitle: "北京 Top 10 行政区供给分布 · Supply by District",
+        cTierTitle: "星级与档次结构 · Tier Segmentation",
+        lDist: "行政区 District", lSubway: "地铁线 Subway", lStation: "具体站点 Station",
+        lTier: "星级档次 Tier", lRating: "用户评分 Rating", lPriceCap: "最高参考价 Max Price",
+      }
+    };
 
     function esc(s){return String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
-    function hav(a,b,c,d){const R=6371,r=Math.PI/180,dLat=(c-a)*r,dLon=(d-b)*r,x=Math.sin(dLat/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(dLon/2)**2;return 2*R*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));}
-    function initDates(){
-      const now=new Date(Date.now()+8*3600e3), tmr=new Date(now.getTime()+86400e3);
-      document.getElementById("ciInput").value=now.toISOString().slice(0,10);
-      document.getElementById("coInput").value=tmr.toISOString().slice(0,10);
+    function hav(a,b,c,d){const R=6371,r=Math.PI/180,dL=(c-a)*r,dO=(d-b)*r,x=Math.sin(dL/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(dO/2)**2;return 2*R*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));}
+    function fmtPrice(p){return `¥${Math.round(SHOW_TAX_INCL ? p * TAX_MULT : p).toLocaleString()}`;}
+    function hasZh(s){return /[\u4e00-\u9fff]/.test(s||"");}
+
+    function applyI18n(){
+      const t = I18N[LANG];
+      document.getElementById("brandTitle").textContent = t.brandTitle;
+      document.getElementById("headerSub").textContent = t.headerSub;
+      document.getElementById("tabBtn1").textContent = t.tab1;
+      document.getElementById("tabBtn2").textContent = t.tab2;
+      document.getElementById("tabBtn3").textContent = t.tab3;
+      document.getElementById("kObsLabel").textContent = t.kObsLabel;
+      document.getElementById("kDispLabel").textContent = t.kDispLabel;
+      document.getElementById("kUnderLabel").textContent = t.kUnderLabel;
+      document.getElementById("kUpdLabel").textContent = t.kUpdLabel;
+      document.getElementById("cWinTitle").textContent = t.cWinTitle;
+      document.getElementById("cTrendTitle").textContent = t.cTrendTitle;
+      document.getElementById("cLeadTitle").textContent = t.cLeadTitle;
+      document.getElementById("matrixTitle").textContent = t.matrixTitle;
+      document.getElementById("matrixSub").textContent = t.matrixSub;
+      document.getElementById("taxToggleText").textContent = t.taxToggleText;
+      document.getElementById("thHotel").textContent = t.thHotel;
+      document.getElementById("thLead").textContent = t.thLead;
+      document.getElementById("thBench").textContent = t.thBench;
+      document.getElementById("thLowest").textContent = t.thLowest;
+      document.getElementById("thFlag").textContent = t.thFlag;
+      document.getElementById("thOffers").textContent = t.thOffers;
+      document.getElementById("cDistTitle").textContent = t.cDistTitle;
+      document.getElementById("cTierTitle").textContent = t.cTierTitle;
+      document.getElementById("lDist").textContent = t.lDist;
+      document.getElementById("lSubway").textContent = t.lSubway;
+      document.getElementById("lStation").textContent = t.lStation;
+      document.getElementById("lTier").textContent = t.lTier;
+      document.getElementById("lRating").textContent = t.lRating;
+      document.getElementById("lPriceCap").textContent = t.lPriceCap;
+      if (PANEL) renderPanel();
+      if (DATA) renderList();
+      if (SELECTED_ID && DATA) renderDetail(DATA.hotels.find(x => x.id === SELECTED_ID));
     }
 
-    function renderCharts(an){
-      new Chart(document.getElementById("distChart"),{
-        type:"bar",
-        data:{labels:an.district_distribution.map(x=>x.district),datasets:[{data:an.district_distribution.map(x=>x.count),backgroundColor:"rgba(0,102,255,.8)",borderRadius:5}]},
-        options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true}}}
-      });
-      new Chart(document.getElementById("tierChart"),{
-        type:"doughnut",
-        data:{labels:an.tier_distribution.map(x=>x.tier),datasets:[{data:an.tier_distribution.map(x=>x.count),backgroundColor:["#0b1b3a","#0066ff","#10b981","#f59e0b"]}]},
-        options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:"right",labels:{boxWidth:10,font:{size:11}}}}}
-      });
-    }
+    function destroyChart(id){ if (charts[id]) { charts[id].destroy(); delete charts[id]; } }
 
-    function getAnchorPoint(){
-      const sub=document.getElementById("subSel").value;
-      const sta=document.getElementById("staSel").value;
-      if(sub && sta && DATA.subway_map[sub]){
-        const found=DATA.subway_map[sub].find(x=>x.name===sta);
-        if(found) return {name:sta+"站",lat:found.lat,lon:found.lon,isStation:true};
+    function renderPanel(){
+      if (!PANEL) return;
+      const k = PANEL.kpis || {};
+      document.getElementById("kObs").textContent = Number(k.observations || 0).toLocaleString();
+      document.getElementById("kObsSub").textContent = `${k.sample_hotels || 0} hotels · ${k.sample_days || 0} day(s)`;
+      document.getElementById("kDisp").textContent = `${Number(k.mean_disparity_pct || 0).toFixed(1)}%`;
+      document.getElementById("kUnder").textContent = `${Number(k.undercut_rate_pct || 0).toFixed(1)}%`;
+      document.getElementById("kUnderSub").textContent = `Wholesaler Win Share: ${Number(k.wholesaler_win_share_pct || 0).toFixed(1)}%`;
+      document.getElementById("kUpd").textContent = (k.latest_sampled_at || k.latest_date || "—").slice(0, 16).replace("T", " ");
+
+      // 早期纵向数据 (<7 天) 专业状态提示条
+      const earlyBanner = document.getElementById("earlyPanelBanner");
+      const days = Number(k.sample_days || 0);
+      if (earlyBanner && days > 0) {
+        earlyBanner.hidden = false;
+        if (days < 7) {
+          earlyBanner.innerHTML = LANG === "en"
+            ? `🔄 <strong>Longitudinal Collection Active (Day ${days})</strong> · 纵向面板采集运行中（第 ${days} 天）：Multi-day trend &amp; Weekday vs. Weekend comparison auto-enrich daily at 10:00 CST (UTC+8).`
+            : `🔄 <strong>纵向面板采集运行中（第 ${days} 天 · Day ${days}）</strong>：多日趋势与工作日/周末对比将于每日 10:00 CST（UTC+8）由 GitHub Actions 自动累积丰富。`;
+        } else {
+          earlyBanner.innerHTML = LANG === "en"
+            ? `✅ <strong>Longitudinal Panel Active (${days} Days Collected)</strong> · 已稳定采集 ${days} 天：Automated daily runs at 10:00 CST (UTC+8).`
+            : `✅ <strong>纵向面板已稳定采集 ${days} 天</strong>：每日 10:00 CST（UTC+8）持续自动更新。`;
+        }
       }
-      const aid=document.getElementById("anchorSel").value;
-      const a=DATA.anchors.find(x=>x.id===aid)||DATA.anchors[0];
-      return {name:a.name,lat:a.lat,lon:a.lon,isStation:false};
-    }
 
-    function renderList(){
-      const q=document.getElementById("qInput").value.trim().toLowerCase();
-      const dist=document.getElementById("distSel").value;
-      const sub=document.getElementById("subSel").value;
-      const sta=document.getElementById("staSel").value;
-      const tier=document.getElementById("tierSel").value;
-      const sort=document.getElementById("sortSel").value;
-      const anchor=getAnchorPoint();
-
-      let items=DATA.hotels.filter(h=>{
-        if(q && !(h.n.toLowerCase().includes(q)||h.e.toLowerCase().includes(q)||h.d.toLowerCase().includes(q)||h.b.toLowerCase().includes(q))) return false;
-        if(dist && h.d!==dist) return false;
-        if(tier && h.t!==tier) return false;
-        if(sub && !sta && !(h.sl||[]).includes(sub)) return false;
-        return true;
-      }).map(h=>({...h, dk:hav(h.la,h.lo,anchor.lat,anchor.lon)}));
-
-      if(anchor.isStation) items=items.filter(h=>h.dk<=3.5);
-      if(sort==="dist") items.sort((a,b)=>a.dk-b.dk);
-      else if(sort==="rating") items.sort((a,b)=>b.r-a.r||a.dk-b.dk);
-      else items.sort((a,b)=>((a.sp?.p??a.ep)-(b.sp?.p??b.ep)));
-
-      const shown=items.slice(0,50);
-      document.getElementById("metaInfo").textContent=LANG==="en"
-        ? `Matched ${items.length} live-linked Beijing properties (showing top ${shown.length})`
-        : `共匹配 ${items.length} 家国际可比价北京酒店（展示前 ${shown.length} 家）`;
-
-      const list=document.getElementById("listCol");
-      list.innerHTML=shown.map(h=>`
-        <div class="card ${h.id===SELECTED_ID?"active":""}" data-id="${h.id}">
-          <div style="min-width:0;flex:1;">
-            <div class="h-name">${esc(h.n)}</div>
-            ${h.e!==h.n?`<div class="h-en">${esc(h.e)}</div>`:""}
-            <div class="h-geo">📍 ${esc(anchor.name)} ${h.dk.toFixed(1)} km ${h.ns?`· 🚇 ${esc(h.ns)}`:""}</div>
-            <div class="tags">
-              <span class="tag tag-d">${esc(h.d)}</span>
-              <span class="tag tag-b">${esc(h.b)}</span>
-              <span class="tag tag-t">${esc(h.t)}</span>
-              <span class="tag tag-r">★ ${h.r.toFixed(1)}</span>
-            </div>
-          </div>
-          <div class="price-col">
-            <div class="price-num">¥${Math.round(h.sp?.p??h.ep)}</div>
-            <div style="font-size:10px;color:${h.sp?"var(--green)":"var(--muted)"};font-weight:600;">${h.sp?esc(h.sp.s):"Ref. Tier"}</div>
-          </div>
-        </div>
-      `).join("");
-
-      list.querySelectorAll(".card").forEach(el=>{
-        el.onclick=()=>{SELECTED_ID=Number(el.dataset.id);renderList();renderDetail(DATA.hotels.find(x=>x.id===SELECTED_ID));};
+      // Win Rate Chart
+      destroyChart("win");
+      const wins = PANEL.channel_win_rates || [];
+      charts.win = new Chart(document.getElementById("winChart"), {
+        type: "bar",
+        data: {
+          labels: wins.map(w => w.channel),
+          datasets: [{
+            label: "Win Rate (%)",
+            data: wins.map(w => w.win_rate_pct),
+            backgroundColor: wins.map(w => w.category === "Major OTA" ? "#0066ff" : (w.category === "Official / Direct" ? "#059669" : "#e11d48")),
+            borderRadius: 5,
+          }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
       });
-      if(!SELECTED_ID && shown.length>0){SELECTED_ID=shown[0].id;renderDetail(shown[0]);list.querySelector(".card")?.classList.add("active");}
+
+      // Trend Chart
+      destroyChart("trend");
+      const tr = PANEL.daily_trend || [];
+      const colors = { Luxury: "#0b1b3a", Upscale: "#0066ff", Midscale: "#059669", Boutique: "#e11d48", Overall: "#64748b" };
+      const seriesKeys = tr.length > 0 ? ["Overall", ...(PANEL.tiers_present || [])] : [];
+      charts.trend = new Chart(document.getElementById("trendChart"), {
+        type: tr.length <= 1 ? "bar" : "line",
+        data: {
+          labels: tr.map(x => x.date),
+          datasets: seriesKeys.map(sk => ({
+            label: sk,
+            data: tr.map(x => x[sk] ?? 0),
+            borderColor: colors[sk] || "#475569",
+            backgroundColor: colors[sk] || "#475569",
+            tension: 0.25,
+          }))
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom", labels: { boxWidth: 10, font: { size: 10 } } } }, scales: { y: { beginAtZero: true } } }
+      });
+
+      // Lead-Time Chart
+      destroyChart("lead");
+      const lt = PANEL.lead_time_comparison || [];
+      charts.lead = new Chart(document.getElementById("leadChart"), {
+        type: "bar",
+        data: {
+          labels: lt.map(x => x.tier),
+          datasets: [
+            { label: "T+1 (Last-Minute)", data: lt.map(x => x.t1_avg_spread_pct), backgroundColor: "#0b1b3a", borderRadius: 4 },
+            { label: "T+7 (Advance)", data: lt.map(x => x.t7_avg_spread_pct), backgroundColor: "#0066ff", borderRadius: 4 },
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom", labels: { boxWidth: 10, font: { size: 10 } } } }, scales: { y: { beginAtZero: true } } }
+      });
+
+      renderMatrix();
+      renderBrief();
     }
 
-    function renderDetail(h){
-      if(!h) return;
-      const ci=document.getElementById("ciInput").value;
-      const co=document.getElementById("coInput").value;
-      const kw=encodeURIComponent(h.e||h.n);
-      const urls={
-        booking:`https://www.booking.com/searchresults.zh-cn.html?ss=${kw}&checkin=${ci}&checkout=${co}&group_adults=2&no_rooms=1&selected_currency=CNY`,
-        trip:`https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=${ci}&checkout=${co}&keyword=${kw}&curr=CNY`,
-        agoda:`https://www.agoda.com/zh-cn/search?city=16440&checkIn=${ci}&checkOut=${co}&rooms=1&adults=2&textToSearch=${kw}&currencyCode=CNY`,
-        ta:`https://www.tripadvisor.com/Hotel_Review-${h.k}.html`
-      };
-      const isEn=LANG==="en";
-      document.getElementById("detailPanel").innerHTML=`
-        <h2 style="font-size:20px;">${esc(h.n)}</h2>
-        ${h.e!==h.n?`<div style="font-size:13px;color:var(--muted);">${esc(h.e)}</div>`:""}
-        <div class="tags" style="margin:8px 0;">
-          <span class="tag tag-d">${esc(h.d)}</span>
-          <span class="tag tag-b">${esc(h.b)}</span>
-          <span class="tag tag-t">${esc(h.t)}</span>
-          <span class="tag tag-r">★ ${h.r.toFixed(1)}</span>
-        </div>
-        <div class="parity-box">
-          <strong>${isEn?"Direct Channel & Rate Parity Check":"多渠道直达与价格一致性核验"}</strong><br/>
-          ${isEn
-            ?"Click any channel below with pre-filled Beijing & stay dates to verify live tax-inclusive rates and detect rate undercutting. (Full live API backend runs locally via FastAPI + Xotelo.)"
-            :"点击下方任一平台即可直达携带当前入离日期的官方页面核验实时含税价。（完整后端实时 API 抓取与 Rate Parity 诊断引擎见 GitHub 源码 FastAPI 服务。）"}
-        </div>
-        <div class="ota-grid">
-          <div class="ota-card"><strong>Booking.com</strong><div style="font-size:12px;color:var(--sub);">${isEn?"Exact English name + stay dates":"纯净英文全名 + 入离日期搜索"}</div><a class="ota-btn" href="${urls.booking}" target="_blank" rel="noopener">${isEn?"Check Live Rate":"查看 Booking.com 实时价"}</a></div>
-          <div class="ota-card"><strong>Trip.com</strong><div style="font-size:12px;color:var(--sub);">${isEn?"Ctrip International (city=1)":"携程海外版北京直达"}</div><a class="ota-btn" href="${urls.trip}" target="_blank" rel="noopener">${isEn?"Check Live Rate":"查看 Trip.com 实时价"}</a></div>
-          <div class="ota-card"><strong>Agoda</strong><div style="font-size:12px;color:var(--sub);">${isEn?"Beijing (city=16440)":"Agoda 北京直达"}</div><a class="ota-btn" href="${urls.agoda}" target="_blank" rel="noopener">${isEn?"Check Live Rate":"查看 Agoda 实时价"}</a></div>
-          <div class="ota-card"><strong>TripAdvisor Official</strong><div style="font-size:12px;color:var(--sub);">${isEn?"100% Exact Property ID":"100% 精确单店详情页"} (${esc(h.k)})</div><a class="ota-btn" style="background:var(--primary);" href="${urls.ta}" target="_blank" rel="noopener">${isEn?"Open Exact Property":"直达该酒店官方详情页"}</a></div>
+    function renderMatrix(){
+      const tbody = document.getElementById("matrixBody");
+      const rows = (PANEL && PANEL.latest_matrix) || [];
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--muted);">No panel observations yet.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = rows.map(r => {
+        const flagCls = r.parity_flag === "in_parity" ? "b-green" : (r.parity_flag === "minor_variance" ? "b-amber" : "b-red");
+        const flagText = r.parity_flag === "in_parity"
+          ? "价格一致 · In Parity"
+          : (r.parity_flag === "minor_variance" ? `轻度价差 · Minor (${r.undercut_pct}%)` : `严重破价 · Undercut -${r.undercut_pct}%`);
+        const chips = (r.offers || []).map((o, idx) => {
+          const cls = `offer-chip ${idx === 0 ? "is-best" : ""} ${o.category === "Wholesaler / Meta" ? "is-wholesaler" : ""}`;
+          return `<a class="${cls}" href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.vendor)} ${fmtPrice(o.price)} ↗</a>`;
+        }).join("");
+        return `
+          <tr>
+            <td><strong>${esc(r.hotel_en)}</strong><br/><span style="font-size:11px;color:var(--muted);">${esc(r.hotel_zh)} · ${esc(r.tier)}</span></td>
+            <td><span class="badge b-blue">T+${r.lead_days}</span><br/><span style="font-size:11px;color:var(--muted);">${esc(r.checkin)}</span></td>
+            <td><strong>${fmtPrice(r.benchmark_price)}</strong></td>
+            <td><strong>${fmtPrice(r.lowest_price)}</strong><br/><span style="font-size:11px;color:var(--sub);">${esc(r.lowest_vendor)}</span></td>
+            <td><span class="badge ${flagCls}">${esc(flagText)}</span><br/><span style="font-size:10.5px;color:var(--muted);">Spread ${r.spread_pct}%</span></td>
+            <td>${chips}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderBrief(){
+      const rb = (PANEL && PANEL.research_brief) || {};
+      const k = (PANEL && PANEL.kpis) || {};
+      if (!rb.title) return;
+      document.getElementById("briefPaper").innerHTML = `
+        <h1>${esc(rb.title)}</h1>
+        <div style="font-size:13px;color:var(--muted);margin-bottom:4px;">${esc(rb.subtitle)}</div>
+        <div style="font-size:12px;color:var(--sub);margin-bottom:14px;">${esc(rb.author)} · Latest Automated Snapshot: ${esc((k.latest_sampled_at || "").slice(0, 16).replace("T", " "))} (UTC+8)</div>
+        <h2>1. Abstract</h2>
+        <p>${esc(rb.abstract)}</p>
+        <h2>2. Methodology &amp; Automated ETL Pipeline</h2>
+        <p>Data are collected via a serverless longitudinal pipeline executed daily at 10:00 CST (02:00 UTC) using GitHub Actions. A stratified sample of Beijing hotels is queried at two booking lead times (T+1 last-minute vs. T+7 advance purchase). Baseline market inventory comprises 7,531 Beijing properties merged from AMap and Xotelo/TripAdvisor feeds, with cross-platform entity resolution constrained by Haversine distance (&lt;150 m) and strict bilingual brand-token verification.</p>
+        <h2>3. Key Empirical Findings</h2>
+        <ul>${(rb.findings || []).map(f => `<li>${esc(f)}</li>`).join("")}</ul>
+        <h2>4. Managerial Implications for Revenue Managers</h2>
+        <ul>${(rb.implications || []).map(f => `<li>${esc(f)}</li>`).join("")}</ul>
+        <h2>5. Methodological Limitations &amp; Scope · 方法论局限与范围</h2>
+        <ul>${(rb.limitations || []).map(f => `<li>${esc(f)}</li>`).join("")}</ul>
+        <h2>6. Hospitality RM Glossary · 收益管理核心术语双语对照</h2>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>English Term 英文术语</th><th>中文标准译名</th><th>Plain Explanation 通俗说明</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Rate Parity</strong></td><td>价格一致性</td><td>同一酒店同一房型在各渠道售价保持一致的定价原则。</td></tr>
+              <tr><td><strong>Severe Leakage / Rate Undercutting</strong></td><td>严重破价 / 渠道串货</td><td>第三方低价低于基准价超过 5%，通常源于批发商静态配额流出或补贴。</td></tr>
+              <tr><td><strong>RAG Alert Threshold</strong></td><td>红黄绿预警阈值</td><td>酒店集团常用标准：&lt;2% 绿灯一致，2–5% 黄灯轻度价差，&gt;5% 红灯破价。</td></tr>
+              <tr><td><strong>Major OTA</strong></td><td>主流在线旅行社</td><td>如 Booking.com、Trip.com、Agoda、Expedia、Hotels.com。</td></tr>
+              <tr><td><strong>Wholesaler / Bedbank</strong></td><td>批发商 / 房源转售商</td><td>如 Prestigia、StayForLong 等，常通过 B2B 合约房源产生公网破价。</td></tr>
+              <tr><td><strong>Official / Direct Channel</strong></td><td>酒店官网直订渠道</td><td>佣金成本最低、能沉淀忠诚度会员的直销渠道（如品牌官网）。</td></tr>
+              <tr><td><strong>Booking Lead Time (T+1 / T+7)</strong></td><td>预订提前期</td><td>从查询/预订日到实际入住日的间隔（T+1 临期 / T+7 提前一周）。</td></tr>
+              <tr><td><strong>Apparent vs. True Disparity</strong></td><td>表观价差 vs 真实价差</td><td>含税/不含税展示差异会造成“表观价差”，剔除税费口径后才是真实破价。</td></tr>
+              <tr><td><strong>Pre-tax Room-Only Base Rate</strong></td><td>基础房型税前参考价</td><td>不含早餐及当地税费/服务费的净房费基准口径。</td></tr>
+              <tr><td><strong>Verified Bilingual / Heuristic Tier</strong></td><td>官方中英核验 / 规则推断档次</td><td>前者经过品牌词+坐标 &lt;150m 严格核验；后者为按名称与评分自动推断。</td></tr>
+            </tbody>
+          </table>
         </div>
       `;
     }
 
-    function applyLang(){
-      const isEn=LANG==="en";
-      document.getElementById("k1l").textContent=isEn?"Total Baseline Hotels":"全城基准库酒店";
-      document.getElementById("k2l").textContent=isEn?"Live-Linked Properties":"国际渠道可直达门店";
-      document.getElementById("k3l").textContent=isEn?"Beijing Districts":"覆盖北京行政区";
-      document.getElementById("k4l").textContent=isEn?"Hotel Groups":"主流酒店集团";
-      document.getElementById("c1t").textContent=isEn?"Supply Distribution by District (Top 10)":"北京 Top 10 行政区酒店供给分布 (Supply by District)";
-      document.getElementById("c2t").textContent=isEn?"Property Tier Segmentation":"酒店星级/档次结构 (Tier Segmentation)";
-      renderList();
-      if(SELECTED_ID) renderDetail(DATA.hotels.find(x=>x.id===SELECTED_ID));
+    function initExplorerCharts(an){
+      destroyChart("dist");
+      charts.dist = new Chart(document.getElementById("distChart"), {
+        type: "bar",
+        data: { labels: an.district_distribution.map(x => x.district), datasets: [{ data: an.district_distribution.map(x => x.count), backgroundColor: "rgba(0,102,255,.82)", borderRadius: 5 }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+      });
+      destroyChart("tier");
+      charts.tier = new Chart(document.getElementById("tierChart"), {
+        type: "doughnut",
+        data: { labels: an.tier_distribution.map(x => x.tier), datasets: [{ data: an.tier_distribution.map(x => x.count), backgroundColor: ["#0b1b3a", "#0066ff", "#10b981", "#f59e0b"] }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "right", labels: { boxWidth: 10, font: { size: 11 } } } } }
+      });
     }
 
-    (async()=>{
-      initDates();
-      const res=await fetch("./data.json");
-      DATA=await res.json();
-      document.getElementById("kTotal").textContent=DATA.analytics.total_hotels.toLocaleString();
-      document.getElementById("kLive").textContent=DATA.analytics.live_hotels.toLocaleString();
-      renderCharts(DATA.analytics);
+    function getAnchorPoint(){
+      const sub = document.getElementById("subSel").value;
+      const sta = document.getElementById("staSel").value;
+      if (sub && sta && DATA.subway_map[sub]) {
+        const found = DATA.subway_map[sub].find(x => x.name === sta);
+        if (found) return { name: sta, lat: found.lat, lon: found.lon, isStation: true };
+      }
+      const aid = document.getElementById("anchorSel").value;
+      const a = DATA.anchors.find(x => x.id === aid) || DATA.anchors[0];
+      return { name: a.name, lat: a.lat, lon: a.lon, isStation: false };
+    }
 
-      const fill=(id,arr,gv=x=>x,gl=x=>x)=>{
-        const s=document.getElementById(id);
-        arr.forEach(i=>{const o=document.createElement("option");o.value=gv(i);o.textContent=gl(i);s.appendChild(o);});
-      };
-      fill("distSel",DATA.districts);
-      fill("subSel",DATA.subway_lines);
-      fill("anchorSel",DATA.anchors,x=>x.id,x=>"距: "+x.name);
+    function renderList(){
+      if (!DATA) return;
+      const q = document.getElementById("qInput").value.trim().toLowerCase();
+      const dist = document.getElementById("distSel").value;
+      const sub = document.getElementById("subSel").value;
+      const sta = document.getElementById("staSel").value;
+      const tier = document.getElementById("tierSel").value;
+      const minR = parseFloat(document.getElementById("ratingSel").value || "0");
+      const maxP = parseFloat(document.getElementById("priceRange").value || "2500");
+      const sort = document.getElementById("sortSel").value;
+      const anchor = getAnchorPoint();
 
-      document.getElementById("subSel").onchange=()=>{
-        const line=document.getElementById("subSel").value;
-        const sta=document.getElementById("staSel");
-        sta.innerHTML=`<option value="">${line?"全部站点 / All":"先选地铁线"}</option>`;
-        sta.disabled=!line;
-        if(line && DATA.subway_map[line]) DATA.subway_map[line].forEach(x=>{const o=document.createElement("option");o.value=x.name;o.textContent=x.name+"站";sta.appendChild(o);});
-        renderList();
-      };
-      ["qInput","distSel","staSel","tierSel","sortSel","anchorSel","ciInput","coInput"].forEach(id=>{
-        document.getElementById(id).addEventListener(id==="qInput"?"input":"change",()=>{
+      let items = DATA.hotels.filter(h => {
+        if (q && !(h.n.toLowerCase().includes(q) || h.e.toLowerCase().includes(q) || h.d.toLowerCase().includes(q) || h.b.toLowerCase().includes(q))) return false;
+        if (dist && h.d !== dist) return false;
+        if (tier && h.t !== tier) return false;
+        if (minR > 0 && h.r < minR) return false;
+        if ((h.sp?.p ?? h.ep) > maxP) return false;
+        if (sub && !sta && !(h.sl || []).includes(sub)) return false;
+        return true;
+      }).map(h => ({ ...h, dk: hav(h.la, h.lo, anchor.lat, anchor.lon) }));
+
+      if (anchor.isStation) items = items.filter(h => h.dk <= 3.5);
+      if (sort === "dist") items.sort((a, b) => a.dk - b.dk);
+      else if (sort === "rating") items.sort((a, b) => b.r - a.r || a.dk - b.dk);
+      else items.sort((a, b) => (a.sp?.p ?? a.ep) - (b.sp?.p ?? b.ep));
+
+      const shown = items.slice(0, 50);
+      document.getElementById("metaInfo").textContent = LANG === "en"
+        ? `Matched ${items.length} properties (showing top ${shown.length})`
+        : `共匹配 ${items.length} 家酒店（展示前 ${shown.length} 家）`;
+
+      const list = document.getElementById("listCol");
+      list.innerHTML = shown.map(h => {
+        const verified = hasZh(h.n) && h.n !== h.e;
+        return `
+          <div class="h-card ${h.id === SELECTED_ID ? "active" : ""}" data-id="${h.id}">
+            <div style="min-width:0;flex:1;">
+              <div style="font-size:14px;font-weight:700;word-break:break-word;">${esc(h.n)}</div>
+              ${h.e !== h.n ? `<div style="font-size:11px;color:var(--muted);">${esc(h.e)}</div>` : ""}
+              <div style="font-size:11px;color:#0369a1;margin:3px 0;">📍 ${esc(anchor.name)} ${h.dk.toFixed(1)} km ${h.ns ? `· 🚇 ${esc(h.ns)}` : ""}</div>
+              <div style="display:flex;flex-wrap:wrap;gap:4px;">
+                <span class="badge b-blue">${esc(h.d)}</span>
+                <span class="badge b-gray">${esc(h.b)}</span>
+                <span class="badge b-amber">★ ${h.r.toFixed(1)}</span>
+                <span class="badge ${verified ? "b-green" : "b-purple"}">${verified ? "官方核验 · Verified Bilingual" : "规则推断 · Heuristic Tier"}</span>
+              </div>
+            </div>
+            <div style="text-align:right;min-width:74px;flex-shrink:0;">
+              <div style="font-size:18px;font-weight:800;color:var(--accent);">¥${Math.round(h.sp?.p ?? h.ep)}</div>
+              <div style="font-size:10px;color:var(--muted);font-weight:600;">Ref. Pre-tax</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      list.querySelectorAll(".h-card").forEach(el => {
+        el.onclick = () => {
+          SELECTED_ID = Number(el.dataset.id);
           renderList();
-          if(SELECTED_ID && (id==="ciInput"||id==="coInput")) renderDetail(DATA.hotels.find(x=>x.id===SELECTED_ID));
-        });
+          renderDetail(DATA.hotels.find(x => x.id === SELECTED_ID));
+        };
       });
-      document.getElementById("resetBtn").onclick=()=>{
-        document.getElementById("qInput").value="";
-        ["distSel","subSel","tierSel"].forEach(id=>document.getElementById(id).value="");
-        document.getElementById("staSel").innerHTML=`<option value="">先选地铁线</option>`;
-        document.getElementById("staSel").disabled=true;
-        renderList();
+      if (!SELECTED_ID && shown.length > 0) {
+        SELECTED_ID = shown[0].id;
+        renderDetail(shown[0]);
+      }
+    }
+
+    function renderDetail(h){
+      if (!h) return;
+      const ci = document.getElementById("ciInput").value;
+      const co = document.getElementById("coInput").value;
+      const kw = encodeURIComponent(h.e || h.n);
+      const urls = {
+        booking: `https://www.booking.com/searchresults.zh-cn.html?ss=${kw}&checkin=${ci}&checkout=${co}&group_adults=2&no_rooms=1&selected_currency=CNY`,
+        trip: `https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=${ci}&checkout=${co}&keyword=${kw}&curr=CNY`,
+        agoda: `https://www.agoda.com/zh-cn/search?city=16440&checkIn=${ci}&checkOut=${co}&rooms=1&adults=2&textToSearch=${kw}&currencyCode=CNY`,
+        ta: `https://www.tripadvisor.com/Hotel_Review-${h.k}.html`
       };
-      document.getElementById("langBtn").onclick=()=>{LANG=LANG==="zh"?"en":"zh";applyLang();};
-      renderList();
+      const verified = hasZh(h.n) && h.n !== h.e;
+      document.getElementById("detailPanel").innerHTML = `
+        <h2 style="font-size:19px;">${esc(h.n)}</h2>
+        ${h.e !== h.n ? `<div style="font-size:12.5px;color:var(--muted);margin-bottom:6px;">${esc(h.e)}</div>` : ""}
+        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;">
+          <span class="badge b-blue">${esc(h.d)}</span>
+          <span class="badge b-gray">${esc(h.b)}</span>
+          <span class="badge b-amber">${esc(h.t)} · ★ ${h.r.toFixed(1)}</span>
+          <span class="badge ${verified ? "b-green" : "b-purple"}">${verified ? "官方核验 · Verified Bilingual" : "规则推断 · Heuristic Tier"}</span>
+        </div>
+        <div class="parity-banner">
+          价格一致性诊断标准 (Rate Parity Diagnostic Rule · RAG)：
+          <span class="badge b-green">&lt;2% 价格一致 · In Parity</span>
+          <span class="badge b-amber">2–5% 轻度价差 · Minor Variance</span>
+          <span class="badge b-red">&gt;5% 严重破价 · Severe Leakage</span><br/>
+          <span style="font-weight:400;font-size:11.5px;">基础房型税前参考价（Pre-tax Room-Only Base Rate · Xotelo / TripAdvisor Baseline）。请在各平台官网核验最终含税总价。</span>
+        </div>
+        <div class="ota-grid">
+          <div class="ota-card"><strong>Booking.com</strong><div style="font-size:11px;color:var(--muted);">预填日期搜索 · Pre-filled Search</div><a class="ota-btn" href="${urls.booking}" target="_blank" rel="noopener">前往搜索 · Search ↗</a></div>
+          <div class="ota-card"><strong>Trip.com（携程海外版）</strong><div style="font-size:11px;color:var(--muted);">预填日期搜索 · Pre-filled Search (city=1)</div><a class="ota-btn" href="${urls.trip}" target="_blank" rel="noopener">前往搜索 · Search ↗</a></div>
+          <div class="ota-card"><strong>Agoda</strong><div style="font-size:11px;color:var(--muted);">预填日期搜索 · Pre-filled Search (city=16440)</div><a class="ota-btn" href="${urls.agoda}" target="_blank" rel="noopener">前往搜索 · Search ↗</a></div>
+          <div class="ota-card"><strong>TripAdvisor 官方单店页</strong><div style="font-size:11px;color:var(--muted);">精确单店 ID · Exact Property (${esc(h.k)})</div><a class="ota-btn" style="background:var(--primary);" href="${urls.ta}" target="_blank" rel="noopener">直达酒店 · Direct Page ↗</a></div>
+        </div>
+      `;
+    }
+
+    (async () => {
+      // Dates
+      const now = new Date(Date.now() + 8 * 3600e3), tmr = new Date(now.getTime() + 86400e3);
+      document.getElementById("ciInput").value = now.toISOString().slice(0, 10);
+      document.getElementById("coInput").value = tmr.toISOString().slice(0, 10);
+
+      // Tabs
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.onclick = () => {
+          document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+          document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
+        };
+      });
+
+      document.getElementById("langBtn").onclick = () => {
+        LANG = LANG === "en" ? "zh" : "en";
+        localStorage.setItem("bhi_lang", LANG);
+        applyI18n();
+      };
+      document.getElementById("taxToggle").onchange = e => {
+        SHOW_TAX_INCL = e.target.checked;
+        renderMatrix();
+      };
+
+      // Load both JSON bundles safely
+      const [pRes, dRes] = await Promise.all([
+        fetch("./panel_summary.json").catch(() => null),
+        fetch("./data.json").catch(() => null),
+      ]);
+      if (pRes && pRes.ok) { PANEL = await pRes.json(); renderPanel(); }
+      if (dRes && dRes.ok) {
+        DATA = await dRes.json();
+        initExplorerCharts(DATA.analytics);
+        const fill = (id, arr, gv = x => x, gl = x => x) => {
+          const s = document.getElementById(id);
+          arr.forEach(i => { const o = document.createElement("option"); o.value = gv(i); o.textContent = gl(i); s.appendChild(o); });
+        };
+        fill("distSel", DATA.districts);
+        fill("subSel", DATA.subway_lines);
+        fill("anchorSel", DATA.anchors, x => x.id, x => "Ref: " + x.name);
+
+        document.getElementById("subSel").onchange = () => {
+          const line = document.getElementById("subSel").value;
+          const sta = document.getElementById("staSel");
+          sta.innerHTML = `<option value="">${line ? "All Stations" : "Select line first"}</option>`;
+          sta.disabled = !line;
+          if (line && DATA.subway_map[line]) DATA.subway_map[line].forEach(x => { const o = document.createElement("option"); o.value = x.name; o.textContent = x.name; sta.appendChild(o); });
+          renderList();
+        };
+        document.getElementById("priceRange").oninput = e => {
+          document.getElementById("priceCapVal").textContent = "¥" + e.target.value;
+          renderList();
+        };
+        ["qInput", "distSel", "staSel", "tierSel", "ratingSel", "sortSel", "anchorSel", "ciInput", "coInput"].forEach(id => {
+          document.getElementById(id).addEventListener(id === "qInput" ? "input" : "change", () => {
+            renderList();
+            if (SELECTED_ID && (id === "ciInput" || id === "coInput")) renderDetail(DATA.hotels.find(x => x.id === SELECTED_ID));
+          });
+        });
+        document.getElementById("resetBtn").onclick = () => {
+          document.getElementById("qInput").value = "";
+          ["distSel", "subSel", "tierSel"].forEach(id => document.getElementById(id).value = "");
+          document.getElementById("ratingSel").value = "0";
+          document.getElementById("priceRange").value = "2500";
+          document.getElementById("priceCapVal").textContent = "¥2500";
+          document.getElementById("staSel").innerHTML = `<option value="">Select line first</option>`;
+          document.getElementById("staSel").disabled = true;
+          renderList();
+        };
+      }
+      applyI18n();
     })();
   </script>
 </body>

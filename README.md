@@ -10,8 +10,9 @@ app_port: 8000
 # Beijing Hotel Distribution & Rate Parity Intelligence Dashboard
 **北京酒店多渠道定价与收益分析平台（独立作品集项目 / Independent Academic Portfolio Project）**
 
+> **Live Interactive Observatory (GitHub Pages)**: https://yannickkzh.github.io/beijing-hotel-compare/  
 > **Author**: Yukun Zhang (Yannick) · BSc in Hospitality Management, **Beijing Hospitality Institute**  
-> **Domain Focus**: Revenue Management · OTA Distribution Channels · Rate Parity Analysis · Entity Resolution
+> **Domain Focus**: Revenue Management · Rate Parity · Wholesaler Leakage · Serverless Longitudinal Panel Data
 
 ---
 
@@ -52,12 +53,13 @@ This independent project builds a live **multi-channel hotel distribution & rate
 
 ```mermaid
 flowchart LR
-    U["User / Admissions Reviewer (ZH / EN UI)"] --> API["FastAPI Backend"]
-    API --> DB["SQLite: Beijing Hotel Baseline (7,531 Properties)"]
-    API --> SNAP["SQLite: Date-Isolated Price Snapshots"]
-    API --> CACHE["In-Memory LRU Cache (15-min TTL)"]
-    API --> XOTELO["Xotelo Free Live Rates Adapter (TripAdvisor/OTA)"]
-    XOTELO --> OTA["Booking.com / Trip.com / Agoda / Multi-OTA"]
+    CRON["GitHub Actions (Daily 10:00 CST)"] --> SAMPLE["scripts/sample_rate_parity.py (12 STR-Tiered Hotels, T+1/T+7)"]
+    SAMPLE --> CSV["data/beijing_rate_parity_samples.csv"]
+    CSV --> AGG["scripts/build_panel_summary.py"]
+    AGG --> JSON["docs/panel_summary.json"]
+    JSON --> PAGES["GitHub Pages: 3-Tab Observatory + PDF Brief"]
+    DB["SQLite Baseline (7,531 Properties)"] --> EXPLORER["docs/data.json (2,784 Live-Linked)"]
+    EXPLORER --> PAGES
 ```
 
 ---
