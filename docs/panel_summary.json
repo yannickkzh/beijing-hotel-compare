@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T03:15:25+08:00",
+  "generated_at": "2026-12-28T03:23:20+08:00",
   "kpis": {
     "observations": 1368,
     "sample_days": 5,
@@ -775,8 +775,8 @@
           "price": 911.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": -19.6,
-          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2026-12-29&checkOut=2026-12-30&rooms=1&adults=2&textToSearch=Hotel%20%C3%89clat%20Beijing&currencyCode=CNY",
-          "is_exact": false
+          "url": "https://www.agoda.com/en-in/eclat-beijing-hotel/hotel/beijing-cn.html?checkIn=2026-12-29&los=1&rooms=1&adults=2&currencyCode=CNY",
+          "is_exact": true
         },
         {
           "vendor": "ZenHotels.com",
@@ -802,8 +802,8 @@
           "price": 1129.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": -0.3,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkIn=2026-12-29&checkOut=2026-12-30&keyword=Hotel%20%C3%89clat%20Beijing&curr=CNY",
-          "is_exact": false
+          "url": "https://www.trip.com/hotels/beijing-hotel-detail-440874/hotel-clat-beijing/?checkIn=2026-12-29&checkOut=2026-12-30&curr=CNY",
+          "is_exact": true
         },
         {
           "vendor": "Official Site",
@@ -820,8 +820,8 @@
           "price": 1136.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 0.3,
-          "url": "https://www.booking.com/searchresults.zh-cn.html?ss=Hotel%20%C3%89clat%20Beijing&checkin=2026-12-29&checkout=2026-12-30&group_adults=2&no_rooms=1&selected_currency=CNY",
-          "is_exact": false
+          "url": "https://www.booking.com/hotel/cn/eclat-beijing.html?checkin=2026-12-29&checkout=2026-12-30&group_adults=2&no_rooms=1&selected_currency=CNY",
+          "is_exact": true
         },
         {
           "vendor": "Hotels.com",
@@ -913,8 +913,8 @@
           "price": 5817.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 0.0,
-          "url": "https://www.booking.com/searchresults.zh-cn.html?ss=Mandarin%20Oriental%20Wangfujing%2C%20Beijing&checkin=2026-12-29&checkout=2026-12-30&group_adults=2&no_rooms=1&selected_currency=CNY",
-          "is_exact": false
+          "url": "https://www.booking.com/hotel/cn/mandarin-oriental-wangfujing-beijing.html?checkin=2026-12-29&checkout=2026-12-30&group_adults=2&no_rooms=1&selected_currency=CNY",
+          "is_exact": true
         },
         {
           "vendor": "Expedia.com",
@@ -940,8 +940,8 @@
           "price": 5817.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 0.0,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkIn=2026-12-29&checkOut=2026-12-30&keyword=Mandarin%20Oriental%20Wangfujing%2C%20Beijing&curr=CNY",
-          "is_exact": false
+          "url": "https://www.trip.com/hotels/beijing-hotel-detail-28234467/mandarin-oriental-wangfujingbeijing/?checkIn=2026-12-29&checkOut=2026-12-30&curr=CNY",
+          "is_exact": true
         },
         {
           "vendor": "Agoda.com",
@@ -949,8 +949,8 @@
           "price": 5824.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 0.1,
-          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2026-12-29&checkOut=2026-12-30&rooms=1&adults=2&textToSearch=Mandarin%20Oriental%20Wangfujing%2C%20Beijing&currencyCode=CNY",
-          "is_exact": false
+          "url": "https://www.agoda.com/mandarin-oriental-wangfujing-beijing/hotel/beijing-cn.html?checkIn=2026-12-29&los=1&rooms=1&adults=2&currencyCode=CNY",
+          "is_exact": true
         }
       ]
     },
@@ -1267,8 +1267,8 @@
           "price": 11013.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": -14.8,
-          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2026-12-29&checkOut=2026-12-30&rooms=1&adults=2&textToSearch=Mandarin%20Oriental%20Qianmen%2C%20Beijing&currencyCode=CNY",
-          "is_exact": false
+          "url": "https://www.agoda.com/mandarin-oriental-qianmen-beijing/hotel/beijing-cn.html?checkIn=2026-12-29&los=1&rooms=1&adults=2&currencyCode=CNY",
+          "is_exact": true
         },
         {
           "vendor": "StayForLong",
@@ -1294,8 +1294,8 @@
           "price": 12785.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": -1.1,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkIn=2026-12-29&checkOut=2026-12-30&keyword=Mandarin%20Oriental%20Qianmen%2C%20Beijing&curr=CNY",
-          "is_exact": false
+          "url": "https://www.trip.com/hotels/beijing-hotel-detail-122098513/mandarin-oriental-qianmen-beijing/?checkIn=2026-12-29&checkOut=2026-12-30&curr=CNY",
+          "is_exact": true
         },
         {
           "vendor": "Expedia.com",
@@ -1321,8 +1321,8 @@
           "price": 13148.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 1.7,
-          "url": "https://www.booking.com/searchresults.zh-cn.html?ss=Mandarin%20Oriental%20Qianmen%2C%20Beijing&checkin=2026-12-29&checkout=2026-12-30&group_adults=2&no_rooms=1&selected_currency=CNY",
-          "is_exact": false
+          "url": "https://www.booking.com/hotel/cn/mandarin-oriental-qianmen-beijing.html?checkin=2026-12-29&checkout=2026-12-30&group_adults=2&no_rooms=1&selected_currency=CNY",
+          "is_exact": true
         },
         {
           "vendor": "Prestigia.com",
@@ -2029,8 +2029,8 @@
           "price": 1146.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": -10.9,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkIn=2026-12-29&checkOut=2026-12-30&keyword=Blossom%20House%20Beijing%20Houhai&curr=CNY",
-          "is_exact": false
+          "url": "https://www.trip.com/hotels/beijing-hotel-detail-1641390/blossom-house-prince-kungs-mansion-beijing-houhai/?checkIn=2026-12-29&checkOut=2026-12-30&curr=CNY",
+          "is_exact": true
         },
         {
           "vendor": "Agoda.com",
@@ -2419,8 +2419,8 @@
           "price": 3480.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": -4.1,
-          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2026-12-29&checkOut=2026-12-30&rooms=1&adults=2&textToSearch=The%20Peninsula%20Beijing&currencyCode=CNY",
-          "is_exact": false
+          "url": "https://www.agoda.com/the-peninsula-beijing/hotel/beijing-cn.html?checkIn=2026-12-29&los=1&rooms=1&adults=2&currencyCode=CNY",
+          "is_exact": true
         },
         {
           "vendor": "Booking.com",
@@ -2428,8 +2428,8 @@
           "price": 3630.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 0.0,
-          "url": "https://www.booking.com/searchresults.zh-cn.html?ss=The%20Peninsula%20Beijing&checkin=2026-12-29&checkout=2026-12-30&group_adults=2&no_rooms=1&selected_currency=CNY",
-          "is_exact": false
+          "url": "https://www.booking.com/hotel/cn/the-peninsula-beijing.html?checkin=2026-12-29&checkout=2026-12-30&group_adults=2&no_rooms=1&selected_currency=CNY",
+          "is_exact": true
         },
         {
           "vendor": "Trip.com",
@@ -2437,8 +2437,8 @@
           "price": 3630.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 0.0,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkIn=2026-12-29&checkOut=2026-12-30&keyword=The%20Peninsula%20Beijing&curr=CNY",
-          "is_exact": false
+          "url": "https://www.trip.com/hotels/beijing-hotel-detail-374792/the-peninsula-beijing-hotel/?checkIn=2026-12-29&checkOut=2026-12-30&curr=CNY",
+          "is_exact": true
         },
         {
           "vendor": "Expedia.com",
@@ -2653,8 +2653,8 @@
           "price": 645.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": -8.9,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkIn=2026-12-29&checkOut=2026-12-30&keyword=Hilton%20Beijing%20Tongzhou&curr=CNY",
-          "is_exact": false
+          "url": "https://www.trip.com/hotels/beijing-hotel-detail-61840052/hilton-beijing-tongzhou/?checkIn=2026-12-29&checkOut=2026-12-30&curr=CNY",
+          "is_exact": true
         },
         {
           "vendor": "Prestigia.com",
@@ -2689,8 +2689,8 @@
           "price": 709.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 0.1,
-          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2026-12-29&checkOut=2026-12-30&rooms=1&adults=2&textToSearch=Hilton%20Beijing%20Tongzhou&currencyCode=CNY",
-          "is_exact": false
+          "url": "https://www.agoda.com/hilton-beijing-tongzhou/hotel/beijing-cn.html?checkIn=2026-12-29&los=1&rooms=1&adults=2&currencyCode=CNY",
+          "is_exact": true
         },
         {
           "vendor": "StayForLong",
@@ -2737,8 +2737,8 @@
           "price": 1216.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": -3.9,
-          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2026-12-29&checkOut=2026-12-30&rooms=1&adults=2&textToSearch=JEN%20Beijing%20by%20Shangri-La&currencyCode=CNY",
-          "is_exact": false
+          "url": "https://www.agoda.com/hotel-jen-beijing/hotel/beijing-cn.html?checkIn=2026-12-29&los=1&rooms=1&adults=2&currencyCode=CNY",
+          "is_exact": true
         },
         {
           "vendor": "Prestigia.com",
@@ -2764,8 +2764,8 @@
           "price": 1265.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 0.0,
-          "url": "https://www.booking.com/searchresults.zh-cn.html?ss=JEN%20Beijing%20by%20Shangri-La&checkin=2026-12-29&checkout=2026-12-30&group_adults=2&no_rooms=1&selected_currency=CNY",
-          "is_exact": false
+          "url": "https://www.booking.com/hotel/cn/xin-guo-mao-fan-dian.html?checkin=2026-12-29&checkout=2026-12-30&group_adults=2&no_rooms=1&selected_currency=CNY",
+          "is_exact": true
         },
         {
           "vendor": "Hotels.com",
@@ -2839,8 +2839,8 @@
           "price": 1832.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 0.0,
-          "url": "https://www.booking.com/searchresults.zh-cn.html?ss=Grand%20Hyatt%20Beijing&checkin=2026-12-29&checkout=2026-12-30&group_adults=2&no_rooms=1&selected_currency=CNY",
-          "is_exact": false
+          "url": "https://www.booking.com/hotel/cn/grand-hyatt-beijing.html?checkin=2026-12-29&checkout=2026-12-30&group_adults=2&no_rooms=1&selected_currency=CNY",
+          "is_exact": true
         },
         {
           "vendor": "Hotels.com",
@@ -2857,8 +2857,8 @@
           "price": 1832.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 0.0,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkIn=2026-12-29&checkOut=2026-12-30&keyword=Grand%20Hyatt%20Beijing&curr=CNY",
-          "is_exact": false
+          "url": "https://www.trip.com/hotels/-hotel-detail-18503/?checkIn=2026-12-29&checkOut=2026-12-30&curr=CNY",
+          "is_exact": true
         },
         {
           "vendor": "Expedia.com",
@@ -2875,8 +2875,8 @@
           "price": 1834.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 0.1,
-          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2026-12-29&checkOut=2026-12-30&rooms=1&adults=2&textToSearch=Grand%20Hyatt%20Beijing&currencyCode=CNY",
-          "is_exact": false
+          "url": "https://www.agoda.com/grand-hyatt-beijing-hotel/hotel/beijing-cn.html?checkIn=2026-12-29&los=1&rooms=1&adults=2&currencyCode=CNY",
+          "is_exact": true
         }
       ]
     },
@@ -3787,8 +3787,8 @@
           "price": 288.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": -6.8,
-          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2026-12-29&checkOut=2026-12-30&rooms=1&adults=2&textToSearch=JI%20Hotel%20Beijing%20Capital%20Airport&currencyCode=CNY",
-          "is_exact": false
+          "url": "https://www.agoda.com/ji-hotel-beijing-capital-airport-branch_2/hotel/beijing-cn.html?checkIn=2026-12-29&los=1&rooms=1&adults=2&currencyCode=CNY",
+          "is_exact": true
         },
         {
           "vendor": "ZenHotels.com",
@@ -3805,8 +3805,8 @@
           "price": 323.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 4.5,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkIn=2026-12-29&checkOut=2026-12-30&keyword=JI%20Hotel%20Beijing%20Capital%20Airport&curr=CNY",
-          "is_exact": false
+          "url": "https://www.trip.com/hotels/beijing-hotel-detail-109493851/quan-ji-jiu-dian/?checkIn=2026-12-29&checkOut=2026-12-30&curr=CNY",
+          "is_exact": true
         },
         {
           "vendor": "Booking.com",
@@ -3814,8 +3814,8 @@
           "price": 324.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 4.9,
-          "url": "https://www.booking.com/searchresults.zh-cn.html?ss=JI%20Hotel%20Beijing%20Capital%20Airport&checkin=2026-12-29&checkout=2026-12-30&group_adults=2&no_rooms=1&selected_currency=CNY",
-          "is_exact": false
+          "url": "https://www.booking.com/hotel/cn/ji-beijing-capital-airport-terminal-3.html?checkin=2026-12-29&checkout=2026-12-30&group_adults=2&no_rooms=1&selected_currency=CNY",
+          "is_exact": true
         }
       ]
     },
@@ -4531,8 +4531,8 @@
           "price": 659.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": -5.0,
-          "url": "https://www.booking.com/searchresults.zh-cn.html?ss=Holiday%20Inn%20Express%20Beijing%20Dongzhimen%20by%20IHG&checkin=2026-12-29&checkout=2026-12-30&group_adults=2&no_rooms=1&selected_currency=CNY",
-          "is_exact": false
+          "url": "https://www.booking.com/hotel/cn/holiday-inn-express-beijing-dongzhimen.html?checkin=2026-12-29&checkout=2026-12-30&group_adults=2&no_rooms=1&selected_currency=CNY",
+          "is_exact": true
         },
         {
           "vendor": "StayForLong",
@@ -4576,8 +4576,8 @@
           "price": 694.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 0.0,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkIn=2026-12-29&checkOut=2026-12-30&keyword=Holiday%20Inn%20Express%20Beijing%20Dongzhimen%20by%20IHG&curr=CNY",
-          "is_exact": false
+          "url": "https://www.trip.com/hotels/beijing-hotel-detail-436921/holiday-inn-express-beijing-dongzhimen-by-ihg/?checkIn=2026-12-29&checkOut=2026-12-30&curr=CNY",
+          "is_exact": true
         },
         {
           "vendor": "Agoda.com",
@@ -4585,8 +4585,8 @@
           "price": 695.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 0.1,
-          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2026-12-29&checkOut=2026-12-30&rooms=1&adults=2&textToSearch=Holiday%20Inn%20Express%20Beijing%20Dongzhimen%20by%20IHG&currencyCode=CNY",
-          "is_exact": false
+          "url": "https://www.agoda.com/holiday-inn-express-beijing-dongzhimen_7/hotel/beijing-cn.html?checkIn=2026-12-29&los=1&rooms=1&adults=2&currencyCode=CNY",
+          "is_exact": true
         },
         {
           "vendor": "Prestigia.com",
@@ -4624,8 +4624,8 @@
           "price": 407.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": -4.9,
-          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2026-12-29&checkOut=2026-12-30&rooms=1&adults=2&textToSearch=Atour%20Hotel%20Beijing%20Sanlitun%20Gongti%20North%20Road&currencyCode=CNY",
-          "is_exact": false
+          "url": "https://www.agoda.com/atour-hotel-beijing-sanlitun-gongti-north-road/hotel/beijing-cn.html?checkIn=2026-12-29&los=1&rooms=1&adults=2&currencyCode=CNY",
+          "is_exact": true
         },
         {
           "vendor": "Trip.com",
@@ -4633,8 +4633,8 @@
           "price": 428.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 0.0,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkIn=2026-12-29&checkOut=2026-12-30&keyword=Atour%20Hotel%20Beijing%20Sanlitun%20Gongti%20North%20Road&curr=CNY",
-          "is_exact": false
+          "url": "https://www.trip.com/hotels/beijing-hotel-detail-119710662/atour-hotel-beijing-sanlitun-gongti-north-road/?checkIn=2026-12-29&checkOut=2026-12-30&curr=CNY",
+          "is_exact": true
         },
         {
           "vendor": "Booking.com",
@@ -4642,8 +4642,8 @@
           "price": 476.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 11.2,
-          "url": "https://www.booking.com/searchresults.zh-cn.html?ss=Atour%20Hotel%20Beijing%20Sanlitun%20Gongti%20North%20Road&checkin=2026-12-29&checkout=2026-12-30&group_adults=2&no_rooms=1&selected_currency=CNY",
-          "is_exact": false
+          "url": "https://www.booking.com/hotel/cn/bei-jing-san-li-tun-gong-ti-bei-lu-ya-duo-jiu-dian.html?checkin=2026-12-29&checkout=2026-12-30&group_adults=2&no_rooms=1&selected_currency=CNY",
+          "is_exact": true
         },
         {
           "vendor": "Vio.com",
@@ -5011,8 +5011,8 @@
           "price": 785.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": -31.4,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkIn=2027-01-04&checkOut=2027-01-05&keyword=Blossom%20House%20Beijing%20Houhai&curr=CNY",
-          "is_exact": false
+          "url": "https://www.trip.com/hotels/beijing-hotel-detail-1641390/blossom-house-prince-kungs-mansion-beijing-houhai/?checkIn=2027-01-04&checkOut=2027-01-05&curr=CNY",
+          "is_exact": true
         },
         {
           "vendor": "Agoda.com",
@@ -5236,8 +5236,8 @@
           "price": 1336.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": -19.9,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkIn=2027-01-04&checkOut=2027-01-05&keyword=The%20Orchid%20Hotel&curr=CNY",
-          "is_exact": false
+          "url": "https://www.trip.com/hotels/beijing-hotel-detail-4044043/the-orchid-hotel/?checkIn=2027-01-04&checkOut=2027-01-05&curr=CNY",
+          "is_exact": true
         },
         {
           "vendor": "Booking.com",
@@ -5245,8 +5245,8 @@
           "price": 1668.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 0.0,
-          "url": "https://www.booking.com/searchresults.zh-cn.html?ss=The%20Orchid%20Hotel&checkin=2027-01-04&checkout=2027-01-05&group_adults=2&no_rooms=1&selected_currency=CNY",
-          "is_exact": false
+          "url": "https://www.booking.com/hotel/cn/the-orchid.html?checkin=2027-01-04&checkout=2027-01-05&group_adults=2&no_rooms=1&selected_currency=CNY",
+          "is_exact": true
         },
         {
           "vendor": "Vio.com",
@@ -5608,8 +5608,8 @@
           "price": 5118.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": -2.2,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkIn=2027-01-04&checkOut=2027-01-05&keyword=Mandarin%20Oriental%20Wangfujing%2C%20Beijing&curr=CNY",
-          "is_exact": false
+          "url": "https://www.trip.com/hotels/beijing-hotel-detail-28234467/mandarin-oriental-wangfujingbeijing/?checkIn=2027-01-04&checkOut=2027-01-05&curr=CNY",
+          "is_exact": true
         },
         {
           "vendor": "Booking.com",
@@ -5617,8 +5617,8 @@
           "price": 5235.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 0.0,
-          "url": "https://www.booking.com/searchresults.zh-cn.html?ss=Mandarin%20Oriental%20Wangfujing%2C%20Beijing&checkin=2027-01-04&checkout=2027-01-05&group_adults=2&no_rooms=1&selected_currency=CNY",
-          "is_exact": false
+          "url": "https://www.booking.com/hotel/cn/mandarin-oriental-wangfujing-beijing.html?checkin=2027-01-04&checkout=2027-01-05&group_adults=2&no_rooms=1&selected_currency=CNY",
+          "is_exact": true
         },
         {
           "vendor": "Expedia.com",
@@ -5644,8 +5644,8 @@
           "price": 5242.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 0.1,
-          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2027-01-04&checkOut=2027-01-05&rooms=1&adults=2&textToSearch=Mandarin%20Oriental%20Wangfujing%2C%20Beijing&currencyCode=CNY",
-          "is_exact": false
+          "url": "https://www.agoda.com/mandarin-oriental-wangfujing-beijing/hotel/beijing-cn.html?checkIn=2027-01-04&los=1&rooms=1&adults=2&currencyCode=CNY",
+          "is_exact": true
         }
       ]
     },
@@ -5842,8 +5842,8 @@
           "price": 1002.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": -12.3,
-          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2027-01-04&checkOut=2027-01-05&rooms=1&adults=2&textToSearch=Hotel%20%C3%89clat%20Beijing&currencyCode=CNY",
-          "is_exact": false
+          "url": "https://www.agoda.com/en-in/eclat-beijing-hotel/hotel/beijing-cn.html?checkIn=2027-01-04&los=1&rooms=1&adults=2&currencyCode=CNY",
+          "is_exact": true
         },
         {
           "vendor": "ZenHotels.com",
@@ -5860,8 +5860,8 @@
           "price": 1139.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": -0.3,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkIn=2027-01-04&checkOut=2027-01-05&keyword=Hotel%20%C3%89clat%20Beijing&curr=CNY",
-          "is_exact": false
+          "url": "https://www.trip.com/hotels/beijing-hotel-detail-440874/hotel-clat-beijing/?checkIn=2027-01-04&checkOut=2027-01-05&curr=CNY",
+          "is_exact": true
         },
         {
           "vendor": "Official Site",
@@ -5887,8 +5887,8 @@
           "price": 1146.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 0.3,
-          "url": "https://www.booking.com/searchresults.zh-cn.html?ss=Hotel%20%C3%89clat%20Beijing&checkin=2027-01-04&checkout=2027-01-05&group_adults=2&no_rooms=1&selected_currency=CNY",
-          "is_exact": false
+          "url": "https://www.booking.com/hotel/cn/eclat-beijing.html?checkin=2027-01-04&checkout=2027-01-05&group_adults=2&no_rooms=1&selected_currency=CNY",
+          "is_exact": true
         },
         {
           "vendor": "Expedia.com",
@@ -6175,8 +6175,8 @@
           "price": 2528.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": -1.0,
-          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2027-01-04&checkOut=2027-01-05&rooms=1&adults=2&textToSearch=The%20Peninsula%20Beijing&currencyCode=CNY",
-          "is_exact": false
+          "url": "https://www.agoda.com/the-peninsula-beijing/hotel/beijing-cn.html?checkIn=2027-01-04&los=1&rooms=1&adults=2&currencyCode=CNY",
+          "is_exact": true
         },
         {
           "vendor": "Booking.com",
@@ -6184,8 +6184,8 @@
           "price": 2537.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": -0.6,
-          "url": "https://www.booking.com/searchresults.zh-cn.html?ss=The%20Peninsula%20Beijing&checkin=2027-01-04&checkout=2027-01-05&group_adults=2&no_rooms=1&selected_currency=CNY",
-          "is_exact": false
+          "url": "https://www.booking.com/hotel/cn/the-peninsula-beijing.html?checkin=2027-01-04&checkout=2027-01-05&group_adults=2&no_rooms=1&selected_currency=CNY",
+          "is_exact": true
         },
         {
           "vendor": "Trip.com",
@@ -6193,8 +6193,8 @@
           "price": 2570.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 0.6,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkIn=2027-01-04&checkOut=2027-01-05&keyword=The%20Peninsula%20Beijing&curr=CNY",
-          "is_exact": false
+          "url": "https://www.trip.com/hotels/beijing-hotel-detail-374792/the-peninsula-beijing-hotel/?checkIn=2027-01-04&checkOut=2027-01-05&curr=CNY",
+          "is_exact": true
         },
         {
           "vendor": "StayForLong",
@@ -6835,8 +6835,8 @@
           "price": 1040.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 0.0,
-          "url": "https://www.booking.com/searchresults.zh-cn.html?ss=JEN%20Beijing%20by%20Shangri-La&checkin=2027-01-04&checkout=2027-01-05&group_adults=2&no_rooms=1&selected_currency=CNY",
-          "is_exact": false
+          "url": "https://www.booking.com/hotel/cn/xin-guo-mao-fan-dian.html?checkin=2027-01-04&checkout=2027-01-05&group_adults=2&no_rooms=1&selected_currency=CNY",
+          "is_exact": true
         },
         {
           "vendor": "Trip.com",
@@ -6844,8 +6844,8 @@
           "price": 1040.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 0.0,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkIn=2027-01-04&checkOut=2027-01-05&keyword=JEN%20Beijing%20by%20Shangri-La&curr=CNY",
-          "is_exact": false
+          "url": "https://www.trip.com/hotels/beijing-hotel-detail-7492873/hotel-jen-beijing/?checkIn=2027-01-04&checkOut=2027-01-05&curr=CNY",
+          "is_exact": true
         },
         {
           "vendor": "Expedia.com",
@@ -6871,8 +6871,8 @@
           "price": 1043.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 0.3,
-          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2027-01-04&checkOut=2027-01-05&rooms=1&adults=2&textToSearch=JEN%20Beijing%20by%20Shangri-La&currencyCode=CNY",
-          "is_exact": false
+          "url": "https://www.agoda.com/hotel-jen-beijing/hotel/beijing-cn.html?checkIn=2027-01-04&los=1&rooms=1&adults=2&currencyCode=CNY",
+          "is_exact": true
         },
         {
           "vendor": "Prestigia.com",
@@ -7057,8 +7057,8 @@
           "price": 1562.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 0.0,
-          "url": "https://www.booking.com/searchresults.zh-cn.html?ss=Grand%20Hyatt%20Beijing&checkin=2027-01-04&checkout=2027-01-05&group_adults=2&no_rooms=1&selected_currency=CNY",
-          "is_exact": false
+          "url": "https://www.booking.com/hotel/cn/grand-hyatt-beijing.html?checkin=2027-01-04&checkout=2027-01-05&group_adults=2&no_rooms=1&selected_currency=CNY",
+          "is_exact": true
         },
         {
           "vendor": "Trip.com",
@@ -7066,8 +7066,8 @@
           "price": 1562.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 0.0,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkIn=2027-01-04&checkOut=2027-01-05&keyword=Grand%20Hyatt%20Beijing&curr=CNY",
-          "is_exact": false
+          "url": "https://www.trip.com/hotels/-hotel-detail-18503/?checkIn=2027-01-04&checkOut=2027-01-05&curr=CNY",
+          "is_exact": true
         },
         {
           "vendor": "Expedia.com",
@@ -7093,8 +7093,8 @@
           "price": 1564.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 0.1,
-          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2027-01-04&checkOut=2027-01-05&rooms=1&adults=2&textToSearch=Grand%20Hyatt%20Beijing&currencyCode=CNY",
-          "is_exact": false
+          "url": "https://www.agoda.com/grand-hyatt-beijing-hotel/hotel/beijing-cn.html?checkIn=2027-01-04&los=1&rooms=1&adults=2&currencyCode=CNY",
+          "is_exact": true
         }
       ]
     },
@@ -8182,8 +8182,8 @@
           "price": 418.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": -7.9,
-          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2027-01-04&checkOut=2027-01-05&rooms=1&adults=2&textToSearch=Atour%20Hotel%20Beijing%20Sanlitun%20Gongti%20North%20Road&currencyCode=CNY",
-          "is_exact": false
+          "url": "https://www.agoda.com/atour-hotel-beijing-sanlitun-gongti-north-road/hotel/beijing-cn.html?checkIn=2027-01-04&los=1&rooms=1&adults=2&currencyCode=CNY",
+          "is_exact": true
         },
         {
           "vendor": "Booking.com",
@@ -8191,8 +8191,8 @@
           "price": 454.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 0.0,
-          "url": "https://www.booking.com/searchresults.zh-cn.html?ss=Atour%20Hotel%20Beijing%20Sanlitun%20Gongti%20North%20Road&checkin=2027-01-04&checkout=2027-01-05&group_adults=2&no_rooms=1&selected_currency=CNY",
-          "is_exact": false
+          "url": "https://www.booking.com/hotel/cn/bei-jing-san-li-tun-gong-ti-bei-lu-ya-duo-jiu-dian.html?checkin=2027-01-04&checkout=2027-01-05&group_adults=2&no_rooms=1&selected_currency=CNY",
+          "is_exact": true
         },
         {
           "vendor": "Trip.com",
@@ -8200,8 +8200,8 @@
           "price": 461.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 1.5,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkIn=2027-01-04&checkOut=2027-01-05&keyword=Atour%20Hotel%20Beijing%20Sanlitun%20Gongti%20North%20Road&curr=CNY",
-          "is_exact": false
+          "url": "https://www.trip.com/hotels/beijing-hotel-detail-119710662/atour-hotel-beijing-sanlitun-gongti-north-road/?checkIn=2027-01-04&checkOut=2027-01-05&curr=CNY",
+          "is_exact": true
         },
         {
           "vendor": "Vio.com",
@@ -8239,8 +8239,8 @@
           "price": 10734.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": -7.9,
-          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2027-01-04&checkOut=2027-01-05&rooms=1&adults=2&textToSearch=Mandarin%20Oriental%20Qianmen%2C%20Beijing&currencyCode=CNY",
-          "is_exact": false
+          "url": "https://www.agoda.com/mandarin-oriental-qianmen-beijing/hotel/beijing-cn.html?checkIn=2027-01-04&los=1&rooms=1&adults=2&currencyCode=CNY",
+          "is_exact": true
         },
         {
           "vendor": "Vio.com",
@@ -8257,8 +8257,8 @@
           "price": 10863.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": -6.8,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkIn=2027-01-04&checkOut=2027-01-05&keyword=Mandarin%20Oriental%20Qianmen%2C%20Beijing&curr=CNY",
-          "is_exact": false
+          "url": "https://www.trip.com/hotels/beijing-hotel-detail-122098513/mandarin-oriental-qianmen-beijing/?checkIn=2027-01-04&checkOut=2027-01-05&curr=CNY",
+          "is_exact": true
         },
         {
           "vendor": "StayForLong",
@@ -8311,8 +8311,8 @@
           "price": 12116.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 3.9,
-          "url": "https://www.booking.com/searchresults.zh-cn.html?ss=Mandarin%20Oriental%20Qianmen%2C%20Beijing&checkin=2027-01-04&checkout=2027-01-05&group_adults=2&no_rooms=1&selected_currency=CNY",
-          "is_exact": false
+          "url": "https://www.booking.com/hotel/cn/mandarin-oriental-qianmen-beijing.html?checkin=2027-01-04&checkout=2027-01-05&group_adults=2&no_rooms=1&selected_currency=CNY",
+          "is_exact": true
         }
       ]
     },
@@ -8917,8 +8917,8 @@
           "price": 554.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": -5.0,
-          "url": "https://www.booking.com/searchresults.zh-cn.html?ss=Holiday%20Inn%20Express%20Beijing%20Dongzhimen%20by%20IHG&checkin=2027-01-04&checkout=2027-01-05&group_adults=2&no_rooms=1&selected_currency=CNY",
-          "is_exact": false
+          "url": "https://www.booking.com/hotel/cn/holiday-inn-express-beijing-dongzhimen.html?checkin=2027-01-04&checkout=2027-01-05&group_adults=2&no_rooms=1&selected_currency=CNY",
+          "is_exact": true
         },
         {
           "vendor": "Expedia.com",
@@ -8944,8 +8944,8 @@
           "price": 583.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 0.0,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkIn=2027-01-04&checkOut=2027-01-05&keyword=Holiday%20Inn%20Express%20Beijing%20Dongzhimen%20by%20IHG&curr=CNY",
-          "is_exact": false
+          "url": "https://www.trip.com/hotels/beijing-hotel-detail-436921/holiday-inn-express-beijing-dongzhimen-by-ihg/?checkIn=2027-01-04&checkOut=2027-01-05&curr=CNY",
+          "is_exact": true
         },
         {
           "vendor": "IHG",
@@ -8962,8 +8962,8 @@
           "price": 584.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 0.2,
-          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2027-01-04&checkOut=2027-01-05&rooms=1&adults=2&textToSearch=Holiday%20Inn%20Express%20Beijing%20Dongzhimen%20by%20IHG&currencyCode=CNY",
-          "is_exact": false
+          "url": "https://www.agoda.com/holiday-inn-express-beijing-dongzhimen_7/hotel/beijing-cn.html?checkIn=2027-01-04&los=1&rooms=1&adults=2&currencyCode=CNY",
+          "is_exact": true
         },
         {
           "vendor": "StayForLong",
@@ -9373,8 +9373,8 @@
           "price": 330.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": -0.3,
-          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2027-01-04&checkOut=2027-01-05&rooms=1&adults=2&textToSearch=JI%20Hotel%20Beijing%20Capital%20Airport&currencyCode=CNY",
-          "is_exact": false
+          "url": "https://www.agoda.com/ji-hotel-beijing-capital-airport-branch_2/hotel/beijing-cn.html?checkIn=2027-01-04&los=1&rooms=1&adults=2&currencyCode=CNY",
+          "is_exact": true
         },
         {
           "vendor": "Trip.com",
@@ -9382,8 +9382,8 @@
           "price": 332.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 0.3,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkIn=2027-01-04&checkOut=2027-01-05&keyword=JI%20Hotel%20Beijing%20Capital%20Airport&curr=CNY",
-          "is_exact": false
+          "url": "https://www.trip.com/hotels/beijing-hotel-detail-109493851/quan-ji-jiu-dian/?checkIn=2027-01-04&checkOut=2027-01-05&curr=CNY",
+          "is_exact": true
         },
         {
           "vendor": "Booking.com",
@@ -9391,8 +9391,8 @@
           "price": 370.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 11.8,
-          "url": "https://www.booking.com/searchresults.zh-cn.html?ss=JI%20Hotel%20Beijing%20Capital%20Airport&checkin=2027-01-04&checkout=2027-01-05&group_adults=2&no_rooms=1&selected_currency=CNY",
-          "is_exact": false
+          "url": "https://www.booking.com/hotel/cn/ji-beijing-capital-airport-terminal-3.html?checkin=2027-01-04&checkout=2027-01-05&group_adults=2&no_rooms=1&selected_currency=CNY",
+          "is_exact": true
         }
       ]
     },
@@ -9583,8 +9583,8 @@
           "price": 583.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 0.0,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkIn=2027-01-04&checkOut=2027-01-05&keyword=Hilton%20Beijing%20Tongzhou&curr=CNY",
-          "is_exact": false
+          "url": "https://www.trip.com/hotels/beijing-hotel-detail-61840052/hilton-beijing-tongzhou/?checkIn=2027-01-04&checkOut=2027-01-05&curr=CNY",
+          "is_exact": true
         },
         {
           "vendor": "Expedia.com",
@@ -9610,8 +9610,8 @@
           "price": 584.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 0.2,
-          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2027-01-04&checkOut=2027-01-05&rooms=1&adults=2&textToSearch=Hilton%20Beijing%20Tongzhou&currencyCode=CNY",
-          "is_exact": false
+          "url": "https://www.agoda.com/hilton-beijing-tongzhou/hotel/beijing-cn.html?checkIn=2027-01-04&los=1&rooms=1&adults=2&currencyCode=CNY",
+          "is_exact": true
         },
         {
           "vendor": "StayForLong",
