@@ -541,6 +541,19 @@
             </tbody>
           </table>
         </div>
+        <h2>7. Version &amp; Methodology Evolution · 版本与方法论迭代日志</h2>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Version 版本</th><th>Key Issue Identified 发现的问题</th><th>Iterative Fix &amp; Outcome 迭代方案与结果</th></tr></thead>
+            <tbody>
+              <tr><td><strong>v0.5</strong><br/><span style="font-size:11px;color:var(--muted);">2026-12-28</span></td><td>中文名优先排序导致郊区/重复门店混入，顶流被埋没。</td><td>忽略中文名全库补捞，人工核验定稿 <strong>Top 50 双榜黄金队列</strong>（Dual 34 / TA 8 / Ctrip 8），脚本改 CSV 驱动 + 随机延迟与退避重试。</td></tr>
+              <tr><td><strong>v0.4</strong><br/><span style="font-size:11px;color:var(--muted);">2026-12-28</span></td><td>静态目录页隐藏了最稀缺的每日真实 CSV 资产。</td><td>上线 <strong>3 Tab 实证监测看板</strong>、RAG 红黄绿预警、+16.6% 含税参考开关、双语术语对照表及可导出 A4 PDF 简报。</td></tr>
+              <tr><td><strong>v0.3</strong><br/><span style="font-size:11px;color:var(--muted);">2026-12-24</span></td><td>免费云主机存在绑卡/付费/风控限制。</td><td>重构为 <strong>GitHub Pages + GitHub Actions</strong> 无服务器纵向数据管道，零冷启动永久在线。</td></tr>
+              <tr><td><strong>v0.2</strong><br/><span style="font-size:11px;color:var(--muted);">2026-12-24</span></td><td>纯 &lt;250m 距离匹配导致相邻连锁品牌错配；国内 OTA 反爬墙。</td><td>升级为 <strong>&lt;150m + 严格中英品牌词硬校验</strong>（宁缺毋滥），切至 Xotelo 国际源覆盖 2,784 家门店，并按日期隔离快照。</td></tr>
+              <tr><td><strong>v0.1</strong><br/><span style="font-size:11px;color:var(--muted);">2026-12-24</span></td><td>从零验证北京酒店跨平台比价可行性。</td><td>搭建 FastAPI + SQLite 原型，接入高德基础库并建立房型标准化引擎。</td></tr>
+            </tbody>
+          </table>
+        </div>
       `;
     }
 

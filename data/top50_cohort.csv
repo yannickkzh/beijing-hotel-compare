@@ -1,0 +1,51 @@
+cohort_rank,hotel_key,name_zh,name_en,ranking_source,ta_rank,ctrip_list,segment_str,brand_type,district
+1,g294212-d28161675,北京前门文华东方酒店,"Mandarin Oriental Qianmen, Beijing",Dual_Top,,携程口碑榜·奢华#1,Luxury,International_Chain,前门/天安门
+2,g294212-d12901778,北京宝格丽酒店,Bulgari Hotel Beijing,Dual_Top,,携程口碑榜·奢华#2,Luxury,International_Chain,朝阳区
+3,g294212-d15220823,北京王府井文华东方酒店,"Mandarin Oriental Wangfujing, Beijing",Dual_Top,,携程口碑榜·奢华#4,Luxury,International_Chain,王府井
+4,g294212-d302020,北京王府半岛酒店,The Peninsula Beijing,Dual_Top,3,携程口碑榜·奢华#6,Luxury,International_Chain,王府井
+5,g294212-d4218386,北京瑰丽酒店,Rosewood Beijing,Dual_Top,,携程口碑榜·奢华#7,Luxury,International_Chain,国贸/CBD
+6,g294212-d5553593,北京华尔道夫酒店,Waldorf Astoria Beijing,Dual_Top,,携程口碑榜·奢华#8,Luxury,International_Chain,王府井
+7,g294212-d15615000,北京璞瑄酒店,The PuXuan Hotel and Spa,TripAdvisor_Top,,TripAdvisor精选,Luxury,Independent,王府井
+8,g294212-d1649711,北京国贸大酒店,"China World Summit Wing, Beijing",Dual_Top,,TripAdvisor/携程奢华,Luxury,International_Chain,国贸/CBD
+9,g294212-d3358782,北京四季酒店,Four Seasons Hotel Beijing,Dual_Top,,携程口碑榜·奢华,Luxury,International_Chain,朝阳区
+10,g294212-d301770,北京瑞吉酒店,The St. Regis Beijing,TripAdvisor_Top,,经典奢华标杆,Luxury,International_Chain,朝阳区
+11,g294212-d603514,北京丽思卡尔顿酒店,"The Ritz-Carlton, Beijing",Dual_Top,,携程口碑榜·奢华,Luxury,International_Chain,国贸/CBD
+12,g294212-d604488,北京金融街丽思卡尔顿酒店,"The Ritz-Carlton Beijing, Financial Street",Dual_Top,,福布斯推荐,Luxury,International_Chain,西单/金融街
+13,g294212-d1021811,北京柏悦酒店,Park Hyatt Beijing,Dual_Top,,携程口碑榜·奢华,Luxury,International_Chain,国贸/CBD
+14,g294212-d25776569,北京悉昙酒店,Xitan Hotel Beijing,Ctrip_Top,,携程口碑榜·奢华#3,Luxury,Independent,门头沟区
+15,g294212-d7037463,北京诺金酒店,NUO Hotel Beijing,Dual_Top,,本土顶奢代表,Luxury,Domestic_Chain,朝阳区
+16,g294212-d635006,北京丽晶酒店,Regent Beijing by IHG,Dual_Top,,福布斯四星/双榜,Luxury,International_Chain,王府井
+17,g294212-d10087908,北京三里屯通盈中心洲际酒店,InterContinental Beijing Sanlitun by IHG,Dual_Top,,三里屯地标奢华,Upper Upscale,International_Chain,三里屯
+18,g294212-d3256850,北京康莱德酒店,Conrad Beijing,Dual_Top,,CBD高端标志,Upper Upscale,International_Chain,朝阳区
+19,g294212-d305304,北京东方君悦大酒店,Grand Hyatt Beijing,Dual_Top,1,Trip.Best豪华#1,Upper Upscale,International_Chain,王府井
+20,g294212-d7098769,北京王府井金茂万丽酒店,Renaissance Beijing Wangfujing Hotel,Dual_Top,2,Trip.Best全球精选#2,Upper Upscale,International_Chain,王府井
+21,g294212-d302144,北京嘉里大酒店,"Kerry Hotel, Beijing",Dual_Top,,CBD商务亲子双榜,Upper Upscale,International_Chain,国贸/CBD
+22,g294212-d12128719,北京新国贸饭店,JEN Beijing by Shangri-La,Dual_Top,,新锐商旅标杆,Upper Upscale,International_Chain,国贸/CBD
+23,g294212-d302137,北京香格里拉饭店,Shangri-La Beijing,Dual_Top,,老牌高端旗舰,Upper Upscale,International_Chain,海淀区
+24,g294212-d2203228,北京索菲特大酒店,Sofitel Beijing Central,Dual_Top,,建国门法式高端,Upper Upscale,International_Chain,东城区
+25,g294212-d6833779,北京粤财JW万豪酒店,JW Marriott Hotel Beijing Central,Dual_Top,,宣武门核心高端,Upper Upscale,International_Chain,西城区
+26,g294212-d813649,北京JW万豪酒店,JW Marriott Hotel Beijing,Dual_Top,,华贸高端旗舰,Upper Upscale,International_Chain,朝阳区
+27,g294212-d12730758,北京泛太平洋酒店,Pan Pacific Beijing,Dual_Top,,金融街高端标杆,Upper Upscale,International_Chain,西单/金融街
+28,g294212-d305370,北京天伦王朝酒店,Sunworld Dynasty Hotel Beijing Wangfujing,Dual_Top,,本土老牌高端,Upper Upscale,Domestic_Chain,王府井
+29,g294212-d305313,北京希尔顿酒店,Hilton Beijing,TripAdvisor_Top,,使馆区经典五星,Upper Upscale,International_Chain,朝阳区
+30,g294212-d1146087,北京王府井希尔顿酒店,Hilton Beijing Wangfujing,Dual_Top,,王府井双榜高分,Upper Upscale,International_Chain,王府井
+31,g294212-d1113109,北京北辰洲际酒店,Intercontinental Beijing Beichen by IHG,Ctrip_Top,,奥森会展高端,Upper Upscale,International_Chain,朝阳区
+32,g294212-d630817,北京饭店诺金,Beijing Hotel NUO,Dual_Top,,长安街历史旗舰,Luxury,Domestic_Chain,王府井
+33,g294212-d302012,北京贵宾楼饭店,Grand Hotel Beijing,Ctrip_Top,,携程豪华榜#2,Upper Upscale,Domestic_Chain,东城区
+34,g294212-d3423156,北京东隅酒店,East Beijing,Dual_Top,,太古设计标杆,Upscale,International_Chain,朝阳区
+35,g294212-d14094042,北京望京凯悦酒店,Hyatt Regency Beijing Wangjing,Dual_Top,,隈研吾设计高口碑,Upper Upscale,International_Chain,望京
+36,g294212-d615969,北京金融街威斯汀大酒店,The Westin Beijing Financial Street,Dual_Top,,金融街商务旗舰,Upper Upscale,International_Chain,西单/金融街
+37,g294212-d302481,北京燕莎中心凯宾斯基饭店,Kempinski Hotel Beijing Yansha Center,TripAdvisor_Top,,使馆区经典五星,Upper Upscale,International_Chain,朝阳区
+38,g294212-d23825805,北京首钢园香格里拉,"Shangri-La Shougang Park, Beijing",Ctrip_Top,,携程美学/亲子地标,Upper Upscale,International_Chain,石景山区
+39,g294212-d1079831,北京财富中心千禧大酒店,Grand Millennium Beijing,TripAdvisor_Top,,CBD经典五星,Upper Upscale,International_Chain,国贸/CBD
+40,g294212-d1846201,北京颐和宾馆,Beijing Summer Palace Hotel,Ctrip_Top,,颐和园邻近地标,Upper Upscale,Domestic_Chain,海淀区
+41,g294212-d10736895,北京三里屯CHAO酒店,CHAO Sanlitun Beijing,Ctrip_Top,,携程豪华/设计榜,Boutique,Independent,三里屯
+42,g294212-d7745760,北京雁栖酒店,Yanqi Hotel Beijing,TripAdvisor_Top,,TripAdvisor Top10,Luxury,Domestic_Chain,怀柔区
+43,g294212-d595677,北京王府井丽亭酒店,Park Plaza Beijing Wangfujing,Dual_Top,3,Trip.Best全球精选#3,Upscale,International_Chain,王府井
+44,g294212-d302931,北京华侨大厦睿世酒店,Empark Prime Hotel Beijing,Dual_Top,8,Trip.Best全球精选#8,Upscale,Domestic_Chain,王府井
+45,g294212-d28116567,北京环球影城大酒店,The Universal Studios Grand Hotel,Ctrip_Top,,携程亲子度假顶流,Upscale,International_Chain,通州/环球影城
+46,g294212-d651034,北京后海花间堂,Blossom House Beijing Houhai,Dual_Top,,本土人文精品,Boutique,Domestic_Chain,西城区
+47,g294212-d3256870,北京怡亨酒店,Hotel Éclat Beijing,Dual_Top,,艺术设计精品,Boutique,Independent,朝阳区
+48,g294212-d1857861,北京兰花宾馆,The Orchid Hotel,TripAdvisor_Top,,猫途鹰胡同精品,Boutique,Independent,东城区
+49,g294212-d653600,北京院子酒店,Hotel Cote Cour Beijing,TripAdvisor_Top,,猫途鹰胡同四合院,Boutique,Independent,东城区
+50,g294212-d21149413,北京通州北投希尔顿酒店,Hilton Beijing Tongzhou,Ctrip_Top,,历史纵向样本保留,Upper Upscale,International_Chain,通州区

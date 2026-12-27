@@ -1,18 +1,14 @@
 """
-北京酒店多渠道价格一致性（Rate Parity）低频实证采样脚本（STR 4 层 × 3 家 = 12 家）。
+北京 Top 50 标杆酒店（携程口碑榜 + TripAdvisor 猫途鹰双榜队列）多渠道价格一致性低频采样脚本。
 
-研究设计（Stratified Longitudinal Panel）：
-  - Luxury（奢华五星，3 家）：前门文华东方、王府井文华东方、王府半岛酒店
-  - Upscale（高端国际连锁，3 家）：新国贸饭店、通州北投希尔顿、东方君悦大酒店
-  - Midscale（中端标杆连锁，3 家）：三里屯亚朵酒店、首都机场全季酒店、东直门智选假日酒店
-  - Boutique（独立精品，3 家）：后海花间堂、北京怡亨酒店、The Orchid Hotel
-  - 预订提前期（Lead Time）：T+1（即时/商旅）、T+7（计划性预订）
-
-输出：
-  追加写入 data/beijing_rate_parity_samples.csv，保留全部历史 6 家纵向数据不断裂，
-  并向后兼容新增 segment_str、day_of_week、channel_category 字段。
+特点：
+  - 外部配置驱动：直接读取 data/top50_cohort.csv，不再硬编码酒店列表。
+  - 防限流加固：50 家 × 2 提前期（T+1 / T+7）= 100 次轻量请求，
+    每次随机休眠 2.2–3.8 秒，单店异常捕获 + 最多 2 次指数退避重试，429/超时自动降速。
+  - 向后兼容：保留历史旧记录（自动补齐缺失新列），追加 ranking_source 与 brand_type。
 """
 import csv
+import random
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -20,28 +16,10 @@ from typing import Dict, List
 import httpx
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
+COHORT_CSV = ROOT_DIR / "data" / "top50_cohort.csv"
 OUT_CSV = ROOT_DIR / "data" / "beijing_rate_parity_samples.csv"
 XOTELO_RATES_URL = "https://data.xotelo.com/api/rates"
 _CST = timezone(timedelta(hours=8))
-
-SAMPLE_HOTELS: List[Dict[str, str]] = [
-    # Luxury (3)
-    {"tier": "Luxury", "segment_str": "Luxury", "zh": "北京前门文华东方酒店", "en": "Mandarin Oriental Qianmen, Beijing", "key": "g294212-d28161675"},
-    {"tier": "Luxury", "segment_str": "Luxury", "zh": "北京王府井文华东方酒店", "en": "Mandarin Oriental Wangfujing, Beijing", "key": "g294212-d15220823"},
-    {"tier": "Luxury", "segment_str": "Luxury", "zh": "北京王府半岛酒店", "en": "The Peninsula Beijing", "key": "g294212-d302020"},
-    # Upper Upscale / Upscale (3)
-    {"tier": "Upscale", "segment_str": "Upper Upscale", "zh": "北京新国贸饭店", "en": "JEN Beijing by Shangri-La", "key": "g294212-d12128719"},
-    {"tier": "Upscale", "segment_str": "Upscale", "zh": "北京通州北投希尔顿酒店", "en": "Hilton Beijing Tongzhou", "key": "g294212-d21149413"},
-    {"tier": "Upscale", "segment_str": "Upper Upscale", "zh": "北京东方君悦大酒店", "en": "Grand Hyatt Beijing", "key": "g294212-d305304"},
-    # Midscale / Domestic & Intl Select-Service Chains (3)
-    {"tier": "Midscale", "segment_str": "Upper Midscale", "zh": "北京三里屯工体北路亚朵酒店", "en": "Atour Hotel Beijing Sanlitun Gongti North Road", "key": "g294212-d33705606"},
-    {"tier": "Midscale", "segment_str": "Midscale", "zh": "全季酒店(北京首都机场新国展店)", "en": "JI Hotel Beijing Capital Airport", "key": "g294212-d12279388"},
-    {"tier": "Midscale", "segment_str": "Upper Midscale", "zh": "北京东直门智选假日酒店", "en": "Holiday Inn Express Beijing Dongzhimen by IHG", "key": "g294212-d1985101"},
-    # Boutique / Independent (3)
-    {"tier": "Boutique", "segment_str": "Independent Boutique", "zh": "北京后海花间堂", "en": "Blossom House Beijing Houhai", "key": "g294212-d651034"},
-    {"tier": "Boutique", "segment_str": "Independent Boutique", "zh": "北京怡亨酒店", "en": "Hotel Éclat Beijing", "key": "g294212-d3256870"},
-    {"tier": "Boutique", "segment_str": "Independent Boutique", "zh": "The Orchid Hotel", "en": "The Orchid Hotel", "key": "g294212-d1857861"},
-]
 
 LEAD_DAYS_LIST = [1, 7]
 
@@ -63,12 +41,14 @@ CSV_FIELDS = [
     "segment_str",
     "day_of_week",
     "channel_category",
+    "ranking_source",
+    "brand_type",
 ]
 
 
 def classify_channel(vendor_name: str, vendor_code: str = "") -> str:
     text = f"{vendor_name} {vendor_code}".lower()
-    if any(k in text for k in ("official", "hoteljen", "mandarinoriental", "peninsula", "hyatt", "hilton", "ihg", "shangri-la")):
+    if any(k in text for k in ("official", "hoteljen", "mandarinoriental", "peninsula", "hyatt", "hilton", "ihg", "shangri-la", "marriott", "rosewood", "fourseasons", "bulgari", "bvlgari")):
         return "Official / Direct"
     if any(k in text for k in ("booking", "trip.com", "ctrip", "agoda", "expedia", "hotels.com")):
         return "Major OTA"
@@ -77,43 +57,102 @@ def classify_channel(vendor_name: str, vendor_code: str = "") -> str:
 
 def _day_type(iso_date: str) -> str:
     dt = datetime.strptime(iso_date, "%Y-%m-%d")
-    # 周五、周六入住通常视为酒店业周末需求（Weekend）
     return "Weekend" if dt.weekday() in (4, 5) else "Weekday"
+
+
+def load_cohort() -> List[Dict[str, str]]:
+    if not COHORT_CSV.exists():
+        raise FileNotFoundError(f"未找到队列配置文件：{COHORT_CSV}")
+    with COHORT_CSV.open("r", encoding="utf-8-sig", newline="") as f:
+        return [r for r in csv.DictReader(f) if (r.get("hotel_key") or "").strip()]
+
+
+def _ensure_csv_schema(cohort_map: Dict[str, Dict[str, str]]) -> bool:
+    """无损升级历史 CSV 表头至最新 CSV_FIELDS，绝不丢失旧记录。返回文件是否已存在。"""
+    if not OUT_CSV.exists() or OUT_CSV.stat().st_size == 0:
+        return False
+
+    with OUT_CSV.open("r", encoding="utf-8-sig", newline="") as rf:
+        reader = csv.reader(rf)
+        existing_header = next(reader, None)
+
+    if existing_header == CSV_FIELDS:
+        return True
+
+    with OUT_CSV.open("r", encoding="utf-8-sig", newline="") as rf:
+        old_rows = list(csv.DictReader(rf))
+
+    with OUT_CSV.open("w", encoding="utf-8-sig", newline="") as wf:
+        writer = csv.DictWriter(wf, fieldnames=CSV_FIELDS)
+        writer.writeheader()
+        for r in old_rows:
+            hk = (r.get("hotel_key") or "").strip()
+            meta = cohort_map.get(hk, {})
+            r.setdefault("segment_str", meta.get("segment_str") or r.get("tier", ""))
+            r.setdefault("day_of_week", _day_type(r["checkin"]) if r.get("checkin") else "")
+            r.setdefault("channel_category", classify_channel(r.get("vendor_name", ""), r.get("vendor_code", "")))
+            r.setdefault("ranking_source", meta.get("ranking_source", ""))
+            r.setdefault("brand_type", meta.get("brand_type", ""))
+            writer.writerow({k: r.get(k, "") for k in CSV_FIELDS})
+    return True
+
+
+def _fetch_with_backoff(client: httpx.Client, hotel_key: str, checkin: str, checkout: str, max_retries: int = 2) -> tuple[list, bool]:
+    """带指数退避与 429 自动降速的轻量查询，返回 (rates, ok)。"""
+    for attempt in range(max_retries + 1):
+        try:
+            resp = client.get(
+                XOTELO_RATES_URL,
+                params={
+                    "hotel_key": hotel_key,
+                    "chk_in": checkin,
+                    "chk_out": checkout,
+                    "currency": "CNY",
+                    "rooms": 1,
+                    "adults": 2,
+                },
+            )
+            if resp.status_code == 200:
+                rates = ((resp.json().get("result") or {}).get("rates")) or []
+                return rates, True
+            if resp.status_code == 429:
+                wait_s = 6.0 * (2 ** attempt)
+                print(f"    [429 限流] 自动降速等待 {wait_s:.1f}s 后重试...")
+                time.sleep(wait_s)
+                continue
+            if resp.status_code >= 500:
+                time.sleep(2.5 * (2 ** attempt))
+                continue
+            return [], False
+        except Exception as exc:
+            if attempt < max_retries:
+                time.sleep(2.5 * (2 ** attempt))
+            else:
+                print(f"    [重试耗尽] {hotel_key}: {type(exc).__name__}")
+                return [], False
+    return [], False
 
 
 def run_sampling() -> None:
     OUT_CSV.parent.mkdir(parents=True, exist_ok=True)
-    existing_header = None
-    if OUT_CSV.exists() and OUT_CSV.stat().st_size > 0:
-        with OUT_CSV.open("r", encoding="utf-8-sig", newline="") as rf:
-            reader = csv.reader(rf)
-            existing_header = next(reader, None)
-
-    # 若旧 CSV 只有 14 列，则无损升级表头以保留全部历史记录
-    if existing_header and existing_header != CSV_FIELDS:
-        with OUT_CSV.open("r", encoding="utf-8-sig", newline="") as rf:
-            old_rows = list(csv.DictReader(rf))
-        with OUT_CSV.open("w", encoding="utf-8-sig", newline="") as wf:
-            writer = csv.DictWriter(wf, fieldnames=CSV_FIELDS)
-            writer.writeheader()
-            for r in old_rows:
-                tier_val = r.get("tier", "")
-                r.setdefault("segment_str", tier_val)
-                r.setdefault("day_of_week", _day_type(r["checkin"]) if r.get("checkin") else "")
-                r.setdefault("channel_category", classify_channel(r.get("vendor_name", ""), r.get("vendor_code", "")))
-                writer.writerow({k: r.get(k, "") for k in CSV_FIELDS})
-        existing_header = CSV_FIELDS
+    cohort = load_cohort()
+    cohort_map = {r["hotel_key"].strip(): r for r in cohort}
+    has_file = _ensure_csv_schema(cohort_map)
 
     now = datetime.now(_CST)
     sampled_at = now.isoformat(timespec="seconds")
     today = now.date()
 
+    total_tasks = len(cohort) * len(LEAD_DAYS_LIST)
+    succeeded_tasks = 0
+    failed_tasks = 0
     rows_written = 0
-    print(f"=== 开始 STR 12 家分层样本低频采样（{sampled_at}）===\n")
+
+    print(f"=== 开始北京 Top {len(cohort)} 双榜黄金队列采样（{sampled_at} · 共 {total_tasks} 次请求）===\n")
 
     with httpx.Client(timeout=15.0) as client, OUT_CSV.open("a", newline="", encoding="utf-8-sig") as f:
         writer = csv.DictWriter(f, fieldnames=CSV_FIELDS)
-        if not existing_header:
+        if not has_file:
             writer.writeheader()
 
         for lead in LEAD_DAYS_LIST:
@@ -122,28 +161,19 @@ def run_sampling() -> None:
             dow = _day_type(checkin)
             print(f"--- Lead Time: T+{lead}（入住 {checkin} · {dow}）---")
 
-            for h in SAMPLE_HOTELS:
-                rates = []
-                for attempt in range(2):
-                    try:
-                        resp = client.get(
-                            XOTELO_RATES_URL,
-                            params={
-                                "hotel_key": h["key"],
-                                "chk_in": checkin,
-                                "chk_out": checkout,
-                                "currency": "CNY",
-                                "rooms": 1,
-                                "adults": 2,
-                            },
-                        )
-                        if resp.status_code == 200:
-                            rates = ((resp.json().get("result") or {}).get("rates")) or []
-                            break
-                    except Exception as exc:
-                        if attempt == 1:
-                            print(f"  [{h['tier']}] {h['zh']} 请求异常: {exc}")
-                        time.sleep(1.5)
+            for h in cohort:
+                hk = h["hotel_key"].strip()
+                zh = h.get("name_zh", "").strip()
+                en = h.get("name_en", "").strip()
+                seg = h.get("segment_str", "").strip() or "Upscale"
+                ranking_src = h.get("ranking_source", "").strip()
+                brand_type = h.get("brand_type", "").strip()
+
+                rates, ok = _fetch_with_backoff(client, hk, checkin, checkout, max_retries=2)
+                if ok:
+                    succeeded_tasks += 1
+                else:
+                    failed_tasks += 1
 
                 valid_prices = []
                 for item in rates:
@@ -160,10 +190,10 @@ def run_sampling() -> None:
                     writer.writerow(
                         {
                             "sampled_at": sampled_at,
-                            "tier": h["tier"],
-                            "hotel_zh": h["zh"],
-                            "hotel_en": h["en"],
-                            "hotel_key": h["key"],
+                            "tier": seg,
+                            "hotel_zh": zh,
+                            "hotel_en": en,
+                            "hotel_key": hk,
                             "lead_days": lead,
                             "checkin": checkin,
                             "checkout": checkout,
@@ -173,9 +203,11 @@ def run_sampling() -> None:
                             "tax_cny": round(float(t_val), 2) if has_tax else "",
                             "total_cny": total,
                             "has_tax": "yes" if has_tax else "no",
-                            "segment_str": h["segment_str"],
+                            "segment_str": seg,
                             "day_of_week": dow,
                             "channel_category": cat,
+                            "ranking_source": ranking_src,
+                            "brand_type": brand_type,
                         }
                     )
                     rows_written += 1
@@ -185,20 +217,18 @@ def run_sampling() -> None:
                     valid_prices.sort(key=lambda x: x[1])
                     low_v, low_p = valid_prices[0]
                     high_v, high_p = valid_prices[-1]
-                    disp_pct = round((high_p - low_p) / high_p * 100.0, 1) if high_p > 0 else 0.0
-                    print(
-                        f"  [{h['tier']}] {h['zh']} | 渠道={len(valid_prices)} | "
-                        f"最低 {low_v} ¥{low_p:.0f} | 最高 {high_v} ¥{high_p:.0f} | Spread={disp_pct:.1f}%"
-                    )
+                    spread = round((high_p - low_p) / high_p * 100.0, 1) if high_p > 0 else 0.0
+                    print(f"  [{h.get('cohort_rank')}] {zh} | n={len(valid_prices)} | 低 {low_v} ¥{low_p:.0f} | Spread={spread:.1f}%")
                 elif len(valid_prices) == 1:
-                    print(f"  [{h['tier']}] {h['zh']} | 仅 1 渠道: {valid_prices[0][0]} ¥{valid_prices[0][1]:.0f}")
+                    print(f"  [{h.get('cohort_rank')}] {zh} | 仅1渠道 {valid_prices[0][0]} ¥{valid_prices[0][1]:.0f}")
                 else:
-                    print(f"  [{h['tier']}] {h['zh']} | 暂无报价返回")
+                    print(f"  [{h.get('cohort_rank')}] {zh} | 暂无报价或跳过")
 
-                time.sleep(1.8)
+                f.flush()
+                time.sleep(random.uniform(2.2, 3.8))
             print()
 
-    print(f"采样完成！本次追加写入 {rows_written} 条记录 -> {OUT_CSV}")
+    print(f"=== 采样完成汇总：{succeeded_tasks}/{total_tasks} succeeded, {failed_tasks} failed/skipped, 新增 {rows_written} 条渠道报价 -> {OUT_CSV} ===")
 
 
 if __name__ == "__main__":

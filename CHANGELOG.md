@@ -1,0 +1,50 @@
+# Changelog & Methodology Evolution · 版本与方法论迭代日志
+
+> Every major iteration of **Beijing Hotel Distribution & Rate Parity Observatory** reflects a concrete data-quality, methodology, or engineering issue identified and resolved during independent research at **Beijing Hospitality Institute**.
+
+---
+
+## [v0.5] — 2026-12-28 · Top 50 Dual-Ranking Golden Cohort (北京双榜 Top 50 黄金队列)
+- **Issue Identified (发现问题)**: Automated candidate ranking prioritized properties with existing Chinese names, inadvertently pulling suburban/airport/duplicate listings into the top 50 while burying flagship Beijing icons stored under English-only names.
+- **Resolution (迭代方案)**:
+  - Re-queried all 2,784 Xotelo-linked properties ignoring `name_zh` presence.
+  - Curated a 100% manually verified **`data/top50_cohort.csv`** (`50 unique keys`, 0 duplicates; Pan Pacific locked to verified primary key `g294212-d12730758`; 4 unmatched luxury properties documented as inbound distribution blind spots: Fairmont Beijing, China World Hotel, Legendale, VUE Houhai).
+  - Upgraded `scripts/sample_rate_parity.py` to CSV-driven architecture with **2.2–3.8s random polite jitter**, **exponential backoff (max 2 retries)**, and **HTTP 429 auto-throttle**.
+- **Cohort Composition (队列结构)**: `Dual_Top` **34** ｜ `TripAdvisor_Top` **8** ｜ `Ctrip_Top` **8** (`International_Chain` **36** / `Domestic_Chain` **8** / `Independent` **6**).
+
+---
+
+## [v0.4] — 2026-12-28 · 3-Tab Empirical Parity Observatory (实证监测看板上线)
+- **Issue Identified (发现问题)**: Static catalog view hid the highest-value asset—the daily longitudinal CSV accumulated by GitHub Actions—and used single-language jargon that reduced accessibility.
+- **Resolution (迭代方案)**:
+  - Added `scripts/build_panel_summary.py` generating `docs/panel_summary.json` automatically inside GitHub Actions.
+  - Rebuilt `docs/index.html` into a **3-Tab Observatory**: Empirical Dashboard (4 KPIs, Win Rate, Daily Trend, T+1 vs. T+7, Latest Rate Matrix), 7,531 Market Explorer (¥50 price slider, rating filter, confidence badges), and printable English Research Brief.
+  - Implemented **accurate bilingual terminology** (`中文 · English`) across all RAG alert badges (`<2% In Parity` / `2–5% Minor Variance` / `>5% Severe Leakage`), KPIs, table headers, and a 10-term RM Glossary.
+  - Added `+16.6%` estimated tax-inclusive reference toggle (`10% Service Charge + 6% VAT compounded`) and early-stage `Day N` status banner.
+- **Data Milestone**: Merged 4 consecutive days (**460 real observations**) from GitHub Actions with zero data loss (`73b97a6`, `21b2457`).
+
+---
+
+## [v0.3] — 2026-12-24 · Serverless Longitudinal Pipeline (无服务器纵向数据管道)
+- **Issue Identified (发现问题)**: Free cloud PaaS hosts introduced card verification (Render), paid Docker requirements (HF Spaces), or SMS blocks (Vercel).
+- **Resolution (迭代方案)**:
+  - Pivoted to **GitHub Pages** (`docs/index.html` + `docs/data.json`, zero cold-start, permanent HTTP 200) paired with **GitHub Actions** daily cron (`02:00 UTC` / `10:00 CST`) appending real quotes to `data/beijing_rate_parity_samples.csv`.
+- **Commits**: `c257678`, `b6accd9`, `2b47b82` → `225782c`.
+
+---
+
+## [v0.2] — 2026-12-24 · International OTA Matrix & Strict Entity Resolution (国际渠道与严格实体对齐)
+- **Issue Identified (发现问题)**:
+  1. Pure geospatial matching (`<250m`) caused cross-brand mismatches in dense urban blocks (e.g., matching a nearby Home Inn to a Ji Hotel).
+  2. Domestic OTAs (Ctrip CN / Meituan / Fliggy) enforced strict login walls/anti-bot gates for anonymous requests.
+- **Resolution (迭代方案)**:
+  - Re-architected entity resolution to **Haversine `<150m` + strict bilingual brand-token matching** (*precision over recall*), retaining original English names for unmatched properties (`2,583` reverted safely; `201` strictly verified).
+  - Switched live quoting to **Xotelo/TripAdvisor free public API** covering **2,784 live-linked Beijing hotels** across `Booking.com`, `Trip.com`, `Agoda`, and secondary wholesalers, with date-isolated SQLite snapshots (`price_snapshots_v2`).
+  - Added portfolio analytics API (`/api/analytics`), Chart.js visualizations, Rate Parity diagnostic banner, and bilingual `README.md`.
+- **Commit**: `1196eab`.
+
+---
+
+## [v0.1] — 2026-12-24 · Initial MVP Prototype (初始原型)
+- Built initial FastAPI + SQLite Beijing hotel comparison MVP, synced baseline AMap hotel inventory (4,700+ properties), room-type normalization engine, and automated tests.
+- **Commit**: `c6f6d15`.
