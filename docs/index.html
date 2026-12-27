@@ -159,6 +159,30 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload</pre>
   <main class="wrap">
     <!-- TAB 1: Empirical Parity Observatory -->
     <section id="tab-observatory" class="tab-pane active">
+      <div class="card" style="background:linear-gradient(135deg,#f8fafc 0%,#eff6ff 100%);border-color:#bfdbfe;margin-bottom:14px;">
+        <div class="card-title" style="color:var(--navy);font-size:15px;">
+          <span>30-Second Executive Takeaways · 30 秒核心结论速览</span>
+          <span class="badge b-blue">Portfolio Summary</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:8px;font-size:12.5px;color:var(--text);">
+          <div style="background:#fff;border:1px solid #dbeafe;border-radius:10px;padding:10px 12px;">
+            <strong>1. Data Pipeline · 数据来源</strong><br/>
+            Automated daily tracking of <strong>Beijing Top 50 hotels</strong> across Booking, Trip.com, Agoda &amp; wholesalers (<strong>1,368</strong> observations over 5 days).<br/>
+            <span style="color:var(--muted);font-size:11.5px;">自动化每日采集北京 Top 50 酒店多渠道房价。</span>
+          </div>
+          <div style="background:#fff;border:1px solid #dbeafe;border-radius:10px;padding:10px 12px;">
+            <strong>2. Key Finding · 核心发现</strong><br/>
+            Raw pre-tax feeds show <strong>9.1% median undercut</strong>, yet our <strong>n=6 tax-inclusive audit</strong> found <strong>0.0% true gap</strong> at 3 flagship luxury hotels.<br/>
+            <span style="color:var(--muted);font-size:11.5px;">原始税前看似破价 9.1%，拉齐含税终价后 3 家旗舰店实为 0.0%。</span>
+          </div>
+          <div style="background:#fff;border:1px solid #dbeafe;border-radius:10px;padding:10px 12px;">
+            <strong>3. Business Takeaway · 业务价值</strong><br/>
+            Revenue managers must normalize <strong>room type + 16.6% tax/service fee</strong> before acting on raw parity alerts.<br/>
+            <span style="color:var(--muted);font-size:11.5px;">控价前必须拉齐同房型与含税口径，避免误判。</span>
+          </div>
+        </div>
+      </div>
+
       <div class="kpi-grid">
         <div class="kpi-card">
           <div class="kpi-label" id="kObsLabel">Total Observations (N)</div>
@@ -184,91 +208,98 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload</pre>
 
       <div id="earlyPanelBanner" class="parity-banner" style="background:#eff6ff;border-color:#bfdbfe;color:#1e40af;margin-top:0;margin-bottom:12px;" hidden></div>
 
-      <div class="charts-grid-3">
-        <div class="card chart-card">
-          <div class="card-title" id="cWinTitle">Lowest-Rate Win Rate by Channel</div>
-          <div class="chart-box"><canvas id="winChart"></canvas></div>
-        </div>
-        <div class="card chart-card">
-          <div class="card-title" id="cTrendTitle">Daily Rate Spread Trend (%)</div>
-          <div class="chart-box"><canvas id="trendChart"></canvas></div>
-        </div>
-        <div class="card chart-card">
-          <div class="card-title" id="cLeadTitle">Lead-Time Spread (T+1 vs. T+7)</div>
-          <div class="chart-box"><canvas id="leadChart"></canvas></div>
-        </div>
-      </div>
-
-      <div class="charts-grid-3">
-        <div class="card chart-card">
-          <div class="card-title">Top 15 Undercut Properties · 破价最严重 Top 15 (Median %)</div>
-          <div class="chart-box"><canvas id="top15Chart"></canvas></div>
-        </div>
-        <div class="card chart-card">
-          <div class="card-title">By Ranking Source · 双榜分组破价对比 (Median &amp; IQR)</div>
-          <div class="chart-box"><canvas id="rankingChart"></canvas></div>
-        </div>
-        <div class="card chart-card">
-          <div class="card-title">By Brand Governance · 国际/本土/独立分组对比</div>
-          <div class="chart-box"><canvas id="brandChart"></canvas></div>
-        </div>
-      </div>
-
       <div class="card" id="fenceCard">
         <div class="card-title">
           <span>Cross-Border Rate Fence &amp; Tax Calibration Audit · 境内外价格围栏与含税口径校准</span>
-          <span class="badge b-blue">Calibration Subsample</span>
+          <span class="badge b-blue">Calibration Subsample (n=6)</span>
         </div>
         <div id="fenceBody" class="card-sub" style="margin-bottom:0;">Loading audit status...</div>
       </div>
 
-      <div class="card">
-        <div class="controls-row">
-          <div>
-            <div class="card-title" id="matrixTitle">Latest Verified Cross-Channel Rate Matrix</div>
-            <div class="card-sub" id="matrixSub">Pre-tax room-only base rates (Xotelo / TripAdvisor). Click any offer chip to verify live rates.</div>
-          </div>
-          <label class="toggle-pill">
-            <input id="taxToggle" type="checkbox" />
-            <span id="taxToggleText">Est. Tax-Inclusive (+16.6% China VAT &amp; Service Ref.)</span>
-          </label>
-        </div>
-        <div class="parity-banner" id="parityLegend">
-          <span class="badge b-green">&lt;2% 价格一致 · In Parity</span>
-          <span class="badge b-amber">2–5% 轻度价差 · Minor Variance</span>
-          <span class="badge b-red">&gt;5% 严重破价 · Severe Leakage</span>
-          <span style="margin-left:8px;font-weight:500;" id="taxNoteText">表观价差 vs 真实价差 (Apparent vs. True Disparity)：中国大陆酒店通常含约 16.6% 复利税费（10% 服务费 Service Charge + 6% 增值税 VAT）。</span>
-        </div>
-        <div class="controls-row" style="margin-bottom:8px;">
-          <input id="matrixSearch" type="text" placeholder="Search Top 50 matrix · 搜索榜单酒店" style="max-width:260px;padding:6px 10px;font-size:12px;" />
-          <select id="matrixSource" style="width:auto;padding:6px 10px;font-size:12px;">
-            <option value="">All Ranking Sources · 全部榜单</option>
-            <option value="Dual_Top">Dual_Top · 双榜共识</option>
-            <option value="TripAdvisor_Top">TripAdvisor_Top · 入境偏好</option>
-            <option value="Ctrip_Top">Ctrip_Top · 国内口碑</option>
-          </select>
-          <select id="matrixSort" style="width:auto;padding:6px 10px;font-size:12px;">
-            <option value="undercut_desc">Undercut % ↓ · 破价从高到低</option>
-            <option value="lead_asc">Lead Time ↑ · T+1 优先</option>
-            <option value="price_asc">Lowest Price ↑ · 最低价从低到高</option>
-          </select>
-        </div>
-        <div class="table-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th id="thHotel">Property / STR Segment</th>
-                <th id="thLead">Stay &amp; Lead</th>
-                <th id="thBench">Benchmark</th>
-                <th id="thLowest">Lowest Channel</th>
-                <th id="thFlag">Parity Status</th>
-                <th id="thOffers">All Channel Offers</th>
-              </tr>
-            </thead>
-            <tbody id="matrixBody"></tbody>
-          </table>
-        </div>
+      <div class="card chart-card" style="margin-bottom:14px;">
+        <div class="card-title" id="cTrendTitle">Daily Rate Spread Trend (%)</div>
+        <div class="chart-box"><canvas id="trendChart"></canvas></div>
       </div>
+
+      <details style="margin-bottom:14px;">
+        <summary style="cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;background:var(--primary);color:#fff;padding:9px 16px;border-radius:10px;font-size:13px;font-weight:700;margin-bottom:12px;box-shadow:0 2px 6px rgba(0,102,255,.22);">
+          <span>Show Detailed Analytics &amp; Raw Matrix (5 Charts + Top 50 Table) · 展开详细图表与明细 ▾</span>
+        </summary>
+
+        <div class="charts-grid-2" style="margin-top:10px;">
+          <div class="card chart-card">
+            <div class="card-title" id="cWinTitle">Lowest-Rate Win Rate by Channel</div>
+            <div class="chart-box"><canvas id="winChart"></canvas></div>
+          </div>
+          <div class="card chart-card">
+            <div class="card-title" id="cLeadTitle">Lead-Time Spread (T+1 vs. T+7)</div>
+            <div class="chart-box"><canvas id="leadChart"></canvas></div>
+          </div>
+        </div>
+
+        <div class="charts-grid-3">
+          <div class="card chart-card">
+            <div class="card-title">Top 15 Undercut Properties · 破价最严重 Top 15 (Median %)</div>
+            <div class="chart-box"><canvas id="top15Chart"></canvas></div>
+          </div>
+          <div class="card chart-card">
+            <div class="card-title">By Ranking Source · 双榜分组破价对比 (Median &amp; IQR)</div>
+            <div class="chart-box"><canvas id="rankingChart"></canvas></div>
+          </div>
+          <div class="card chart-card">
+            <div class="card-title">By Brand Governance · 国际/本土/独立分组对比</div>
+            <div class="chart-box"><canvas id="brandChart"></canvas></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="controls-row">
+            <div>
+              <div class="card-title" id="matrixTitle">Latest Verified Cross-Channel Rate Matrix</div>
+              <div class="card-sub" id="matrixSub">Pre-tax room-only base rates (Xotelo / TripAdvisor). Click any offer chip to verify live rates.</div>
+            </div>
+            <label class="toggle-pill">
+              <input id="taxToggle" type="checkbox" />
+              <span id="taxToggleText">Est. Tax-Inclusive (+16.6% China VAT &amp; Service Ref.)</span>
+            </label>
+          </div>
+          <div class="parity-banner" id="parityLegend">
+            <span class="badge b-green">&lt;2% 价格一致 · In Parity</span>
+            <span class="badge b-amber">2–5% 轻度价差 · Minor Variance</span>
+            <span class="badge b-red">&gt;5% 严重破价 · Severe Leakage</span>
+            <span style="margin-left:8px;font-weight:500;" id="taxNoteText">表观价差 vs 真实价差 (Apparent vs. True Disparity)：中国大陆酒店通常含约 16.6% 复利税费（10% 服务费 Service Charge + 6% 增值税 VAT）。</span>
+          </div>
+          <div class="controls-row" style="margin-bottom:8px;">
+            <input id="matrixSearch" type="text" placeholder="Search Top 50 matrix · 搜索榜单酒店" style="max-width:260px;padding:6px 10px;font-size:12px;" />
+            <select id="matrixSource" style="width:auto;padding:6px 10px;font-size:12px;">
+              <option value="">All Ranking Sources · 全部榜单</option>
+              <option value="Dual_Top">Dual_Top · 双榜共识</option>
+              <option value="TripAdvisor_Top">TripAdvisor_Top · 入境偏好</option>
+              <option value="Ctrip_Top">Ctrip_Top · 国内口碑</option>
+            </select>
+            <select id="matrixSort" style="width:auto;padding:6px 10px;font-size:12px;">
+              <option value="undercut_desc">Undercut % ↓ · 破价从高到低</option>
+              <option value="lead_asc">Lead Time ↑ · T+1 优先</option>
+              <option value="price_asc">Lowest Price ↑ · 最低价从低到高</option>
+            </select>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th id="thHotel">Property / STR Segment</th>
+                  <th id="thLead">Stay &amp; Lead</th>
+                  <th id="thBench">Benchmark</th>
+                  <th id="thLowest">Lowest Channel</th>
+                  <th id="thFlag">Parity Status</th>
+                  <th id="thOffers">All Channel Offers</th>
+                </tr>
+              </thead>
+              <tbody id="matrixBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </details>
     </section>
 
     <!-- TAB 2: Beijing 7,531 Hotel Explorer -->
