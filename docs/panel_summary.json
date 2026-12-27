@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T02:48:11+08:00",
+  "generated_at": "2026-12-28T03:12:20+08:00",
   "kpis": {
     "observations": 622,
     "sample_days": 5,
@@ -480,7 +480,7 @@
           "price": 1129.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": -0.3,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2026-12-29&checkout=2026-12-30&keyword=Hotel%20%C3%89clat%20Beijing&curr=CNY",
+          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkIn=2026-12-29&checkOut=2026-12-30&keyword=Hotel%20%C3%89clat%20Beijing&curr=CNY",
           "is_exact": false
         },
         {
@@ -618,7 +618,7 @@
           "price": 5817.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 0.0,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2026-12-29&checkout=2026-12-30&keyword=Mandarin%20Oriental%20Wangfujing%2C%20Beijing&curr=CNY",
+          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkIn=2026-12-29&checkOut=2026-12-30&keyword=Mandarin%20Oriental%20Wangfujing%2C%20Beijing&curr=CNY",
           "is_exact": false
         },
         {
@@ -684,7 +684,7 @@
           "price": 12785.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": -1.1,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2026-12-29&checkout=2026-12-30&keyword=Mandarin%20Oriental%20Qianmen%2C%20Beijing&curr=CNY",
+          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkIn=2026-12-29&checkOut=2026-12-30&keyword=Mandarin%20Oriental%20Qianmen%2C%20Beijing&curr=CNY",
           "is_exact": false
         },
         {
@@ -750,7 +750,7 @@
           "price": 1146.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": -10.9,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2026-12-29&checkout=2026-12-30&keyword=Blossom%20House%20Beijing%20Houhai&curr=CNY",
+          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkIn=2026-12-29&checkOut=2026-12-30&keyword=Blossom%20House%20Beijing%20Houhai&curr=CNY",
           "is_exact": false
         },
         {
@@ -861,7 +861,7 @@
           "price": 3630.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 0.0,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2026-12-29&checkout=2026-12-30&keyword=The%20Peninsula%20Beijing&curr=CNY",
+          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkIn=2026-12-29&checkOut=2026-12-30&keyword=The%20Peninsula%20Beijing&curr=CNY",
           "is_exact": false
         },
         {
@@ -918,7 +918,7 @@
           "price": 645.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": -8.9,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2026-12-29&checkout=2026-12-30&keyword=Hilton%20Beijing%20Tongzhou&curr=CNY",
+          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkIn=2026-12-29&checkOut=2026-12-30&keyword=Hilton%20Beijing%20Tongzhou&curr=CNY",
           "is_exact": false
         },
         {
@@ -1122,7 +1122,7 @@
           "price": 1832.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 0.0,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2026-12-29&checkout=2026-12-30&keyword=Grand%20Hyatt%20Beijing&curr=CNY",
+          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkIn=2026-12-29&checkOut=2026-12-30&keyword=Grand%20Hyatt%20Beijing&curr=CNY",
           "is_exact": false
         },
         {
@@ -1188,7 +1188,7 @@
           "price": 323.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 4.5,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2026-12-29&checkout=2026-12-30&keyword=JI%20Hotel%20Beijing%20Capital%20Airport&curr=CNY",
+          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkIn=2026-12-29&checkOut=2026-12-30&keyword=JI%20Hotel%20Beijing%20Capital%20Airport&curr=CNY",
           "is_exact": false
         },
         {
@@ -1272,7 +1272,7 @@
           "price": 694.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 0.0,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2026-12-29&checkout=2026-12-30&keyword=Holiday%20Inn%20Express%20Beijing%20Dongzhimen%20by%20IHG&curr=CNY",
+          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkIn=2026-12-29&checkOut=2026-12-30&keyword=Holiday%20Inn%20Express%20Beijing%20Dongzhimen%20by%20IHG&curr=CNY",
           "is_exact": false
         },
         {
@@ -1329,7 +1329,7 @@
           "price": 428.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 0.0,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2026-12-29&checkout=2026-12-30&keyword=Atour%20Hotel%20Beijing%20Sanlitun%20Gongti%20North%20Road&curr=CNY",
+          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkIn=2026-12-29&checkOut=2026-12-30&keyword=Atour%20Hotel%20Beijing%20Sanlitun%20Gongti%20North%20Road&curr=CNY",
           "is_exact": false
         },
         {
@@ -1377,7 +1377,7 @@
           "price": 785.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": -31.4,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2027-01-04&checkout=2027-01-05&keyword=Blossom%20House%20Beijing%20Houhai&curr=CNY",
+          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkIn=2027-01-04&checkOut=2027-01-05&keyword=Blossom%20House%20Beijing%20Houhai&curr=CNY",
           "is_exact": false
         },
         {
@@ -1443,7 +1443,7 @@
           "price": 1336.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": -19.9,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2027-01-04&checkout=2027-01-05&keyword=The%20Orchid%20Hotel&curr=CNY",
+          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkIn=2027-01-04&checkOut=2027-01-05&keyword=The%20Orchid%20Hotel&curr=CNY",
           "is_exact": false
         },
         {
@@ -1536,7 +1536,7 @@
           "price": 5118.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": -2.2,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2027-01-04&checkout=2027-01-05&keyword=Mandarin%20Oriental%20Wangfujing%2C%20Beijing&curr=CNY",
+          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkIn=2027-01-04&checkOut=2027-01-05&keyword=Mandarin%20Oriental%20Wangfujing%2C%20Beijing&curr=CNY",
           "is_exact": false
         },
         {
@@ -1620,7 +1620,7 @@
           "price": 1139.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": -0.3,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2027-01-04&checkout=2027-01-05&keyword=Hotel%20%C3%89clat%20Beijing&curr=CNY",
+          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkIn=2027-01-04&checkOut=2027-01-05&keyword=Hotel%20%C3%89clat%20Beijing&curr=CNY",
           "is_exact": false
         },
         {
@@ -1749,7 +1749,7 @@
           "price": 2570.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 0.6,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2027-01-04&checkout=2027-01-05&keyword=The%20Peninsula%20Beijing&curr=CNY",
+          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkIn=2027-01-04&checkOut=2027-01-05&keyword=The%20Peninsula%20Beijing&curr=CNY",
           "is_exact": false
         },
         {
@@ -1842,7 +1842,7 @@
           "price": 1040.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 0.0,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2027-01-04&checkout=2027-01-05&keyword=JEN%20Beijing%20by%20Shangri-La&curr=CNY",
+          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkIn=2027-01-04&checkOut=2027-01-05&keyword=JEN%20Beijing%20by%20Shangri-La&curr=CNY",
           "is_exact": false
         },
         {
@@ -1953,7 +1953,7 @@
           "price": 1562.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 0.0,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2027-01-04&checkout=2027-01-05&keyword=Grand%20Hyatt%20Beijing&curr=CNY",
+          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkIn=2027-01-04&checkOut=2027-01-05&keyword=Grand%20Hyatt%20Beijing&curr=CNY",
           "is_exact": false
         },
         {
@@ -2028,7 +2028,7 @@
           "price": 461.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 1.5,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2027-01-04&checkout=2027-01-05&keyword=Atour%20Hotel%20Beijing%20Sanlitun%20Gongti%20North%20Road&curr=CNY",
+          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkIn=2027-01-04&checkOut=2027-01-05&keyword=Atour%20Hotel%20Beijing%20Sanlitun%20Gongti%20North%20Road&curr=CNY",
           "is_exact": false
         },
         {
@@ -2085,7 +2085,7 @@
           "price": 10863.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": -6.8,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2027-01-04&checkout=2027-01-05&keyword=Mandarin%20Oriental%20Qianmen%2C%20Beijing&curr=CNY",
+          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkIn=2027-01-04&checkOut=2027-01-05&keyword=Mandarin%20Oriental%20Qianmen%2C%20Beijing&curr=CNY",
           "is_exact": false
         },
         {
@@ -2196,7 +2196,7 @@
           "price": 583.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 0.0,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2027-01-04&checkout=2027-01-05&keyword=Holiday%20Inn%20Express%20Beijing%20Dongzhimen%20by%20IHG&curr=CNY",
+          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkIn=2027-01-04&checkOut=2027-01-05&keyword=Holiday%20Inn%20Express%20Beijing%20Dongzhimen%20by%20IHG&curr=CNY",
           "is_exact": false
         },
         {
@@ -2280,7 +2280,7 @@
           "price": 332.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 0.3,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2027-01-04&checkout=2027-01-05&keyword=JI%20Hotel%20Beijing%20Capital%20Airport&curr=CNY",
+          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkIn=2027-01-04&checkOut=2027-01-05&keyword=JI%20Hotel%20Beijing%20Capital%20Airport&curr=CNY",
           "is_exact": false
         },
         {
@@ -2319,7 +2319,7 @@
           "price": 583.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 0.0,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2027-01-04&checkout=2027-01-05&keyword=Hilton%20Beijing%20Tongzhou&curr=CNY",
+          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkIn=2027-01-04&checkOut=2027-01-05&keyword=Hilton%20Beijing%20Tongzhou&curr=CNY",
           "is_exact": false
         },
         {

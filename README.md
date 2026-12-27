@@ -77,12 +77,18 @@ flowchart LR
 
 ## 5. Quick Start / 本地运行
 
+### 60s Local FastAPI Live Demo / 60 秒本地实时引擎演示
+> Static GitHub Pages hosts the automated daily panel; run FastAPI locally for on-demand multi-OTA live refreshes. *(Demo GIF/video placeholder reserved for portfolio submission.)*
+
 ```bash
 pip install -r requirements.txt
 uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
 Open `http://127.0.0.1:8000` in your browser. Click **EN / 中文** on the top-right to switch between English and Chinese views.
+
+### Dynamic Date Deep Links / 动态日期深链接 (`data/sample_deep_links.json`)
+Store **clean base hotel URLs** (without hardcoded dates) under `booking`, `trip_com`, and `agoda`. `scripts/build_panel_summary.py` automatically appends platform-specific check-in/check-out parameters (`Booking`: `checkin/checkout`, `Trip.com`: `checkIn/checkOut`, `Agoda`: `checkIn` + `los`).
 
 ### Run Automated Tests / 运行自动化测试
 

@@ -15,7 +15,7 @@ from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List
-from urllib.parse import quote
+from urllib.parse import parse_qs, quote, urlencode, urlparse, urlunparse
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 CSV_PATH = ROOT_DIR / "data" / "beijing_rate_parity_samples.csv"
@@ -94,27 +94,64 @@ def _load_audit_rows() -> List[Dict[str, Any]]:
     return [dict(r) for r in csv.DictReader(lines)]
 
 
+def _append_platform_dates(base_url: str, platform: str, checkin: str, checkout: str) -> str:
+    """Append platform-specific check-in/check-out parameters to a clean base hotel URL."""
+    parsed = urlparse(base_url.strip())
+    qs = parse_qs(parsed.query, keep_blank_values=True)
+    if platform == "booking":
+        qs["checkin"] = [checkin]
+        qs["checkout"] = [checkout]
+        qs.setdefault("group_adults", ["2"])
+        qs.setdefault("no_rooms", ["1"])
+        qs.setdefault("selected_currency", ["CNY"])
+    elif platform == "trip_com":
+        qs["checkIn"] = [checkin]
+        qs["checkOut"] = [checkout]
+        qs.setdefault("curr", ["CNY"])
+    elif platform == "agoda":
+        try:
+            los = max(1, (datetime.strptime(checkout, "%Y-%m-%d") - datetime.strptime(checkin, "%Y-%m-%d")).days)
+        except Exception:
+            los = 1
+        qs["checkIn"] = [checkin]
+        qs["los"] = [str(los)]
+        qs.setdefault("rooms", ["1"])
+        qs.setdefault("adults", ["2"])
+        qs.setdefault("currencyCode", ["CNY"])
+    new_query = urlencode(qs, doseq=True)
+    return urlunparse(parsed._replace(query=new_query))
+
+
 def _build_channel_url(vendor_name: str, hotel_en: str, hotel_key: str, checkin: str, checkout: str, deep_links: Dict[str, Any]) -> tuple[str, bool]:
     dl = deep_links.get(hotel_key, {})
     v_low = vendor_name.lower()
     kw = quote(hotel_en, safe="")
     if "booking" in v_low:
+        base = (dl.get("booking") or "").strip()
+        if base:
+            return (_append_platform_dates(base, "booking", checkin, checkout), True)
         return (
-            dl.get("booking") or f"https://www.booking.com/searchresults.zh-cn.html?ss={kw}&checkin={checkin}&checkout={checkout}&group_adults=2&no_rooms=1&selected_currency=CNY",
-            bool(dl.get("booking")),
+            f"https://www.booking.com/searchresults.zh-cn.html?ss={kw}&checkin={checkin}&checkout={checkout}&group_adults=2&no_rooms=1&selected_currency=CNY",
+            False,
         )
     if "trip.com" in v_low or "ctrip" in v_low:
+        base = (dl.get("trip_com") or "").strip()
+        if base:
+            return (_append_platform_dates(base, "trip_com", checkin, checkout), True)
         return (
-            dl.get("trip_com") or f"https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin={checkin}&checkout={checkout}&keyword={kw}&curr=CNY",
-            bool(dl.get("trip_com")),
+            f"https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkIn={checkin}&checkOut={checkout}&keyword={kw}&curr=CNY",
+            False,
         )
     if "agoda" in v_low:
+        base = (dl.get("agoda") or "").strip()
+        if base:
+            return (_append_platform_dates(base, "agoda", checkin, checkout), True)
         return (
-            dl.get("agoda") or f"https://www.agoda.com/zh-cn/search?city=16440&checkIn={checkin}&checkOut={checkout}&rooms=1&adults=2&textToSearch={kw}&currencyCode=CNY",
-            bool(dl.get("agoda")),
+            f"https://www.agoda.com/zh-cn/search?city=16440&checkIn={checkin}&checkOut={checkout}&rooms=1&adults=2&textToSearch={kw}&currencyCode=CNY",
+            False,
         )
     return (
-        dl.get("tripadvisor") or f"https://www.tripadvisor.com/Hotel_Review-{hotel_key}.html",
+        (dl.get("tripadvisor") or "").strip() or f"https://www.tripadvisor.com/Hotel_Review-{hotel_key}.html",
         True,
     )
 

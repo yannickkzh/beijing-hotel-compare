@@ -124,10 +124,29 @@
       </div>
       <div class="header-right">
         <span id="headerSub">Serverless Longitudinal Pipeline · Beijing Hospitality Institute</span>
+        <button id="demoBtn" class="lang-btn" type="button" onclick="document.getElementById('demoModal').style.display='flex'">60s Live Demo</button>
         <button id="langBtn" class="lang-btn" type="button">中文 / EN</button>
       </div>
     </div>
   </header>
+
+  <div id="demoModal" class="no-print" style="display:none;position:fixed;inset:0;background:rgba(11,27,58,.65);z-index:200;align-items:center;justify-content:center;padding:16px;" onclick="if(event.target===this)this.style.display='none'">
+    <div style="background:#fff;border-radius:14px;max-width:640px;width:100%;padding:22px 24px;box-shadow:0 20px 50px rgba(0,0,0,.28);">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="font-size:16px;color:var(--navy);margin:0;">60s Local FastAPI Live Demo · 本地实时引擎演示</h3>
+        <button type="button" class="btn" onclick="document.getElementById('demoModal').style.display='none'">Close · 关闭</button>
+      </div>
+      <p style="font-size:13px;color:var(--sub);margin-bottom:10px;">
+        This public GitHub Pages site serves a <strong>serverless static longitudinal panel</strong> updated daily by GitHub Actions. The full interactive live-rate engine runs locally via <strong>FastAPI + SQLite + Xotelo</strong>.
+      </p>
+      <div style="background:#f8fafc;border:1px dashed var(--border);border-radius:10px;padding:18px;text-align:center;color:var(--muted);font-size:12.5px;margin-bottom:12px;">
+        🎬 Demo GIF / Video slot reserved — record a 60s walkthrough of real-time multi-OTA fetching on <code>http://127.0.0.1:8000</code> and embed it here.
+      </div>
+      <pre style="background:#0f172a;color:#e2e8f0;padding:10px 12px;border-radius:8px;font-size:12px;overflow-x:auto;margin-bottom:8px;">pip install -r requirements.txt
+uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload</pre>
+      <div style="font-size:12px;color:var(--muted);">Tip: Use <code>docs/</code> for static portfolio review and local FastAPI for live on-demand price refreshes.</div>
+    </div>
+  </div>
 
   <nav class="tabs-bar">
     <div class="tabs-inner">
