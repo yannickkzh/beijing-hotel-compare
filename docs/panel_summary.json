@@ -1,51 +1,69 @@
 {
-  "generated_at": "2026-12-28T02:05:00+08:00",
+  "generated_at": "2026-12-28T02:08:05+08:00",
   "kpis": {
-    "observations": 460,
-    "sample_days": 4,
-    "sample_hotels": 6,
-    "mean_disparity_pct": 11.9,
-    "undercut_rate_pct": 81.2,
-    "wholesaler_win_share_pct": 27.1,
-    "latest_date": "2026-12-27",
-    "latest_sampled_at": "2026-12-27T10:44:40+08:00"
+    "observations": 622,
+    "sample_days": 5,
+    "sample_hotels": 12,
+    "mean_disparity_pct": 11.5,
+    "undercut_rate_pct": 81.7,
+    "wholesaler_win_share_pct": 23.9,
+    "latest_date": "2026-12-28",
+    "latest_sampled_at": "2026-12-28T02:06:19+08:00"
   },
   "channel_win_rates": [
     {
       "channel": "Trip.com",
       "category": "Major OTA",
-      "wins": 18,
-      "win_rate_pct": 37.5
+      "wins": 23,
+      "win_rate_pct": 32.4
     },
     {
       "channel": "Agoda.com",
       "category": "Major OTA",
-      "wins": 10,
-      "win_rate_pct": 20.8
+      "wins": 17,
+      "win_rate_pct": 23.9
     },
     {
       "channel": "HotelJen.com",
       "category": "Official / Direct",
-      "wins": 7,
-      "win_rate_pct": 14.6
+      "wins": 8,
+      "win_rate_pct": 11.3
     },
     {
       "channel": "Prestigia.com",
       "category": "Wholesaler / Meta",
-      "wins": 6,
-      "win_rate_pct": 12.5
+      "wins": 7,
+      "win_rate_pct": 9.9
     },
     {
       "channel": "Vio.com",
       "category": "Wholesaler / Meta",
-      "wins": 6,
-      "win_rate_pct": 12.5
+      "wins": 7,
+      "win_rate_pct": 9.9
     },
     {
       "channel": "StayForLong",
       "category": "Wholesaler / Meta",
+      "wins": 3,
+      "win_rate_pct": 4.2
+    },
+    {
+      "channel": "ZenHotels.com",
+      "category": "Major OTA",
+      "wins": 3,
+      "win_rate_pct": 4.2
+    },
+    {
+      "channel": "Booking.com",
+      "category": "Major OTA",
+      "wins": 2,
+      "win_rate_pct": 2.8
+    },
+    {
+      "channel": "The Peninsula",
+      "category": "Official / Direct",
       "wins": 1,
-      "win_rate_pct": 2.1
+      "win_rate_pct": 1.4
     }
   ],
   "daily_trend": [
@@ -53,6 +71,7 @@
       "date": "2026-12-24",
       "Boutique": 22.5,
       "Luxury": 19.4,
+      "Midscale": null,
       "Upscale": 11.2,
       "Overall": 17.7
     },
@@ -60,6 +79,7 @@
       "date": "2026-12-25",
       "Boutique": 19.6,
       "Luxury": 19.0,
+      "Midscale": null,
       "Upscale": 10.0,
       "Overall": 16.2
     },
@@ -67,6 +87,7 @@
       "date": "2026-12-26",
       "Boutique": 33.9,
       "Luxury": 19.2,
+      "Midscale": null,
       "Upscale": 12.6,
       "Overall": 21.9
     },
@@ -74,47 +95,67 @@
       "date": "2026-12-27",
       "Boutique": 37.0,
       "Luxury": 10.8,
+      "Midscale": null,
       "Upscale": 12.1,
       "Overall": 20.0
+    },
+    {
+      "date": "2026-12-28",
+      "Boutique": 33.2,
+      "Luxury": 16.5,
+      "Midscale": 15.7,
+      "Upscale": 10.3,
+      "Overall": 18.3
     }
   ],
   "tiers_present": [
     "Boutique",
     "Luxury",
+    "Midscale",
     "Upscale"
   ],
   "lead_time_comparison": [
     {
       "tier": "Boutique",
-      "t1_avg_spread_pct": 25.7,
-      "t7_avg_spread_pct": 30.8
+      "t1_avg_spread_pct": 27.0,
+      "t7_avg_spread_pct": 31.6
     },
     {
       "tier": "Luxury",
-      "t1_avg_spread_pct": 14.6,
-      "t7_avg_spread_pct": 19.6
+      "t1_avg_spread_pct": 15.1,
+      "t7_avg_spread_pct": 18.8
+    },
+    {
+      "tier": "Midscale",
+      "t1_avg_spread_pct": 13.8,
+      "t7_avg_spread_pct": 17.6
     },
     {
       "tier": "Upscale",
-      "t1_avg_spread_pct": 12.6,
-      "t7_avg_spread_pct": 10.4
+      "t1_avg_spread_pct": 11.8,
+      "t7_avg_spread_pct": 10.5
     }
   ],
   "tier_summary": [
     {
       "tier": "Boutique",
-      "avg_spread_pct": 28.2,
-      "sample_count": 16
+      "avg_spread_pct": 29.4,
+      "sample_count": 21
     },
     {
       "tier": "Luxury",
-      "avg_spread_pct": 17.1,
-      "sample_count": 16
+      "avg_spread_pct": 16.9,
+      "sample_count": 22
+    },
+    {
+      "tier": "Midscale",
+      "avg_spread_pct": 15.7,
+      "sample_count": 6
     },
     {
       "tier": "Upscale",
-      "avg_spread_pct": 11.5,
-      "sample_count": 16
+      "avg_spread_pct": 11.2,
+      "sample_count": 22
     }
   ],
   "latest_matrix": [
@@ -124,8 +165,8 @@
       "hotel_key": "g294212-d3256870",
       "tier": "Boutique",
       "lead_days": 1,
-      "checkin": "2026-12-28",
-      "checkout": "2026-12-29",
+      "checkin": "2026-12-29",
+      "checkout": "2026-12-30",
       "benchmark_price": 1132.0,
       "lowest_vendor": "Agoda.com",
       "lowest_category": "Major OTA",
@@ -141,24 +182,24 @@
           "price": 911.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": -19.6,
-          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2026-12-28&checkOut=2026-12-29&rooms=1&adults=2&textToSearch=Hotel%20%C3%89clat%20Beijing&currencyCode=CNY",
+          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2026-12-29&checkOut=2026-12-30&rooms=1&adults=2&textToSearch=Hotel%20%C3%89clat%20Beijing&currencyCode=CNY",
           "is_exact": false
         },
         {
           "vendor": "ZenHotels.com",
           "category": "Major OTA",
-          "price": 1032.0,
+          "price": 980.0,
           "has_tax": false,
-          "delta_vs_benchmark_pct": -8.9,
+          "delta_vs_benchmark_pct": -13.5,
           "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d3256870.html",
           "is_exact": true
         },
         {
           "vendor": "StayForLong",
           "category": "Wholesaler / Meta",
-          "price": 1039.0,
+          "price": 1060.0,
           "has_tax": false,
-          "delta_vs_benchmark_pct": -8.3,
+          "delta_vs_benchmark_pct": -6.4,
           "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d3256870.html",
           "is_exact": true
         },
@@ -168,7 +209,7 @@
           "price": 1129.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": -0.3,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2026-12-28&checkout=2026-12-29&keyword=Hotel%20%C3%89clat%20Beijing&curr=CNY",
+          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2026-12-29&checkout=2026-12-30&keyword=Hotel%20%C3%89clat%20Beijing&curr=CNY",
           "is_exact": false
         },
         {
@@ -186,7 +227,7 @@
           "price": 1136.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 0.3,
-          "url": "https://www.booking.com/searchresults.zh-cn.html?ss=Hotel%20%C3%89clat%20Beijing&checkin=2026-12-28&checkout=2026-12-29&group_adults=2&no_rooms=1&selected_currency=CNY",
+          "url": "https://www.booking.com/searchresults.zh-cn.html?ss=Hotel%20%C3%89clat%20Beijing&checkin=2026-12-29&checkout=2026-12-30&group_adults=2&no_rooms=1&selected_currency=CNY",
           "is_exact": false
         },
         {
@@ -219,108 +260,44 @@
       ]
     },
     {
-      "hotel_zh": "北京后海花间堂",
-      "hotel_en": "Blossom House Beijing Houhai",
-      "hotel_key": "g294212-d651034",
-      "tier": "Boutique",
-      "lead_days": 1,
-      "checkin": "2026-12-28",
-      "checkout": "2026-12-29",
-      "benchmark_price": 1414.0,
-      "lowest_vendor": "Trip.com",
-      "lowest_category": "Major OTA",
-      "lowest_price": 1146.0,
-      "highest_price": 1603.0,
-      "spread_pct": 28.51,
-      "undercut_pct": 18.95,
-      "parity_flag": "severe_leakage",
-      "offers": [
-        {
-          "vendor": "Trip.com",
-          "category": "Major OTA",
-          "price": 1146.0,
-          "has_tax": false,
-          "delta_vs_benchmark_pct": -19.0,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2026-12-28&checkout=2026-12-29&keyword=Blossom%20House%20Beijing%20Houhai&curr=CNY",
-          "is_exact": false
-        },
-        {
-          "vendor": "Agoda.com",
-          "category": "Major OTA",
-          "price": 1157.0,
-          "has_tax": false,
-          "delta_vs_benchmark_pct": -18.2,
-          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2026-12-28&checkOut=2026-12-29&rooms=1&adults=2&textToSearch=Blossom%20House%20Beijing%20Houhai&currencyCode=CNY",
-          "is_exact": false
-        },
-        {
-          "vendor": "Expedia.com",
-          "category": "Major OTA",
-          "price": 1414.0,
-          "has_tax": false,
-          "delta_vs_benchmark_pct": 0.0,
-          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d651034.html",
-          "is_exact": true
-        },
-        {
-          "vendor": "Booking.com",
-          "category": "Major OTA",
-          "price": 1572.0,
-          "has_tax": false,
-          "delta_vs_benchmark_pct": 11.2,
-          "url": "https://www.booking.com/searchresults.zh-cn.html?ss=Blossom%20House%20Beijing%20Houhai&checkin=2026-12-28&checkout=2026-12-29&group_adults=2&no_rooms=1&selected_currency=CNY",
-          "is_exact": false
-        },
-        {
-          "vendor": "Hotels.com",
-          "category": "Major OTA",
-          "price": 1603.0,
-          "has_tax": false,
-          "delta_vs_benchmark_pct": 13.4,
-          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d651034.html",
-          "is_exact": true
-        }
-      ]
-    },
-    {
       "hotel_zh": "北京王府井文华东方酒店",
       "hotel_en": "Mandarin Oriental Wangfujing, Beijing",
       "hotel_key": "g294212-d15220823",
       "tier": "Luxury",
       "lead_days": 1,
-      "checkin": "2026-12-28",
-      "checkout": "2026-12-29",
+      "checkin": "2026-12-29",
+      "checkout": "2026-12-30",
       "benchmark_price": 5817.0,
       "lowest_vendor": "Vio.com",
       "lowest_category": "Wholesaler / Meta",
-      "lowest_price": 4859.0,
-      "highest_price": 5825.0,
-      "spread_pct": 16.58,
-      "undercut_pct": 16.47,
+      "lowest_price": 4852.0,
+      "highest_price": 5824.0,
+      "spread_pct": 16.69,
+      "undercut_pct": 16.59,
       "parity_flag": "severe_leakage",
       "offers": [
         {
           "vendor": "Vio.com",
           "category": "Wholesaler / Meta",
-          "price": 4859.0,
+          "price": 4852.0,
           "has_tax": false,
-          "delta_vs_benchmark_pct": -16.5,
+          "delta_vs_benchmark_pct": -16.6,
           "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d15220823.html",
           "is_exact": true
         },
         {
           "vendor": "Prestigia.com",
           "category": "Wholesaler / Meta",
-          "price": 5120.0,
+          "price": 5098.0,
           "has_tax": false,
-          "delta_vs_benchmark_pct": -12.0,
+          "delta_vs_benchmark_pct": -12.4,
           "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d15220823.html",
           "is_exact": true
         },
         {
           "vendor": "StayForLong",
           "category": "Wholesaler / Meta",
-          "price": 5371.0,
+          "price": 5370.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": -7.7,
           "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d15220823.html",
@@ -329,20 +306,11 @@
         {
           "vendor": "ZenHotels.com",
           "category": "Major OTA",
-          "price": 5436.0,
+          "price": 5428.0,
           "has_tax": false,
-          "delta_vs_benchmark_pct": -6.5,
+          "delta_vs_benchmark_pct": -6.7,
           "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d15220823.html",
           "is_exact": true
-        },
-        {
-          "vendor": "Trip.com",
-          "category": "Major OTA",
-          "price": 5687.0,
-          "has_tax": false,
-          "delta_vs_benchmark_pct": -2.2,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2026-12-28&checkout=2026-12-29&keyword=Mandarin%20Oriental%20Wangfujing%2C%20Beijing&curr=CNY",
-          "is_exact": false
         },
         {
           "vendor": "Booking.com",
@@ -350,11 +318,11 @@
           "price": 5817.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 0.0,
-          "url": "https://www.booking.com/searchresults.zh-cn.html?ss=Mandarin%20Oriental%20Wangfujing%2C%20Beijing&checkin=2026-12-28&checkout=2026-12-29&group_adults=2&no_rooms=1&selected_currency=CNY",
+          "url": "https://www.booking.com/searchresults.zh-cn.html?ss=Mandarin%20Oriental%20Wangfujing%2C%20Beijing&checkin=2026-12-29&checkout=2026-12-30&group_adults=2&no_rooms=1&selected_currency=CNY",
           "is_exact": false
         },
         {
-          "vendor": "Hotels.com",
+          "vendor": "Expedia.com",
           "category": "Major OTA",
           "price": 5817.0,
           "has_tax": false,
@@ -363,167 +331,30 @@
           "is_exact": true
         },
         {
-          "vendor": "Expedia.com",
+          "vendor": "Hotels.com",
           "category": "Major OTA",
-          "price": 5825.0,
+          "price": 5817.0,
           "has_tax": false,
-          "delta_vs_benchmark_pct": 0.1,
+          "delta_vs_benchmark_pct": 0.0,
           "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d15220823.html",
           "is_exact": true
         },
         {
+          "vendor": "Trip.com",
+          "category": "Major OTA",
+          "price": 5817.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 0.0,
+          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2026-12-29&checkout=2026-12-30&keyword=Mandarin%20Oriental%20Wangfujing%2C%20Beijing&curr=CNY",
+          "is_exact": false
+        },
+        {
           "vendor": "Agoda.com",
           "category": "Major OTA",
-          "price": 5825.0,
+          "price": 5824.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 0.1,
-          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2026-12-28&checkOut=2026-12-29&rooms=1&adults=2&textToSearch=Mandarin%20Oriental%20Wangfujing%2C%20Beijing&currencyCode=CNY",
-          "is_exact": false
-        }
-      ]
-    },
-    {
-      "hotel_zh": "北京通州北投希尔顿酒店",
-      "hotel_en": "Hilton Beijing Tongzhou",
-      "hotel_key": "g294212-d21149413",
-      "tier": "Upscale",
-      "lead_days": 1,
-      "checkin": "2026-12-28",
-      "checkout": "2026-12-29",
-      "benchmark_price": 10961.0,
-      "lowest_vendor": "Prestigia.com",
-      "lowest_category": "Wholesaler / Meta",
-      "lowest_price": 9833.0,
-      "highest_price": 11706.0,
-      "spread_pct": 16.0,
-      "undercut_pct": 10.29,
-      "parity_flag": "severe_leakage",
-      "offers": [
-        {
-          "vendor": "Prestigia.com",
-          "category": "Wholesaler / Meta",
-          "price": 9833.0,
-          "has_tax": false,
-          "delta_vs_benchmark_pct": -10.3,
-          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d21149413.html",
-          "is_exact": true
-        },
-        {
-          "vendor": "Trip.com",
-          "category": "Major OTA",
-          "price": 10945.0,
-          "has_tax": false,
-          "delta_vs_benchmark_pct": -0.1,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2026-12-28&checkout=2026-12-29&keyword=Hilton%20Beijing%20Tongzhou&curr=CNY",
-          "is_exact": false
-        },
-        {
-          "vendor": "Agoda.com",
-          "category": "Major OTA",
-          "price": 10961.0,
-          "has_tax": false,
-          "delta_vs_benchmark_pct": 0.0,
-          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2026-12-28&checkOut=2026-12-29&rooms=1&adults=2&textToSearch=Hilton%20Beijing%20Tongzhou&currencyCode=CNY",
-          "is_exact": false
-        },
-        {
-          "vendor": "Hotels.com",
-          "category": "Major OTA",
-          "price": 11706.0,
-          "has_tax": false,
-          "delta_vs_benchmark_pct": 6.8,
-          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d21149413.html",
-          "is_exact": true
-        }
-      ]
-    },
-    {
-      "hotel_zh": "北京新国贸饭店",
-      "hotel_en": "JEN Beijing by Shangri-La",
-      "hotel_key": "g294212-d12128719",
-      "tier": "Upscale",
-      "lead_days": 1,
-      "checkin": "2026-12-28",
-      "checkout": "2026-12-29",
-      "benchmark_price": 1155.0,
-      "lowest_vendor": "HotelJen.com",
-      "lowest_category": "Official / Direct",
-      "lowest_price": 1050.0,
-      "highest_price": 1155.0,
-      "spread_pct": 9.09,
-      "undercut_pct": 9.09,
-      "parity_flag": "severe_leakage",
-      "offers": [
-        {
-          "vendor": "HotelJen.com",
-          "category": "Official / Direct",
-          "price": 1050.0,
-          "has_tax": false,
-          "delta_vs_benchmark_pct": -9.1,
-          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d12128719.html",
-          "is_exact": true
-        },
-        {
-          "vendor": "StayForLong",
-          "category": "Wholesaler / Meta",
-          "price": 1057.0,
-          "has_tax": false,
-          "delta_vs_benchmark_pct": -8.5,
-          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d12128719.html",
-          "is_exact": true
-        },
-        {
-          "vendor": "Booking.com",
-          "category": "Major OTA",
-          "price": 1064.0,
-          "has_tax": false,
-          "delta_vs_benchmark_pct": -7.9,
-          "url": "https://www.booking.com/searchresults.zh-cn.html?ss=JEN%20Beijing%20by%20Shangri-La&checkin=2026-12-28&checkout=2026-12-29&group_adults=2&no_rooms=1&selected_currency=CNY",
-          "is_exact": false
-        },
-        {
-          "vendor": "Agoda.com",
-          "category": "Major OTA",
-          "price": 1088.0,
-          "has_tax": false,
-          "delta_vs_benchmark_pct": -5.8,
-          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2026-12-28&checkOut=2026-12-29&rooms=1&adults=2&textToSearch=JEN%20Beijing%20by%20Shangri-La&currencyCode=CNY",
-          "is_exact": false
-        },
-        {
-          "vendor": "Prestigia.com",
-          "category": "Wholesaler / Meta",
-          "price": 1115.0,
-          "has_tax": false,
-          "delta_vs_benchmark_pct": -3.5,
-          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d12128719.html",
-          "is_exact": true
-        },
-        {
-          "vendor": "Expedia.com",
-          "category": "Major OTA",
-          "price": 1155.0,
-          "has_tax": false,
-          "delta_vs_benchmark_pct": 0.0,
-          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d12128719.html",
-          "is_exact": true
-        },
-        {
-          "vendor": "Hotels.com",
-          "category": "Major OTA",
-          "price": 1155.0,
-          "has_tax": false,
-          "delta_vs_benchmark_pct": 0.0,
-          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d12128719.html",
-          "is_exact": true
-        },
-        {
-          "vendor": "Trip.com",
-          "category": "Major OTA",
-          "price": 1155.0,
-          "has_tax": false,
-          "delta_vs_benchmark_pct": 0.0,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2026-12-28&checkout=2026-12-29&keyword=JEN%20Beijing%20by%20Shangri-La&curr=CNY",
+          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2026-12-29&checkOut=2026-12-30&rooms=1&adults=2&textToSearch=Mandarin%20Oriental%20Wangfujing%2C%20Beijing&currencyCode=CNY",
           "is_exact": false
         }
       ]
@@ -534,61 +365,699 @@
       "hotel_key": "g294212-d28161675",
       "tier": "Luxury",
       "lead_days": 1,
-      "checkin": "2026-12-28",
-      "checkout": "2026-12-29",
-      "benchmark_price": 52800.0,
-      "lowest_vendor": "Trip.com",
+      "checkin": "2026-12-29",
+      "checkout": "2026-12-30",
+      "benchmark_price": 12931.0,
+      "lowest_vendor": "Agoda.com",
       "lowest_category": "Major OTA",
-      "lowest_price": 51623.0,
-      "highest_price": 53164.0,
-      "spread_pct": 2.9,
-      "undercut_pct": 2.23,
-      "parity_flag": "minor_variance",
+      "lowest_price": 11013.0,
+      "highest_price": 13270.0,
+      "spread_pct": 17.01,
+      "undercut_pct": 14.83,
+      "parity_flag": "severe_leakage",
       "offers": [
+        {
+          "vendor": "Agoda.com",
+          "category": "Major OTA",
+          "price": 11013.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": -14.8,
+          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2026-12-29&checkOut=2026-12-30&rooms=1&adults=2&textToSearch=Mandarin%20Oriental%20Qianmen%2C%20Beijing&currencyCode=CNY",
+          "is_exact": false
+        },
+        {
+          "vendor": "StayForLong",
+          "category": "Wholesaler / Meta",
+          "price": 11927.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": -7.8,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d28161675.html",
+          "is_exact": true
+        },
+        {
+          "vendor": "ZenHotels.com",
+          "category": "Major OTA",
+          "price": 12202.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": -5.6,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d28161675.html",
+          "is_exact": true
+        },
         {
           "vendor": "Trip.com",
           "category": "Major OTA",
-          "price": 51623.0,
+          "price": 12785.0,
           "has_tax": false,
-          "delta_vs_benchmark_pct": -2.2,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2026-12-28&checkout=2026-12-29&keyword=Mandarin%20Oriental%20Qianmen%2C%20Beijing&curr=CNY",
+          "delta_vs_benchmark_pct": -1.1,
+          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2026-12-29&checkout=2026-12-30&keyword=Mandarin%20Oriental%20Qianmen%2C%20Beijing&curr=CNY",
           "is_exact": false
         },
         {
           "vendor": "Expedia.com",
           "category": "Major OTA",
-          "price": 52800.0,
+          "price": 13077.0,
           "has_tax": false,
-          "delta_vs_benchmark_pct": 0.0,
+          "delta_vs_benchmark_pct": 1.1,
           "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d28161675.html",
           "is_exact": true
         },
         {
           "vendor": "Hotels.com",
           "category": "Major OTA",
-          "price": 52800.0,
+          "price": 13077.0,
           "has_tax": false,
-          "delta_vs_benchmark_pct": 0.0,
+          "delta_vs_benchmark_pct": 1.1,
           "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d28161675.html",
           "is_exact": true
         },
         {
           "vendor": "Booking.com",
           "category": "Major OTA",
-          "price": 53088.0,
+          "price": 13148.0,
           "has_tax": false,
-          "delta_vs_benchmark_pct": 0.5,
-          "url": "https://www.booking.com/searchresults.zh-cn.html?ss=Mandarin%20Oriental%20Qianmen%2C%20Beijing&checkin=2026-12-28&checkout=2026-12-29&group_adults=2&no_rooms=1&selected_currency=CNY",
+          "delta_vs_benchmark_pct": 1.7,
+          "url": "https://www.booking.com/searchresults.zh-cn.html?ss=Mandarin%20Oriental%20Qianmen%2C%20Beijing&checkin=2026-12-29&checkout=2026-12-30&group_adults=2&no_rooms=1&selected_currency=CNY",
+          "is_exact": false
+        },
+        {
+          "vendor": "Prestigia.com",
+          "category": "Wholesaler / Meta",
+          "price": 13270.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 2.6,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d28161675.html",
+          "is_exact": true
+        }
+      ]
+    },
+    {
+      "hotel_zh": "北京后海花间堂",
+      "hotel_en": "Blossom House Beijing Houhai",
+      "hotel_key": "g294212-d651034",
+      "tier": "Boutique",
+      "lead_days": 1,
+      "checkin": "2026-12-29",
+      "checkout": "2026-12-30",
+      "benchmark_price": 1286.0,
+      "lowest_vendor": "Trip.com",
+      "lowest_category": "Major OTA",
+      "lowest_price": 1146.0,
+      "highest_price": 1603.0,
+      "spread_pct": 28.51,
+      "undercut_pct": 10.85,
+      "parity_flag": "severe_leakage",
+      "offers": [
+        {
+          "vendor": "Trip.com",
+          "category": "Major OTA",
+          "price": 1146.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": -10.9,
+          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2026-12-29&checkout=2026-12-30&keyword=Blossom%20House%20Beijing%20Houhai&curr=CNY",
           "is_exact": false
         },
         {
           "vendor": "Agoda.com",
           "category": "Major OTA",
-          "price": 53164.0,
+          "price": 1157.0,
           "has_tax": false,
-          "delta_vs_benchmark_pct": 0.7,
-          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2026-12-28&checkOut=2026-12-29&rooms=1&adults=2&textToSearch=Mandarin%20Oriental%20Qianmen%2C%20Beijing&currencyCode=CNY",
+          "delta_vs_benchmark_pct": -10.0,
+          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2026-12-29&checkOut=2026-12-30&rooms=1&adults=2&textToSearch=Blossom%20House%20Beijing%20Houhai&currencyCode=CNY",
           "is_exact": false
+        },
+        {
+          "vendor": "Expedia.com",
+          "category": "Major OTA",
+          "price": 1414.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 10.0,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d651034.html",
+          "is_exact": true
+        },
+        {
+          "vendor": "Prestigia.com",
+          "category": "Wholesaler / Meta",
+          "price": 1448.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 12.6,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d651034.html",
+          "is_exact": true
+        },
+        {
+          "vendor": "Hotels.com",
+          "category": "Major OTA",
+          "price": 1603.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 24.7,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d651034.html",
+          "is_exact": true
+        }
+      ]
+    },
+    {
+      "hotel_zh": "北京王府半岛酒店",
+      "hotel_en": "The Peninsula Beijing",
+      "hotel_key": "g294212-d302020",
+      "tier": "Luxury",
+      "lead_days": 1,
+      "checkin": "2026-12-29",
+      "checkout": "2026-12-30",
+      "benchmark_price": 3630.0,
+      "lowest_vendor": "The Peninsula",
+      "lowest_category": "Official / Direct",
+      "lowest_price": 3267.0,
+      "highest_price": 3887.0,
+      "spread_pct": 15.95,
+      "undercut_pct": 10.0,
+      "parity_flag": "severe_leakage",
+      "offers": [
+        {
+          "vendor": "The Peninsula",
+          "category": "Official / Direct",
+          "price": 3267.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": -10.0,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d302020.html",
+          "is_exact": true
+        },
+        {
+          "vendor": "Prestigia.com",
+          "category": "Wholesaler / Meta",
+          "price": 3288.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": -9.4,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d302020.html",
+          "is_exact": true
+        },
+        {
+          "vendor": "ZenHotels.com",
+          "category": "Major OTA",
+          "price": 3296.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": -9.2,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d302020.html",
+          "is_exact": true
+        },
+        {
+          "vendor": "Agoda.com",
+          "category": "Major OTA",
+          "price": 3480.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": -4.1,
+          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2026-12-29&checkOut=2026-12-30&rooms=1&adults=2&textToSearch=The%20Peninsula%20Beijing&currencyCode=CNY",
+          "is_exact": false
+        },
+        {
+          "vendor": "Booking.com",
+          "category": "Major OTA",
+          "price": 3630.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 0.0,
+          "url": "https://www.booking.com/searchresults.zh-cn.html?ss=The%20Peninsula%20Beijing&checkin=2026-12-29&checkout=2026-12-30&group_adults=2&no_rooms=1&selected_currency=CNY",
+          "is_exact": false
+        },
+        {
+          "vendor": "Trip.com",
+          "category": "Major OTA",
+          "price": 3630.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 0.0,
+          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2026-12-29&checkout=2026-12-30&keyword=The%20Peninsula%20Beijing&curr=CNY",
+          "is_exact": false
+        },
+        {
+          "vendor": "Expedia.com",
+          "category": "Major OTA",
+          "price": 3630.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 0.0,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d302020.html",
+          "is_exact": true
+        },
+        {
+          "vendor": "Hotels.com",
+          "category": "Major OTA",
+          "price": 3630.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 0.0,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d302020.html",
+          "is_exact": true
+        },
+        {
+          "vendor": "StayForLong",
+          "category": "Wholesaler / Meta",
+          "price": 3887.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 7.1,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d302020.html",
+          "is_exact": true
+        }
+      ]
+    },
+    {
+      "hotel_zh": "北京通州北投希尔顿酒店",
+      "hotel_en": "Hilton Beijing Tongzhou",
+      "hotel_key": "g294212-d21149413",
+      "tier": "Upscale",
+      "lead_days": 1,
+      "checkin": "2026-12-29",
+      "checkout": "2026-12-30",
+      "benchmark_price": 708.0,
+      "lowest_vendor": "Trip.com",
+      "lowest_category": "Major OTA",
+      "lowest_price": 645.0,
+      "highest_price": 726.0,
+      "spread_pct": 11.16,
+      "undercut_pct": 8.9,
+      "parity_flag": "severe_leakage",
+      "offers": [
+        {
+          "vendor": "Trip.com",
+          "category": "Major OTA",
+          "price": 645.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": -8.9,
+          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2026-12-29&checkout=2026-12-30&keyword=Hilton%20Beijing%20Tongzhou&curr=CNY",
+          "is_exact": false
+        },
+        {
+          "vendor": "Prestigia.com",
+          "category": "Wholesaler / Meta",
+          "price": 702.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": -0.8,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d21149413.html",
+          "is_exact": true
+        },
+        {
+          "vendor": "Expedia.com",
+          "category": "Major OTA",
+          "price": 708.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 0.0,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d21149413.html",
+          "is_exact": true
+        },
+        {
+          "vendor": "Hotels.com",
+          "category": "Major OTA",
+          "price": 708.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 0.0,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d21149413.html",
+          "is_exact": true
+        },
+        {
+          "vendor": "Agoda.com",
+          "category": "Major OTA",
+          "price": 709.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 0.1,
+          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2026-12-29&checkOut=2026-12-30&rooms=1&adults=2&textToSearch=Hilton%20Beijing%20Tongzhou&currencyCode=CNY",
+          "is_exact": false
+        },
+        {
+          "vendor": "StayForLong",
+          "category": "Wholesaler / Meta",
+          "price": 726.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 2.5,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d21149413.html",
+          "is_exact": true
+        }
+      ]
+    },
+    {
+      "hotel_zh": "北京新国贸饭店",
+      "hotel_en": "JEN Beijing by Shangri-La",
+      "hotel_key": "g294212-d12128719",
+      "tier": "Upscale",
+      "lead_days": 1,
+      "checkin": "2026-12-29",
+      "checkout": "2026-12-30",
+      "benchmark_price": 1265.0,
+      "lowest_vendor": "StayForLong",
+      "lowest_category": "Wholesaler / Meta",
+      "lowest_price": 1153.0,
+      "highest_price": 1267.0,
+      "spread_pct": 9.0,
+      "undercut_pct": 8.85,
+      "parity_flag": "severe_leakage",
+      "offers": [
+        {
+          "vendor": "StayForLong",
+          "category": "Wholesaler / Meta",
+          "price": 1153.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": -8.9,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d12128719.html",
+          "is_exact": true
+        },
+        {
+          "vendor": "Agoda.com",
+          "category": "Major OTA",
+          "price": 1216.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": -3.9,
+          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2026-12-29&checkOut=2026-12-30&rooms=1&adults=2&textToSearch=JEN%20Beijing%20by%20Shangri-La&currencyCode=CNY",
+          "is_exact": false
+        },
+        {
+          "vendor": "Prestigia.com",
+          "category": "Wholesaler / Meta",
+          "price": 1224.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": -3.2,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d12128719.html",
+          "is_exact": true
+        },
+        {
+          "vendor": "HotelJen.com",
+          "category": "Official / Direct",
+          "price": 1250.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": -1.2,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d12128719.html",
+          "is_exact": true
+        },
+        {
+          "vendor": "Booking.com",
+          "category": "Major OTA",
+          "price": 1265.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 0.0,
+          "url": "https://www.booking.com/searchresults.zh-cn.html?ss=JEN%20Beijing%20by%20Shangri-La&checkin=2026-12-29&checkout=2026-12-30&group_adults=2&no_rooms=1&selected_currency=CNY",
+          "is_exact": false
+        },
+        {
+          "vendor": "Hotels.com",
+          "category": "Major OTA",
+          "price": 1265.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 0.0,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d12128719.html",
+          "is_exact": true
+        },
+        {
+          "vendor": "Expedia.com",
+          "category": "Major OTA",
+          "price": 1267.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 0.2,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d12128719.html",
+          "is_exact": true
+        }
+      ]
+    },
+    {
+      "hotel_zh": "北京东方君悦大酒店",
+      "hotel_en": "Grand Hyatt Beijing",
+      "hotel_key": "g294212-d305304",
+      "tier": "Upscale",
+      "lead_days": 1,
+      "checkin": "2026-12-29",
+      "checkout": "2026-12-30",
+      "benchmark_price": 1832.0,
+      "lowest_vendor": "StayForLong",
+      "lowest_category": "Wholesaler / Meta",
+      "lowest_price": 1670.0,
+      "highest_price": 1834.0,
+      "spread_pct": 8.94,
+      "undercut_pct": 8.84,
+      "parity_flag": "severe_leakage",
+      "offers": [
+        {
+          "vendor": "StayForLong",
+          "category": "Wholesaler / Meta",
+          "price": 1670.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": -8.8,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d305304.html",
+          "is_exact": true
+        },
+        {
+          "vendor": "ZenHotels.com",
+          "category": "Major OTA",
+          "price": 1717.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": -6.3,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d305304.html",
+          "is_exact": true
+        },
+        {
+          "vendor": "Prestigia.com",
+          "category": "Wholesaler / Meta",
+          "price": 1747.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": -4.6,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d305304.html",
+          "is_exact": true
+        },
+        {
+          "vendor": "Booking.com",
+          "category": "Major OTA",
+          "price": 1832.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 0.0,
+          "url": "https://www.booking.com/searchresults.zh-cn.html?ss=Grand%20Hyatt%20Beijing&checkin=2026-12-29&checkout=2026-12-30&group_adults=2&no_rooms=1&selected_currency=CNY",
+          "is_exact": false
+        },
+        {
+          "vendor": "Hotels.com",
+          "category": "Major OTA",
+          "price": 1832.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 0.0,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d305304.html",
+          "is_exact": true
+        },
+        {
+          "vendor": "Trip.com",
+          "category": "Major OTA",
+          "price": 1832.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 0.0,
+          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2026-12-29&checkout=2026-12-30&keyword=Grand%20Hyatt%20Beijing&curr=CNY",
+          "is_exact": false
+        },
+        {
+          "vendor": "Expedia.com",
+          "category": "Major OTA",
+          "price": 1834.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 0.1,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d305304.html",
+          "is_exact": true
+        },
+        {
+          "vendor": "Agoda.com",
+          "category": "Major OTA",
+          "price": 1834.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 0.1,
+          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2026-12-29&checkOut=2026-12-30&rooms=1&adults=2&textToSearch=Grand%20Hyatt%20Beijing&currencyCode=CNY",
+          "is_exact": false
+        }
+      ]
+    },
+    {
+      "hotel_zh": "全季酒店(北京首都机场新国展店)",
+      "hotel_en": "JI Hotel Beijing Capital Airport",
+      "hotel_key": "g294212-d12279388",
+      "tier": "Midscale",
+      "lead_days": 1,
+      "checkin": "2026-12-29",
+      "checkout": "2026-12-30",
+      "benchmark_price": 309.0,
+      "lowest_vendor": "Agoda.com",
+      "lowest_category": "Major OTA",
+      "lowest_price": 288.0,
+      "highest_price": 324.0,
+      "spread_pct": 11.11,
+      "undercut_pct": 6.8,
+      "parity_flag": "severe_leakage",
+      "offers": [
+        {
+          "vendor": "Agoda.com",
+          "category": "Major OTA",
+          "price": 288.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": -6.8,
+          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2026-12-29&checkOut=2026-12-30&rooms=1&adults=2&textToSearch=JI%20Hotel%20Beijing%20Capital%20Airport&currencyCode=CNY",
+          "is_exact": false
+        },
+        {
+          "vendor": "ZenHotels.com",
+          "category": "Major OTA",
+          "price": 295.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": -4.5,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d12279388.html",
+          "is_exact": true
+        },
+        {
+          "vendor": "Trip.com",
+          "category": "Major OTA",
+          "price": 323.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 4.5,
+          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2026-12-29&checkout=2026-12-30&keyword=JI%20Hotel%20Beijing%20Capital%20Airport&curr=CNY",
+          "is_exact": false
+        },
+        {
+          "vendor": "Booking.com",
+          "category": "Major OTA",
+          "price": 324.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 4.9,
+          "url": "https://www.booking.com/searchresults.zh-cn.html?ss=JI%20Hotel%20Beijing%20Capital%20Airport&checkin=2026-12-29&checkout=2026-12-30&group_adults=2&no_rooms=1&selected_currency=CNY",
+          "is_exact": false
+        }
+      ]
+    },
+    {
+      "hotel_zh": "北京东直门智选假日酒店",
+      "hotel_en": "Holiday Inn Express Beijing Dongzhimen by IHG",
+      "hotel_key": "g294212-d1985101",
+      "tier": "Midscale",
+      "lead_days": 1,
+      "checkin": "2026-12-29",
+      "checkout": "2026-12-30",
+      "benchmark_price": 694.0,
+      "lowest_vendor": "Booking.com",
+      "lowest_category": "Major OTA",
+      "lowest_price": 659.0,
+      "highest_price": 736.0,
+      "spread_pct": 10.46,
+      "undercut_pct": 5.04,
+      "parity_flag": "severe_leakage",
+      "offers": [
+        {
+          "vendor": "Booking.com",
+          "category": "Major OTA",
+          "price": 659.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": -5.0,
+          "url": "https://www.booking.com/searchresults.zh-cn.html?ss=Holiday%20Inn%20Express%20Beijing%20Dongzhimen%20by%20IHG&checkin=2026-12-29&checkout=2026-12-30&group_adults=2&no_rooms=1&selected_currency=CNY",
+          "is_exact": false
+        },
+        {
+          "vendor": "StayForLong",
+          "category": "Wholesaler / Meta",
+          "price": 682.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": -1.7,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d1985101.html",
+          "is_exact": true
+        },
+        {
+          "vendor": "Expedia.com",
+          "category": "Major OTA",
+          "price": 694.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 0.0,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d1985101.html",
+          "is_exact": true
+        },
+        {
+          "vendor": "Hotels.com",
+          "category": "Major OTA",
+          "price": 694.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 0.0,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d1985101.html",
+          "is_exact": true
+        },
+        {
+          "vendor": "IHG",
+          "category": "Official / Direct",
+          "price": 694.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 0.0,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d1985101.html",
+          "is_exact": true
+        },
+        {
+          "vendor": "Trip.com",
+          "category": "Major OTA",
+          "price": 694.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 0.0,
+          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2026-12-29&checkout=2026-12-30&keyword=Holiday%20Inn%20Express%20Beijing%20Dongzhimen%20by%20IHG&curr=CNY",
+          "is_exact": false
+        },
+        {
+          "vendor": "Agoda.com",
+          "category": "Major OTA",
+          "price": 695.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 0.1,
+          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2026-12-29&checkOut=2026-12-30&rooms=1&adults=2&textToSearch=Holiday%20Inn%20Express%20Beijing%20Dongzhimen%20by%20IHG&currencyCode=CNY",
+          "is_exact": false
+        },
+        {
+          "vendor": "Prestigia.com",
+          "category": "Wholesaler / Meta",
+          "price": 736.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 6.1,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d1985101.html",
+          "is_exact": true
+        }
+      ]
+    },
+    {
+      "hotel_zh": "北京三里屯工体北路亚朵酒店",
+      "hotel_en": "Atour Hotel Beijing Sanlitun Gongti North Road",
+      "hotel_key": "g294212-d33705606",
+      "tier": "Midscale",
+      "lead_days": 1,
+      "checkin": "2026-12-29",
+      "checkout": "2026-12-30",
+      "benchmark_price": 428.0,
+      "lowest_vendor": "Agoda.com",
+      "lowest_category": "Major OTA",
+      "lowest_price": 407.0,
+      "highest_price": 507.0,
+      "spread_pct": 19.72,
+      "undercut_pct": 4.91,
+      "parity_flag": "minor_variance",
+      "offers": [
+        {
+          "vendor": "Agoda.com",
+          "category": "Major OTA",
+          "price": 407.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": -4.9,
+          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2026-12-29&checkOut=2026-12-30&rooms=1&adults=2&textToSearch=Atour%20Hotel%20Beijing%20Sanlitun%20Gongti%20North%20Road&currencyCode=CNY",
+          "is_exact": false
+        },
+        {
+          "vendor": "Trip.com",
+          "category": "Major OTA",
+          "price": 428.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 0.0,
+          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2026-12-29&checkout=2026-12-30&keyword=Atour%20Hotel%20Beijing%20Sanlitun%20Gongti%20North%20Road&curr=CNY",
+          "is_exact": false
+        },
+        {
+          "vendor": "Booking.com",
+          "category": "Major OTA",
+          "price": 476.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 11.2,
+          "url": "https://www.booking.com/searchresults.zh-cn.html?ss=Atour%20Hotel%20Beijing%20Sanlitun%20Gongti%20North%20Road&checkin=2026-12-29&checkout=2026-12-30&group_adults=2&no_rooms=1&selected_currency=CNY",
+          "is_exact": false
+        },
+        {
+          "vendor": "Vio.com",
+          "category": "Wholesaler / Meta",
+          "price": 507.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 18.5,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d33705606.html",
+          "is_exact": true
         }
       ]
     },
@@ -598,41 +1067,50 @@
       "hotel_key": "g294212-d651034",
       "tier": "Boutique",
       "lead_days": 7,
-      "checkin": "2027-01-03",
-      "checkout": "2027-01-04",
-      "benchmark_price": 1175.0,
+      "checkin": "2027-01-04",
+      "checkout": "2027-01-05",
+      "benchmark_price": 1144.0,
       "lowest_vendor": "Trip.com",
       "lowest_category": "Major OTA",
-      "lowest_price": 864.0,
+      "lowest_price": 785.0,
       "highest_price": 1603.0,
-      "spread_pct": 46.1,
-      "undercut_pct": 26.47,
+      "spread_pct": 51.03,
+      "undercut_pct": 31.35,
       "parity_flag": "severe_leakage",
       "offers": [
         {
           "vendor": "Trip.com",
           "category": "Major OTA",
-          "price": 864.0,
+          "price": 785.0,
           "has_tax": false,
-          "delta_vs_benchmark_pct": -26.5,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2027-01-03&checkout=2027-01-04&keyword=Blossom%20House%20Beijing%20Houhai&curr=CNY",
+          "delta_vs_benchmark_pct": -31.4,
+          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2027-01-04&checkout=2027-01-05&keyword=Blossom%20House%20Beijing%20Houhai&curr=CNY",
           "is_exact": false
         },
         {
           "vendor": "Agoda.com",
           "category": "Major OTA",
-          "price": 933.0,
+          "price": 871.0,
           "has_tax": false,
-          "delta_vs_benchmark_pct": -20.6,
-          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2027-01-03&checkOut=2027-01-04&rooms=1&adults=2&textToSearch=Blossom%20House%20Beijing%20Houhai&currencyCode=CNY",
+          "delta_vs_benchmark_pct": -23.8,
+          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2027-01-04&checkOut=2027-01-05&rooms=1&adults=2&textToSearch=Blossom%20House%20Beijing%20Houhai&currencyCode=CNY",
           "is_exact": false
+        },
+        {
+          "vendor": "Vio.com",
+          "category": "Wholesaler / Meta",
+          "price": 925.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": -19.1,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d651034.html",
+          "is_exact": true
         },
         {
           "vendor": "Expedia.com",
           "category": "Major OTA",
-          "price": 1417.0,
+          "price": 1416.0,
           "has_tax": false,
-          "delta_vs_benchmark_pct": 20.6,
+          "delta_vs_benchmark_pct": 23.8,
           "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d651034.html",
           "is_exact": true
         },
@@ -641,109 +1119,64 @@
           "category": "Major OTA",
           "price": 1603.0,
           "has_tax": false,
-          "delta_vs_benchmark_pct": 36.4,
+          "delta_vs_benchmark_pct": 40.2,
           "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d651034.html",
           "is_exact": true
         }
       ]
     },
     {
-      "hotel_zh": "北京怡亨酒店",
-      "hotel_en": "Hotel Éclat Beijing",
-      "hotel_key": "g294212-d3256870",
+      "hotel_zh": "The Orchid Hotel",
+      "hotel_en": "The Orchid Hotel",
+      "hotel_key": "g294212-d1857861",
       "tier": "Boutique",
       "lead_days": 7,
-      "checkin": "2027-01-03",
-      "checkout": "2027-01-04",
-      "benchmark_price": 1136.0,
-      "lowest_vendor": "Vio.com",
-      "lowest_category": "Wholesaler / Meta",
-      "lowest_price": 933.0,
-      "highest_price": 1481.0,
-      "spread_pct": 37.0,
-      "undercut_pct": 17.87,
+      "checkin": "2027-01-04",
+      "checkout": "2027-01-05",
+      "benchmark_price": 1668.0,
+      "lowest_vendor": "Trip.com",
+      "lowest_category": "Major OTA",
+      "lowest_price": 1336.0,
+      "highest_price": 1669.0,
+      "spread_pct": 19.95,
+      "undercut_pct": 19.9,
       "parity_flag": "severe_leakage",
       "offers": [
         {
+          "vendor": "Trip.com",
+          "category": "Major OTA",
+          "price": 1336.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": -19.9,
+          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2027-01-04&checkout=2027-01-05&keyword=The%20Orchid%20Hotel&curr=CNY",
+          "is_exact": false
+        },
+        {
+          "vendor": "Booking.com",
+          "category": "Major OTA",
+          "price": 1668.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 0.0,
+          "url": "https://www.booking.com/searchresults.zh-cn.html?ss=The%20Orchid%20Hotel&checkin=2027-01-04&checkout=2027-01-05&group_adults=2&no_rooms=1&selected_currency=CNY",
+          "is_exact": false
+        },
+        {
           "vendor": "Vio.com",
           "category": "Wholesaler / Meta",
-          "price": 933.0,
+          "price": 1668.0,
           "has_tax": false,
-          "delta_vs_benchmark_pct": -17.9,
-          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d3256870.html",
+          "delta_vs_benchmark_pct": 0.0,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d1857861.html",
           "is_exact": true
         },
         {
           "vendor": "Agoda.com",
           "category": "Major OTA",
-          "price": 994.0,
+          "price": 1669.0,
           "has_tax": false,
-          "delta_vs_benchmark_pct": -12.5,
-          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2027-01-03&checkOut=2027-01-04&rooms=1&adults=2&textToSearch=Hotel%20%C3%89clat%20Beijing&currencyCode=CNY",
+          "delta_vs_benchmark_pct": 0.1,
+          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2027-01-04&checkOut=2027-01-05&rooms=1&adults=2&textToSearch=The%20Orchid%20Hotel&currencyCode=CNY",
           "is_exact": false
-        },
-        {
-          "vendor": "StayForLong",
-          "category": "Wholesaler / Meta",
-          "price": 1023.0,
-          "has_tax": false,
-          "delta_vs_benchmark_pct": -9.9,
-          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d3256870.html",
-          "is_exact": true
-        },
-        {
-          "vendor": "ZenHotels.com",
-          "category": "Major OTA",
-          "price": 1065.0,
-          "has_tax": false,
-          "delta_vs_benchmark_pct": -6.2,
-          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d3256870.html",
-          "is_exact": true
-        },
-        {
-          "vendor": "Official Site",
-          "category": "Official / Direct",
-          "price": 1130.0,
-          "has_tax": false,
-          "delta_vs_benchmark_pct": -0.5,
-          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d3256870.html",
-          "is_exact": true
-        },
-        {
-          "vendor": "Booking.com",
-          "category": "Major OTA",
-          "price": 1136.0,
-          "has_tax": false,
-          "delta_vs_benchmark_pct": 0.0,
-          "url": "https://www.booking.com/searchresults.zh-cn.html?ss=Hotel%20%C3%89clat%20Beijing&checkin=2027-01-03&checkout=2027-01-04&group_adults=2&no_rooms=1&selected_currency=CNY",
-          "is_exact": false
-        },
-        {
-          "vendor": "Hotels.com",
-          "category": "Major OTA",
-          "price": 1136.0,
-          "has_tax": false,
-          "delta_vs_benchmark_pct": 0.0,
-          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d3256870.html",
-          "is_exact": true
-        },
-        {
-          "vendor": "Expedia.com",
-          "category": "Major OTA",
-          "price": 1138.0,
-          "has_tax": false,
-          "delta_vs_benchmark_pct": 0.2,
-          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d3256870.html",
-          "is_exact": true
-        },
-        {
-          "vendor": "Prestigia.com",
-          "category": "Wholesaler / Meta",
-          "price": 1481.0,
-          "has_tax": false,
-          "delta_vs_benchmark_pct": 30.4,
-          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d3256870.html",
-          "is_exact": true
         }
       ]
     },
@@ -753,68 +1186,50 @@
       "hotel_key": "g294212-d15220823",
       "tier": "Luxury",
       "lead_days": 7,
-      "checkin": "2027-01-03",
-      "checkout": "2027-01-04",
-      "benchmark_price": 5072.0,
+      "checkin": "2027-01-04",
+      "checkout": "2027-01-05",
+      "benchmark_price": 5235.0,
       "lowest_vendor": "Prestigia.com",
       "lowest_category": "Wholesaler / Meta",
-      "lowest_price": 4608.0,
-      "highest_price": 5243.0,
-      "spread_pct": 12.11,
-      "undercut_pct": 9.15,
+      "lowest_price": 4488.0,
+      "highest_price": 5242.0,
+      "spread_pct": 14.38,
+      "undercut_pct": 14.27,
       "parity_flag": "severe_leakage",
       "offers": [
         {
           "vendor": "Prestigia.com",
           "category": "Wholesaler / Meta",
-          "price": 4608.0,
+          "price": 4488.0,
           "has_tax": false,
-          "delta_vs_benchmark_pct": -9.1,
+          "delta_vs_benchmark_pct": -14.3,
           "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d15220823.html",
           "is_exact": true
         },
         {
           "vendor": "Vio.com",
           "category": "Wholesaler / Meta",
-          "price": 4618.0,
+          "price": 4580.0,
           "has_tax": false,
-          "delta_vs_benchmark_pct": -9.0,
+          "delta_vs_benchmark_pct": -12.5,
           "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d15220823.html",
           "is_exact": true
         },
         {
           "vendor": "StayForLong",
           "category": "Wholesaler / Meta",
-          "price": 4740.0,
+          "price": 4815.0,
           "has_tax": false,
-          "delta_vs_benchmark_pct": -6.5,
+          "delta_vs_benchmark_pct": -8.0,
           "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d15220823.html",
           "is_exact": true
         },
         {
           "vendor": "ZenHotels.com",
           "category": "Major OTA",
-          "price": 4759.0,
+          "price": 4893.0,
           "has_tax": false,
-          "delta_vs_benchmark_pct": -6.2,
-          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d15220823.html",
-          "is_exact": true
-        },
-        {
-          "vendor": "Booking.com",
-          "category": "Major OTA",
-          "price": 4924.0,
-          "has_tax": false,
-          "delta_vs_benchmark_pct": -2.9,
-          "url": "https://www.booking.com/searchresults.zh-cn.html?ss=Mandarin%20Oriental%20Wangfujing%2C%20Beijing&checkin=2027-01-03&checkout=2027-01-04&group_adults=2&no_rooms=1&selected_currency=CNY",
-          "is_exact": false
-        },
-        {
-          "vendor": "Expedia.com",
-          "category": "Major OTA",
-          "price": 5026.0,
-          "has_tax": false,
-          "delta_vs_benchmark_pct": -0.9,
+          "delta_vs_benchmark_pct": -6.5,
           "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d15220823.html",
           "is_exact": true
         },
@@ -823,27 +1238,245 @@
           "category": "Major OTA",
           "price": 5118.0,
           "has_tax": false,
-          "delta_vs_benchmark_pct": 0.9,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2027-01-03&checkout=2027-01-04&keyword=Mandarin%20Oriental%20Wangfujing%2C%20Beijing&curr=CNY",
+          "delta_vs_benchmark_pct": -2.2,
+          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2027-01-04&checkout=2027-01-05&keyword=Mandarin%20Oriental%20Wangfujing%2C%20Beijing&curr=CNY",
           "is_exact": false
+        },
+        {
+          "vendor": "Booking.com",
+          "category": "Major OTA",
+          "price": 5235.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 0.0,
+          "url": "https://www.booking.com/searchresults.zh-cn.html?ss=Mandarin%20Oriental%20Wangfujing%2C%20Beijing&checkin=2027-01-04&checkout=2027-01-05&group_adults=2&no_rooms=1&selected_currency=CNY",
+          "is_exact": false
+        },
+        {
+          "vendor": "Expedia.com",
+          "category": "Major OTA",
+          "price": 5235.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 0.0,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d15220823.html",
+          "is_exact": true
         },
         {
           "vendor": "Hotels.com",
           "category": "Major OTA",
           "price": 5235.0,
           "has_tax": false,
-          "delta_vs_benchmark_pct": 3.2,
+          "delta_vs_benchmark_pct": 0.0,
           "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d15220823.html",
           "is_exact": true
         },
         {
           "vendor": "Agoda.com",
           "category": "Major OTA",
-          "price": 5243.0,
+          "price": 5242.0,
           "has_tax": false,
-          "delta_vs_benchmark_pct": 3.4,
-          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2027-01-03&checkOut=2027-01-04&rooms=1&adults=2&textToSearch=Mandarin%20Oriental%20Wangfujing%2C%20Beijing&currencyCode=CNY",
+          "delta_vs_benchmark_pct": 0.1,
+          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2027-01-04&checkOut=2027-01-05&rooms=1&adults=2&textToSearch=Mandarin%20Oriental%20Wangfujing%2C%20Beijing&currencyCode=CNY",
           "is_exact": false
+        }
+      ]
+    },
+    {
+      "hotel_zh": "北京怡亨酒店",
+      "hotel_en": "Hotel Éclat Beijing",
+      "hotel_key": "g294212-d3256870",
+      "tier": "Boutique",
+      "lead_days": 7,
+      "checkin": "2027-01-04",
+      "checkout": "2027-01-05",
+      "benchmark_price": 1142.0,
+      "lowest_vendor": "Agoda.com",
+      "lowest_category": "Major OTA",
+      "lowest_price": 1002.0,
+      "highest_price": 1434.0,
+      "spread_pct": 30.13,
+      "undercut_pct": 12.3,
+      "parity_flag": "severe_leakage",
+      "offers": [
+        {
+          "vendor": "Agoda.com",
+          "category": "Major OTA",
+          "price": 1002.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": -12.3,
+          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2027-01-04&checkOut=2027-01-05&rooms=1&adults=2&textToSearch=Hotel%20%C3%89clat%20Beijing&currencyCode=CNY",
+          "is_exact": false
+        },
+        {
+          "vendor": "ZenHotels.com",
+          "category": "Major OTA",
+          "price": 1072.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": -6.2,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d3256870.html",
+          "is_exact": true
+        },
+        {
+          "vendor": "Trip.com",
+          "category": "Major OTA",
+          "price": 1139.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": -0.3,
+          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2027-01-04&checkout=2027-01-05&keyword=Hotel%20%C3%89clat%20Beijing&curr=CNY",
+          "is_exact": false
+        },
+        {
+          "vendor": "Official Site",
+          "category": "Official / Direct",
+          "price": 1140.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": -0.2,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d3256870.html",
+          "is_exact": true
+        },
+        {
+          "vendor": "StayForLong",
+          "category": "Wholesaler / Meta",
+          "price": 1142.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": -0.0,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d3256870.html",
+          "is_exact": true
+        },
+        {
+          "vendor": "Booking.com",
+          "category": "Major OTA",
+          "price": 1146.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 0.3,
+          "url": "https://www.booking.com/searchresults.zh-cn.html?ss=Hotel%20%C3%89clat%20Beijing&checkin=2027-01-04&checkout=2027-01-05&group_adults=2&no_rooms=1&selected_currency=CNY",
+          "is_exact": false
+        },
+        {
+          "vendor": "Expedia.com",
+          "category": "Major OTA",
+          "price": 1146.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 0.3,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d3256870.html",
+          "is_exact": true
+        },
+        {
+          "vendor": "Hotels.com",
+          "category": "Major OTA",
+          "price": 1146.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 0.3,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d3256870.html",
+          "is_exact": true
+        },
+        {
+          "vendor": "Prestigia.com",
+          "category": "Wholesaler / Meta",
+          "price": 1434.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 25.5,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d3256870.html",
+          "is_exact": true
+        }
+      ]
+    },
+    {
+      "hotel_zh": "北京王府半岛酒店",
+      "hotel_en": "The Peninsula Beijing",
+      "hotel_key": "g294212-d302020",
+      "tier": "Luxury",
+      "lead_days": 7,
+      "checkin": "2027-01-04",
+      "checkout": "2027-01-05",
+      "benchmark_price": 2554.0,
+      "lowest_vendor": "ZenHotels.com",
+      "lowest_category": "Major OTA",
+      "lowest_price": 2266.0,
+      "highest_price": 2974.0,
+      "spread_pct": 23.81,
+      "undercut_pct": 11.26,
+      "parity_flag": "severe_leakage",
+      "offers": [
+        {
+          "vendor": "ZenHotels.com",
+          "category": "Major OTA",
+          "price": 2266.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": -11.3,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d302020.html",
+          "is_exact": true
+        },
+        {
+          "vendor": "Prestigia.com",
+          "category": "Wholesaler / Meta",
+          "price": 2393.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": -6.3,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d302020.html",
+          "is_exact": true
+        },
+        {
+          "vendor": "The Peninsula",
+          "category": "Official / Direct",
+          "price": 2525.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": -1.1,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d302020.html",
+          "is_exact": true
+        },
+        {
+          "vendor": "Agoda.com",
+          "category": "Major OTA",
+          "price": 2528.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": -1.0,
+          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2027-01-04&checkOut=2027-01-05&rooms=1&adults=2&textToSearch=The%20Peninsula%20Beijing&currencyCode=CNY",
+          "is_exact": false
+        },
+        {
+          "vendor": "Booking.com",
+          "category": "Major OTA",
+          "price": 2537.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": -0.6,
+          "url": "https://www.booking.com/searchresults.zh-cn.html?ss=The%20Peninsula%20Beijing&checkin=2027-01-04&checkout=2027-01-05&group_adults=2&no_rooms=1&selected_currency=CNY",
+          "is_exact": false
+        },
+        {
+          "vendor": "Trip.com",
+          "category": "Major OTA",
+          "price": 2570.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 0.6,
+          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2027-01-04&checkout=2027-01-05&keyword=The%20Peninsula%20Beijing&curr=CNY",
+          "is_exact": false
+        },
+        {
+          "vendor": "StayForLong",
+          "category": "Wholesaler / Meta",
+          "price": 2619.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 2.6,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d302020.html",
+          "is_exact": true
+        },
+        {
+          "vendor": "Hotels.com",
+          "category": "Major OTA",
+          "price": 2970.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 16.3,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d302020.html",
+          "is_exact": true
+        },
+        {
+          "vendor": "Expedia.com",
+          "category": "Major OTA",
+          "price": 2974.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 16.5,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d302020.html",
+          "is_exact": true
         }
       ]
     },
@@ -853,8 +1486,8 @@
       "hotel_key": "g294212-d12128719",
       "tier": "Upscale",
       "lead_days": 7,
-      "checkin": "2027-01-03",
-      "checkout": "2027-01-04",
+      "checkin": "2027-01-04",
+      "checkout": "2027-01-05",
       "benchmark_price": 1040.0,
       "lowest_vendor": "HotelJen.com",
       "lowest_category": "Official / Direct",
@@ -897,7 +1530,7 @@
           "price": 1040.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 0.0,
-          "url": "https://www.booking.com/searchresults.zh-cn.html?ss=JEN%20Beijing%20by%20Shangri-La&checkin=2027-01-03&checkout=2027-01-04&group_adults=2&no_rooms=1&selected_currency=CNY",
+          "url": "https://www.booking.com/searchresults.zh-cn.html?ss=JEN%20Beijing%20by%20Shangri-La&checkin=2027-01-04&checkout=2027-01-05&group_adults=2&no_rooms=1&selected_currency=CNY",
           "is_exact": false
         },
         {
@@ -906,8 +1539,17 @@
           "price": 1040.0,
           "has_tax": false,
           "delta_vs_benchmark_pct": 0.0,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2027-01-03&checkout=2027-01-04&keyword=JEN%20Beijing%20by%20Shangri-La&curr=CNY",
+          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2027-01-04&checkout=2027-01-05&keyword=JEN%20Beijing%20by%20Shangri-La&curr=CNY",
           "is_exact": false
+        },
+        {
+          "vendor": "Expedia.com",
+          "category": "Major OTA",
+          "price": 1040.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 0.0,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d12128719.html",
+          "is_exact": true
         },
         {
           "vendor": "Hotels.com",
@@ -919,21 +1561,12 @@
           "is_exact": true
         },
         {
-          "vendor": "Expedia.com",
-          "category": "Major OTA",
-          "price": 1041.0,
-          "has_tax": false,
-          "delta_vs_benchmark_pct": 0.1,
-          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d12128719.html",
-          "is_exact": true
-        },
-        {
           "vendor": "Agoda.com",
           "category": "Major OTA",
-          "price": 1045.0,
+          "price": 1043.0,
           "has_tax": false,
-          "delta_vs_benchmark_pct": 0.5,
-          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2027-01-03&checkOut=2027-01-04&rooms=1&adults=2&textToSearch=JEN%20Beijing%20by%20Shangri-La&currencyCode=CNY",
+          "delta_vs_benchmark_pct": 0.3,
+          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2027-01-04&checkOut=2027-01-05&rooms=1&adults=2&textToSearch=JEN%20Beijing%20by%20Shangri-La&currencyCode=CNY",
           "is_exact": false
         },
         {
@@ -948,92 +1581,402 @@
       ]
     },
     {
-      "hotel_zh": "北京前门文华东方酒店",
-      "hotel_en": "Mandarin Oriental Qianmen, Beijing",
-      "hotel_key": "g294212-d28161675",
-      "tier": "Luxury",
+      "hotel_zh": "北京东方君悦大酒店",
+      "hotel_en": "Grand Hyatt Beijing",
+      "hotel_key": "g294212-d305304",
+      "tier": "Upscale",
       "lead_days": 7,
-      "checkin": "2027-01-03",
-      "checkout": "2027-01-04",
-      "benchmark_price": 13954.0,
+      "checkin": "2027-01-04",
+      "checkout": "2027-01-05",
+      "benchmark_price": 1562.0,
+      "lowest_vendor": "ZenHotels.com",
+      "lowest_category": "Major OTA",
+      "lowest_price": 1420.0,
+      "highest_price": 1564.0,
+      "spread_pct": 9.21,
+      "undercut_pct": 9.09,
+      "parity_flag": "severe_leakage",
+      "offers": [
+        {
+          "vendor": "ZenHotels.com",
+          "category": "Major OTA",
+          "price": 1420.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": -9.1,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d305304.html",
+          "is_exact": true
+        },
+        {
+          "vendor": "StayForLong",
+          "category": "Wholesaler / Meta",
+          "price": 1423.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": -8.9,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d305304.html",
+          "is_exact": true
+        },
+        {
+          "vendor": "Vio.com",
+          "category": "Wholesaler / Meta",
+          "price": 1426.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": -8.7,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d305304.html",
+          "is_exact": true
+        },
+        {
+          "vendor": "Prestigia.com",
+          "category": "Wholesaler / Meta",
+          "price": 1517.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": -2.9,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d305304.html",
+          "is_exact": true
+        },
+        {
+          "vendor": "Booking.com",
+          "category": "Major OTA",
+          "price": 1562.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 0.0,
+          "url": "https://www.booking.com/searchresults.zh-cn.html?ss=Grand%20Hyatt%20Beijing&checkin=2027-01-04&checkout=2027-01-05&group_adults=2&no_rooms=1&selected_currency=CNY",
+          "is_exact": false
+        },
+        {
+          "vendor": "Trip.com",
+          "category": "Major OTA",
+          "price": 1562.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 0.0,
+          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2027-01-04&checkout=2027-01-05&keyword=Grand%20Hyatt%20Beijing&curr=CNY",
+          "is_exact": false
+        },
+        {
+          "vendor": "Expedia.com",
+          "category": "Major OTA",
+          "price": 1562.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 0.0,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d305304.html",
+          "is_exact": true
+        },
+        {
+          "vendor": "Hotels.com",
+          "category": "Major OTA",
+          "price": 1562.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 0.0,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d305304.html",
+          "is_exact": true
+        },
+        {
+          "vendor": "Agoda.com",
+          "category": "Major OTA",
+          "price": 1564.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 0.1,
+          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2027-01-04&checkOut=2027-01-05&rooms=1&adults=2&textToSearch=Grand%20Hyatt%20Beijing&currencyCode=CNY",
+          "is_exact": false
+        }
+      ]
+    },
+    {
+      "hotel_zh": "北京三里屯工体北路亚朵酒店",
+      "hotel_en": "Atour Hotel Beijing Sanlitun Gongti North Road",
+      "hotel_key": "g294212-d33705606",
+      "tier": "Midscale",
+      "lead_days": 7,
+      "checkin": "2027-01-04",
+      "checkout": "2027-01-05",
+      "benchmark_price": 454.0,
       "lowest_vendor": "Agoda.com",
       "lowest_category": "Major OTA",
-      "lowest_price": 13192.0,
-      "highest_price": 14936.0,
-      "spread_pct": 11.68,
-      "undercut_pct": 5.46,
+      "lowest_price": 418.0,
+      "highest_price": 552.0,
+      "spread_pct": 24.28,
+      "undercut_pct": 7.93,
       "parity_flag": "severe_leakage",
       "offers": [
         {
           "vendor": "Agoda.com",
           "category": "Major OTA",
-          "price": 13192.0,
+          "price": 418.0,
           "has_tax": false,
-          "delta_vs_benchmark_pct": -5.5,
-          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2027-01-03&checkOut=2027-01-04&rooms=1&adults=2&textToSearch=Mandarin%20Oriental%20Qianmen%2C%20Beijing&currencyCode=CNY",
+          "delta_vs_benchmark_pct": -7.9,
+          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2027-01-04&checkOut=2027-01-05&rooms=1&adults=2&textToSearch=Atour%20Hotel%20Beijing%20Sanlitun%20Gongti%20North%20Road&currencyCode=CNY",
           "is_exact": false
         },
         {
-          "vendor": "StayForLong",
-          "category": "Wholesaler / Meta",
-          "price": 13343.0,
+          "vendor": "Booking.com",
+          "category": "Major OTA",
+          "price": 454.0,
           "has_tax": false,
-          "delta_vs_benchmark_pct": -4.4,
-          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d28161675.html",
-          "is_exact": true
+          "delta_vs_benchmark_pct": 0.0,
+          "url": "https://www.booking.com/searchresults.zh-cn.html?ss=Atour%20Hotel%20Beijing%20Sanlitun%20Gongti%20North%20Road&checkin=2027-01-04&checkout=2027-01-05&group_adults=2&no_rooms=1&selected_currency=CNY",
+          "is_exact": false
         },
         {
-          "vendor": "ZenHotels.com",
+          "vendor": "Trip.com",
           "category": "Major OTA",
-          "price": 13542.0,
+          "price": 461.0,
           "has_tax": false,
-          "delta_vs_benchmark_pct": -3.0,
+          "delta_vs_benchmark_pct": 1.5,
+          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2027-01-04&checkout=2027-01-05&keyword=Atour%20Hotel%20Beijing%20Sanlitun%20Gongti%20North%20Road&curr=CNY",
+          "is_exact": false
+        },
+        {
+          "vendor": "Vio.com",
+          "category": "Wholesaler / Meta",
+          "price": 552.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 21.6,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d33705606.html",
+          "is_exact": true
+        }
+      ]
+    },
+    {
+      "hotel_zh": "北京前门文华东方酒店",
+      "hotel_en": "Mandarin Oriental Qianmen, Beijing",
+      "hotel_key": "g294212-d28161675",
+      "tier": "Luxury",
+      "lead_days": 7,
+      "checkin": "2027-01-04",
+      "checkout": "2027-01-05",
+      "benchmark_price": 11656.0,
+      "lowest_vendor": "Agoda.com",
+      "lowest_category": "Major OTA",
+      "lowest_price": 10734.0,
+      "highest_price": 12116.0,
+      "spread_pct": 11.41,
+      "undercut_pct": 7.91,
+      "parity_flag": "severe_leakage",
+      "offers": [
+        {
+          "vendor": "Agoda.com",
+          "category": "Major OTA",
+          "price": 10734.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": -7.9,
+          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2027-01-04&checkOut=2027-01-05&rooms=1&adults=2&textToSearch=Mandarin%20Oriental%20Qianmen%2C%20Beijing&currencyCode=CNY",
+          "is_exact": false
+        },
+        {
+          "vendor": "Vio.com",
+          "category": "Wholesaler / Meta",
+          "price": 10812.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": -7.2,
           "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d28161675.html",
           "is_exact": true
         },
         {
           "vendor": "Trip.com",
           "category": "Major OTA",
-          "price": 13627.0,
+          "price": 10863.0,
           "has_tax": false,
-          "delta_vs_benchmark_pct": -2.3,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2027-01-03&checkout=2027-01-04&keyword=Mandarin%20Oriental%20Qianmen%2C%20Beijing&curr=CNY",
+          "delta_vs_benchmark_pct": -6.8,
+          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2027-01-04&checkout=2027-01-05&keyword=Mandarin%20Oriental%20Qianmen%2C%20Beijing&curr=CNY",
           "is_exact": false
         },
         {
-          "vendor": "Expedia.com",
-          "category": "Major OTA",
-          "price": 14282.0,
+          "vendor": "StayForLong",
+          "category": "Wholesaler / Meta",
+          "price": 11044.0,
           "has_tax": false,
-          "delta_vs_benchmark_pct": 2.3,
+          "delta_vs_benchmark_pct": -5.3,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d28161675.html",
+          "is_exact": true
+        },
+        {
+          "vendor": "ZenHotels.com",
+          "category": "Major OTA",
+          "price": 11263.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": -3.4,
           "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d28161675.html",
           "is_exact": true
         },
         {
           "vendor": "Prestigia.com",
           "category": "Wholesaler / Meta",
-          "price": 14622.0,
+          "price": 11861.0,
           "has_tax": false,
-          "delta_vs_benchmark_pct": 4.8,
+          "delta_vs_benchmark_pct": 1.8,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d28161675.html",
+          "is_exact": true
+        },
+        {
+          "vendor": "Expedia.com",
+          "category": "Major OTA",
+          "price": 12050.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 3.4,
           "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d28161675.html",
           "is_exact": true
         },
         {
           "vendor": "Hotels.com",
           "category": "Major OTA",
-          "price": 14855.0,
+          "price": 12050.0,
           "has_tax": false,
-          "delta_vs_benchmark_pct": 6.5,
+          "delta_vs_benchmark_pct": 3.4,
           "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d28161675.html",
           "is_exact": true
         },
         {
           "vendor": "Booking.com",
           "category": "Major OTA",
-          "price": 14936.0,
+          "price": 12116.0,
           "has_tax": false,
-          "delta_vs_benchmark_pct": 7.0,
-          "url": "https://www.booking.com/searchresults.zh-cn.html?ss=Mandarin%20Oriental%20Qianmen%2C%20Beijing&checkin=2027-01-03&checkout=2027-01-04&group_adults=2&no_rooms=1&selected_currency=CNY",
+          "delta_vs_benchmark_pct": 3.9,
+          "url": "https://www.booking.com/searchresults.zh-cn.html?ss=Mandarin%20Oriental%20Qianmen%2C%20Beijing&checkin=2027-01-04&checkout=2027-01-05&group_adults=2&no_rooms=1&selected_currency=CNY",
+          "is_exact": false
+        }
+      ]
+    },
+    {
+      "hotel_zh": "北京东直门智选假日酒店",
+      "hotel_en": "Holiday Inn Express Beijing Dongzhimen by IHG",
+      "hotel_key": "g294212-d1985101",
+      "tier": "Midscale",
+      "lead_days": 7,
+      "checkin": "2027-01-04",
+      "checkout": "2027-01-05",
+      "benchmark_price": 583.0,
+      "lowest_vendor": "Booking.com",
+      "lowest_category": "Major OTA",
+      "lowest_price": 554.0,
+      "highest_price": 657.0,
+      "spread_pct": 15.68,
+      "undercut_pct": 4.97,
+      "parity_flag": "minor_variance",
+      "offers": [
+        {
+          "vendor": "Booking.com",
+          "category": "Major OTA",
+          "price": 554.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": -5.0,
+          "url": "https://www.booking.com/searchresults.zh-cn.html?ss=Holiday%20Inn%20Express%20Beijing%20Dongzhimen%20by%20IHG&checkin=2027-01-04&checkout=2027-01-05&group_adults=2&no_rooms=1&selected_currency=CNY",
+          "is_exact": false
+        },
+        {
+          "vendor": "Expedia.com",
+          "category": "Major OTA",
+          "price": 583.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 0.0,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d1985101.html",
+          "is_exact": true
+        },
+        {
+          "vendor": "Hotels.com",
+          "category": "Major OTA",
+          "price": 583.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 0.0,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d1985101.html",
+          "is_exact": true
+        },
+        {
+          "vendor": "Trip.com",
+          "category": "Major OTA",
+          "price": 583.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 0.0,
+          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2027-01-04&checkout=2027-01-05&keyword=Holiday%20Inn%20Express%20Beijing%20Dongzhimen%20by%20IHG&curr=CNY",
+          "is_exact": false
+        },
+        {
+          "vendor": "IHG",
+          "category": "Official / Direct",
+          "price": 583.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 0.0,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d1985101.html",
+          "is_exact": true
+        },
+        {
+          "vendor": "Agoda.com",
+          "category": "Major OTA",
+          "price": 584.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 0.2,
+          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2027-01-04&checkOut=2027-01-05&rooms=1&adults=2&textToSearch=Holiday%20Inn%20Express%20Beijing%20Dongzhimen%20by%20IHG&currencyCode=CNY",
+          "is_exact": false
+        },
+        {
+          "vendor": "StayForLong",
+          "category": "Wholesaler / Meta",
+          "price": 593.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 1.7,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d1985101.html",
+          "is_exact": true
+        },
+        {
+          "vendor": "Prestigia.com",
+          "category": "Wholesaler / Meta",
+          "price": 657.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 12.7,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d1985101.html",
+          "is_exact": true
+        }
+      ]
+    },
+    {
+      "hotel_zh": "全季酒店(北京首都机场新国展店)",
+      "hotel_en": "JI Hotel Beijing Capital Airport",
+      "hotel_key": "g294212-d12279388",
+      "tier": "Midscale",
+      "lead_days": 7,
+      "checkin": "2027-01-04",
+      "checkout": "2027-01-05",
+      "benchmark_price": 331.0,
+      "lowest_vendor": "ZenHotels.com",
+      "lowest_category": "Major OTA",
+      "lowest_price": 322.0,
+      "highest_price": 370.0,
+      "spread_pct": 12.97,
+      "undercut_pct": 2.72,
+      "parity_flag": "minor_variance",
+      "offers": [
+        {
+          "vendor": "ZenHotels.com",
+          "category": "Major OTA",
+          "price": 322.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": -2.7,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d12279388.html",
+          "is_exact": true
+        },
+        {
+          "vendor": "Agoda.com",
+          "category": "Major OTA",
+          "price": 330.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": -0.3,
+          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2027-01-04&checkOut=2027-01-05&rooms=1&adults=2&textToSearch=JI%20Hotel%20Beijing%20Capital%20Airport&currencyCode=CNY",
+          "is_exact": false
+        },
+        {
+          "vendor": "Trip.com",
+          "category": "Major OTA",
+          "price": 332.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 0.3,
+          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2027-01-04&checkout=2027-01-05&keyword=JI%20Hotel%20Beijing%20Capital%20Airport&curr=CNY",
+          "is_exact": false
+        },
+        {
+          "vendor": "Booking.com",
+          "category": "Major OTA",
+          "price": 370.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 11.8,
+          "url": "https://www.booking.com/searchresults.zh-cn.html?ss=JI%20Hotel%20Beijing%20Capital%20Airport&checkin=2027-01-04&checkout=2027-01-05&group_adults=2&no_rooms=1&selected_currency=CNY",
           "is_exact": false
         }
       ]
@@ -1044,15 +1987,15 @@
       "hotel_key": "g294212-d21149413",
       "tier": "Upscale",
       "lead_days": 7,
-      "checkin": "2027-01-03",
-      "checkout": "2027-01-04",
-      "benchmark_price": 584.0,
+      "checkin": "2027-01-04",
+      "checkout": "2027-01-05",
+      "benchmark_price": 583.0,
       "lowest_vendor": "Trip.com",
       "lowest_category": "Major OTA",
       "lowest_price": 583.0,
       "highest_price": 640.0,
       "spread_pct": 8.91,
-      "undercut_pct": 0.09,
+      "undercut_pct": 0.0,
       "parity_flag": "in_parity",
       "offers": [
         {
@@ -1060,25 +2003,25 @@
           "category": "Major OTA",
           "price": 583.0,
           "has_tax": false,
-          "delta_vs_benchmark_pct": -0.1,
-          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2027-01-03&checkout=2027-01-04&keyword=Hilton%20Beijing%20Tongzhou&curr=CNY",
+          "delta_vs_benchmark_pct": 0.0,
+          "url": "https://www.trip.com/hotels/list?city=1&cityName=Beijing&checkin=2027-01-04&checkout=2027-01-05&keyword=Hilton%20Beijing%20Tongzhou&curr=CNY",
           "is_exact": false
+        },
+        {
+          "vendor": "Expedia.com",
+          "category": "Major OTA",
+          "price": 583.0,
+          "has_tax": false,
+          "delta_vs_benchmark_pct": 0.0,
+          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d21149413.html",
+          "is_exact": true
         },
         {
           "vendor": "Hotels.com",
           "category": "Major OTA",
           "price": 583.0,
           "has_tax": false,
-          "delta_vs_benchmark_pct": -0.1,
-          "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d21149413.html",
-          "is_exact": true
-        },
-        {
-          "vendor": "Expedia.com",
-          "category": "Major OTA",
-          "price": 584.0,
-          "has_tax": false,
-          "delta_vs_benchmark_pct": 0.1,
+          "delta_vs_benchmark_pct": 0.0,
           "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d21149413.html",
           "is_exact": true
         },
@@ -1087,16 +2030,16 @@
           "category": "Major OTA",
           "price": 584.0,
           "has_tax": false,
-          "delta_vs_benchmark_pct": 0.1,
-          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2027-01-03&checkOut=2027-01-04&rooms=1&adults=2&textToSearch=Hilton%20Beijing%20Tongzhou&currencyCode=CNY",
+          "delta_vs_benchmark_pct": 0.2,
+          "url": "https://www.agoda.com/zh-cn/search?city=16440&checkIn=2027-01-04&checkOut=2027-01-05&rooms=1&adults=2&textToSearch=Hilton%20Beijing%20Tongzhou&currencyCode=CNY",
           "is_exact": false
         },
         {
           "vendor": "StayForLong",
           "category": "Wholesaler / Meta",
-          "price": 600.0,
+          "price": 599.0,
           "has_tax": false,
-          "delta_vs_benchmark_pct": 2.8,
+          "delta_vs_benchmark_pct": 2.7,
           "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d21149413.html",
           "is_exact": true
         },
@@ -1105,7 +2048,7 @@
           "category": "Wholesaler / Meta",
           "price": 640.0,
           "has_tax": false,
-          "delta_vs_benchmark_pct": 9.7,
+          "delta_vs_benchmark_pct": 9.8,
           "url": "https://www.tripadvisor.com/Hotel_Review-g294212-d21149413.html",
           "is_exact": true
         }
@@ -1115,13 +2058,13 @@
   "domestic_audit": [],
   "research_brief": {
     "title": "Cross-Channel Rate Parity & Wholesaler Leakage in Beijing's International Hotel Market",
-    "subtitle": "Empirical Evidence from an Automated Longitudinal Panel (2026-12-24 to 2026-12-27)",
+    "subtitle": "Empirical Evidence from an Automated Longitudinal Panel (2026-12-24 to 2026-12-28)",
     "author": "Yukun Zhang (Yannick) · BSc in Hospitality Management, Beijing Hospitality Institute",
-    "abstract": "This brief examines multi-channel rate parity across 6 STR-stratified Beijing hotels (460 channel-rate observations across 4 sampling day(s), evaluated at T+1 and T+7 lead times). Using Major OTA median rates as the parity benchmark, average lowest-rate undercut reaches 11.9%, with 81.2% of property-date observations exhibiting severe leakage (>5% below benchmark).",
+    "abstract": "This brief examines multi-channel rate parity across 12 STR-stratified Beijing hotels (622 channel-rate observations across 5 sampling day(s), evaluated at T+1 and T+7 lead times). Using Major OTA median rates as the parity benchmark, average lowest-rate undercut reaches 11.5%, with 81.7% of property-date observations exhibiting severe leakage (>5% below benchmark).",
     "findings": [
-      "Leading lowest-rate channel: Trip.com captured 37.5% of all lowest-rate wins across the observed panel.",
-      "Wholesaler/Meta-leakage share: Secondary wholesalers and meta channels accounted for 27.1% of lowest-rate occurrences.",
-      "Highest price dispersion segment: Boutique exhibited the widest average high-low spread (28.2%).",
+      "Leading lowest-rate channel: Trip.com captured 32.4% of all lowest-rate wins across the observed panel.",
+      "Wholesaler/Meta-leakage share: Secondary wholesalers and meta channels accounted for 23.9% of lowest-rate occurrences.",
+      "Highest price dispersion segment: Boutique exhibited the widest average high-low spread (29.4%).",
       "Lead-time divergence: Comparing T+1 (last-minute) against T+7 (advance purchase) reveals heterogeneous yield protection versus wholesale leakage across hotel tiers."
     ],
     "implications": [
