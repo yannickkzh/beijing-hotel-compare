@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T03:51:09+08:00",
+  "generated_at": "2026-12-28T03:54:23+08:00",
   "kpis": {
     "observations": 1368,
     "sample_days": 5,
@@ -9673,6 +9673,45 @@
       "xotelo_apparent_disparity_pct": "9.1",
       "fence_gap_pct": "0.0",
       "notes": "三平台含税终价完全一致(税前945+税费157=16.6%)"
+    },
+    {
+      "audit_date": "2026-12-28",
+      "hotel_name": "北京东方君悦大酒店",
+      "segment": "Upper Upscale",
+      "checkin": "2027-01-04",
+      "room_policy_match": "城景大床31㎡/无早/1月3日前免费取消",
+      "ctrip_cn_tax_incl_cny": "1656",
+      "trip_com_est_tax_incl_cny": "1656",
+      "booking_est_tax_incl_cny": "1656",
+      "xotelo_apparent_disparity_pct": "9.1",
+      "fence_gap_pct": "0.0",
+      "notes": "三平台含税终价完全一致(税前1420+税费236=16.6%)"
+    },
+    {
+      "audit_date": "2026-12-28",
+      "hotel_name": "北京怡亨酒店",
+      "segment": "Boutique",
+      "checkin": "2027-01-04",
+      "room_policy_match": "豪华大床35㎡/无早/1月3日前免费取消",
+      "ctrip_cn_tax_incl_cny": "1207",
+      "trip_com_est_tax_incl_cny": "1207",
+      "booking_est_tax_incl_cny": "1214",
+      "xotelo_apparent_disparity_pct": "12.3",
+      "fence_gap_pct": "0.6",
+      "notes": "携程与Trip.com完全一致(税前1139+税费68=6%);Booking含税1214"
+    },
+    {
+      "audit_date": "2026-12-28",
+      "hotel_name": "北京三里屯工体北路亚朵酒店",
+      "segment": "Upscale",
+      "checkin": "2027-01-04",
+      "room_policy_match": "雅致大床18㎡无窗/无早/1月4日免费取消",
+      "ctrip_cn_tax_incl_cny": "524",
+      "trip_com_est_tax_incl_cny": "518",
+      "booking_est_tax_incl_cny": "495",
+      "xotelo_apparent_disparity_pct": "7.9",
+      "fence_gap_pct": "5.5",
+      "notes": "携程524/Trip.com 518(税6%)/Booking含Genius预览价495"
     }
   ],
   "research_brief": {
