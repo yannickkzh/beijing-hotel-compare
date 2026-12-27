@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T03:23:20+08:00",
+  "generated_at": "2026-12-28T03:51:09+08:00",
   "kpis": {
     "observations": 1368,
     "sample_days": 5,
@@ -9634,7 +9634,47 @@
       ]
     }
   ],
-  "domestic_audit": [],
+  "domestic_audit": [
+    {
+      "audit_date": "2026-12-28",
+      "hotel_name": "北京前门文华东方酒店",
+      "segment": "Luxury",
+      "checkin": "2027-01-04",
+      "room_policy_match": "豪华庭院/含双早/1月1日前免费取消",
+      "ctrip_cn_tax_incl_cny": "12773",
+      "trip_com_est_tax_incl_cny": "12773",
+      "booking_est_tax_incl_cny": "12773",
+      "xotelo_apparent_disparity_pct": "7.9",
+      "fence_gap_pct": "0.0",
+      "notes": "三平台含税终价完全一致(税前10955+税费1818=16.6%)"
+    },
+    {
+      "audit_date": "2026-12-28",
+      "hotel_name": "北京王府半岛酒店",
+      "segment": "Luxury",
+      "checkin": "2027-01-04",
+      "room_policy_match": "豪华套间大床/无早/1月1日前免费取消",
+      "ctrip_cn_tax_incl_cny": "2724",
+      "trip_com_est_tax_incl_cny": "2724",
+      "booking_est_tax_incl_cny": "2833",
+      "xotelo_apparent_disparity_pct": "11.3",
+      "fence_gap_pct": "4.0",
+      "notes": "携程与Trip.com完全一致;Booking为到店付Genius预览价(税前2430+税费403)"
+    },
+    {
+      "audit_date": "2026-12-28",
+      "hotel_name": "北京新国贸饭店 (JEN)",
+      "segment": "Upper Upscale",
+      "checkin": "2027-01-04",
+      "room_policy_match": "豪华房40㎡/无早/不可取消预付",
+      "ctrip_cn_tax_incl_cny": "1102",
+      "trip_com_est_tax_incl_cny": "1102",
+      "booking_est_tax_incl_cny": "1102",
+      "xotelo_apparent_disparity_pct": "9.1",
+      "fence_gap_pct": "0.0",
+      "notes": "三平台含税终价完全一致(税前945+税费157=16.6%)"
+    }
+  ],
   "research_brief": {
     "title": "Cross-Channel Rate Parity & Wholesaler Leakage in Beijing's Top 50 Hotel Market",
     "subtitle": "Empirical Evidence from an Automated Longitudinal Panel (2026-12-24 to 2026-12-28)",
