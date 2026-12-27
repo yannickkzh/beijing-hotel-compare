@@ -503,7 +503,7 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload</pre>
         earlyBanner.hidden = false;
         if (days < 7) {
           earlyBanner.innerHTML = LANG === "en"
-            ? `🔄 <strong>Longitudinal Collection Active (Day ${days})</strong> · 纵向面板采集运行中（第 ${days} 天）：Multi-day trend &amp; Weekday vs. Weekend comparison auto-enrich daily at 10:00 CST (UTC+8).`
+            ? `🔄 <strong>Longitudinal Collection Active (Day ${days})</strong>: Multi-day trend &amp; Weekday vs. Weekend comparison auto-enrich daily at 10:00 CST (UTC+8).`
             : `🔄 <strong>纵向面板采集运行中（第 ${days} 天 · Day ${days}）</strong>：多日趋势与工作日/周末对比将于每日 10:00 CST（UTC+8）由 GitHub Actions 自动累积丰富。`;
         } else {
           earlyBanner.innerHTML = LANG === "en"
@@ -622,7 +622,25 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload</pre>
         if (!auditRows.length) {
           fenceEl.innerHTML = `<div class="parity-banner" style="margin:6px 0 0;">⏳ <strong>Awaiting Calibration Subsample (n=6) · 待填入人工抽检数据</strong>：请在 <code>data/domestic_vs_inbound_audit.csv</code> 中填入 6 家酒店「携程国内版含税终价 vs Trip.com vs Booking.com」同房型核验数据，本模块将自动渲染表观/真实含税价差校准表。</div>`;
         } else {
-          fenceEl.innerHTML = `<div class="table-scroll" style="margin-top:8px;"><table><thead><tr><th>Date</th><th>Hotel</th><th>Policy Match</th><th>Ctrip CN (Tax-Incl.)</th><th>Trip.com Est.</th><th>Booking Est.</th><th>Xotelo Apparent %</th><th>Fence Gap %</th></tr></thead><tbody>${auditRows.map(a => `<tr><td>${esc(a.audit_date)}</td><td>${esc(a.hotel_name)}</td><td>${esc(a.room_policy_match||"")}</td><td>¥${esc(a.ctrip_cn_tax_incl_cny)}</td><td>¥${esc(a.trip_com_est_tax_incl_cny)}</td><td>¥${esc(a.booking_est_tax_incl_cny)}</td><td>${esc(a.xotelo_apparent_disparity_pct||"")}%</td><td><strong>${esc(a.fence_gap_pct)}%</strong></td></tr>`).join("")}</tbody></table></div>`;
+          const AUDIT_EN = {
+            "北京前门文华东方酒店": "Mandarin Oriental Qianmen, Beijing",
+            "北京王府半岛酒店": "The Peninsula Beijing",
+            "北京新国贸饭店 (JEN)": "JEN Beijing by Shangri-La",
+            "北京东方君悦大酒店": "Grand Hyatt Beijing",
+            "北京怡亨酒店": "Hotel Éclat Beijing",
+            "北京三里屯工体北路亚朵酒店": "Atour Hotel Beijing Sanlitun Gongti North Rd",
+            "豪华庭院/含双早/1月1日前免费取消": "Deluxe Courtyard / 2 Breakfasts / Free Cancel before Jan 1",
+            "豪华套间大床/无早/1月1日前免费取消": "Deluxe Suite King / Room Only / Free Cancel before Jan 1",
+            "豪华房40㎡/无早/不可取消预付": "Jen 40 King / Room Only / Non-refundable Prepay",
+            "城景大床31㎡/无早/1月3日前免费取消": "1 King Bed City View (31㎡) / Room Only / Free Cancel before Jan 3",
+            "豪华大床35㎡/无早/1月3日前免费取消": "Deluxe Double (35㎡) / Room Only / Free Cancel before Jan 3",
+            "雅致大床18㎡无窗/无早/1月4日免费取消": "Elegant Queen (18㎡, No Window) / Room Only / Free Cancel Jan 4"
+          };
+          const fmtAudit = s => LANG === "en" ? (AUDIT_EN[s] || s) : s;
+          const th = LANG === "en"
+            ? "<tr><th>Date</th><th>Hotel</th><th>Policy Match</th><th>Ctrip CN (Tax-Incl.)</th><th>Trip.com</th><th>Booking</th><th>Xotelo Apparent %</th><th>Fence Gap %</th></tr>"
+            : "<tr><th>日期 Date</th><th>酒店 Hotel</th><th>房型与政策 Policy Match</th><th>携程国内含税</th><th>Trip.com 含税</th><th>Booking 含税</th><th>Xotelo 税前表观%</th><th>实际围栏差%</th></tr>";
+          fenceEl.innerHTML = `<div class="table-scroll" style="margin-top:8px;"><table><thead>${th}</thead><tbody>${auditRows.map(a => `<tr><td>${esc(a.audit_date)}</td><td>${esc(fmtAudit(a.hotel_name))}</td><td>${esc(fmtAudit(a.room_policy_match||""))}</td><td>¥${esc(a.ctrip_cn_tax_incl_cny)}</td><td>¥${esc(a.trip_com_est_tax_incl_cny)}</td><td>¥${esc(a.booking_est_tax_incl_cny)}</td><td>${esc(a.xotelo_apparent_disparity_pct||"")}%</td><td><strong>${esc(a.fence_gap_pct)}%</strong></td></tr>`).join("")}</tbody></table></div>`;
         }
       }
 
