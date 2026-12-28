@@ -4,6 +4,16 @@
 
 ---
 
+## [v0.7] — 2026-12-28 · Exact Channel Allowlist & Editorial Warm Luxury Redesign (奢华暖金视觉重构 + 暗黑模式)
+- **Issue Identified (发现问题)**:
+  1. Substring channel matching (`"hotels.com" in s`) misclassified `ZenHotels.com` (169 rows) and `Radissonhotels.com` (4 rows) as `Major OTA`, and `Sofitel` (`Accor`, 4 rows) as `Wholesaler / Meta`.
+  2. Default blue-white admin aesthetic lacked luxury hospitality identity, brand anchors, tabular numeric alignment, and dark-mode ergonomics.
+- **Resolution (迭代方案)**:
+  - Replaced loose substring matching with strict exact allowlist sets in both `scripts/build_panel_summary.py` and `scripts/sample_rate_parity.py`, backfilled 177 historical CSV rows (`Wholesaler Win Share` corrected to `46.7%`, `Median Undercut` to `9.7%`).
+  - Redesigned `docs/index.html` into **Editorial Warm Gold Luxury** (`#FAF8F5` warm ivory + `#B68D4C` champagne gold + Cormorant Garamond serif + JetBrains Mono `tabular-nums`) with one-click **Dark Obsidian Mode** (`#090D16`), a **10-group clickable hotel brand logo wall**, inline vector **OTA brand icons** (`Booking.com`, `Trip.com`, `Agoda`, `Expedia`, `Hotels.com`, `TripAdvisor`, Official Direct, Wholesaler), and white-background print PDF enforcement.
+
+---
+
 ## [v0.6] — 2026-12-28 · Stage B+C Analytics, n=6 Tax Calibration & Full-Site Pure-EN / Bilingual-ZH UX
 - **Issue Identified (发现问题)**:
   1. Raw pre-tax Xotelo spreads required paired tax-inclusive verification against domestic Ctrip CN checkout totals.

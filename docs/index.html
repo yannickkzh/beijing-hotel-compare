@@ -1,113 +1,422 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Beijing Hotel Distribution & Rate Parity Observatory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <style>
     :root{
-      --bg:#f4f6fa;--card:#fff;--navy:#0b1b3a;--primary:#0066ff;--accent:#e11d48;
-      --accent-soft:#fff1f2;--text:#0f172a;--sub:#475569;--muted:#64748b;--border:#e2e8f0;
-      --green:#059669;--green-soft:#ecfdf5;--amber:#b45309;--amber-soft:#fffbeb;
-      --red:#be123c;--red-soft:#fff1f2;--purple:#6d28d9;--purple-soft:#f5f3ff;
-      --radius:12px;--shadow:0 1px 3px rgba(15,23,42,.06);
+      --bg:#FAF8F5;
+      --bg-subtle:#F3EFE8;
+      --card:#FFFFFF;
+      --card-elev:#FFFDF9;
+      --header-bg:linear-gradient(135deg,#0D1422 0%,#182238 60%,#11192B 100%);
+      --navy:#111827;
+      --primary:#9A7339;
+      --primary-hover:#7F5D2B;
+      --gold:#B68D4C;
+      --gold-bright:#D4AF6A;
+      --gold-soft:#FBF6EC;
+      --gold-border:#E6D5B8;
+      --accent:#A81D3A;
+      --accent-soft:#FDF2F4;
+      --text:#18181B;
+      --sub:#4B5563;
+      --muted:#6B7280;
+      --border:#E8E2D7;
+      --border-soft:#F1ECE3;
+      --green:#146B4E;--green-soft:#ECF7F2;
+      --amber:#9A5B13;--amber-soft:#FEF7E6;
+      --red:#A81D3A;--red-soft:#FDF0F3;
+      --blue:#1D4ED8;--blue-soft:#EFF6FF;
+      --purple:#6D28D9;--purple-soft:#F5F3FF;
+      --radius:14px;
+      --shadow:0 2px 12px rgba(17,24,39,.045);
+      --shadow-hover:0 8px 24px rgba(182,141,76,.12);
+      --font-serif:"Cormorant Garamond","Georgia","Songti SC","STSong",serif;
+      --font-sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+      --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
     }
-    *{box-sizing:border-box;margin:0;padding:0;}
-    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.55;}
-    header{background:linear-gradient(135deg,#0b1b3a 0%,#132f63 100%);color:#fff;padding:16px 20px;position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(11,27,58,.18);}
-    .header-inner{max-width:1300px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
-    .brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;}
-    .brand-pill{background:var(--accent);font-size:10px;font-weight:700;padding:2px 8px;border-radius:12px;letter-spacing:.03em;text-transform:uppercase;}
-    .header-right{display:flex;align-items:center;gap:10px;font-size:12px;color:#cbd5e1;flex-wrap:wrap;}
-    .lang-btn{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.32);border-radius:16px;padding:4px 12px;font-size:12px;font-weight:700;cursor:pointer;}
-    .lang-btn:hover{background:rgba(255,255,255,.25);}
 
-    .tabs-bar{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:60px;z-index:40;}
-    .tabs-inner{max-width:1300px;margin:0 auto;padding:0 16px;display:flex;gap:4px;overflow-x:auto;}
-    .tab-btn{border:none;background:transparent;padding:12px 16px;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;}
-    .tab-btn.active{color:var(--primary);border-bottom-color:var(--primary);}
+    [data-theme="dark"]{
+      --bg:#090D16;
+      --bg-subtle:#101624;
+      --card:#121928;
+      --card-elev:#161F33;
+      --header-bg:linear-gradient(135deg,#05080F 0%,#0E1525 60%,#070B14 100%);
+      --navy:#F4F1EA;
+      --primary:#D4AF6A;
+      --primary-hover:#E5C687;
+      --gold:#D4AF6A;
+      --gold-bright:#E8CA8C;
+      --gold-soft:rgba(212,175,106,.11);
+      --gold-border:rgba(212,175,106,.28);
+      --accent:#F43F5E;
+      --accent-soft:rgba(244,63,94,.14);
+      --text:#F3F0EA;
+      --sub:#B8B4AA;
+      --muted:#8B8982;
+      --border:rgba(212,175,106,.16);
+      --border-soft:rgba(255,255,255,.06);
+      --green:#34D399;--green-soft:rgba(16,185,129,.14);
+      --amber:#FBBF24;--amber-soft:rgba(245,158,11,.14);
+      --red:#FB7185;--red-soft:rgba(244,63,94,.14);
+      --blue:#60A5FA;--blue-soft:rgba(59,130,246,.14);
+      --purple:#A78BFA;--purple-soft:rgba(139,92,246,.14);
+      --shadow:0 4px 18px rgba(0,0,0,.35);
+      --shadow-hover:0 10px 28px rgba(212,175,106,.14);
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{
+      font-family:var(--font-sans);
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.55;
+      transition:background .22s ease,color .22s ease;
+    }
+    .num{font-family:var(--font-mono);font-variant-numeric:tabular-nums;}
+
+    /* Header */
+    header{
+      background:var(--header-bg);
+      color:#F8F5EF;
+      padding:15px 22px;
+      position:sticky;top:0;z-index:50;
+      border-bottom:1px solid rgba(212,175,106,.32);
+      box-shadow:0 4px 20px rgba(0,0,0,.22);
+    }
+    .header-inner{max-width:1320px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+    .brand{display:flex;align-items:center;gap:12px;}
+    .brand-mark{
+      width:34px;height:34px;border-radius:9px;
+      background:linear-gradient(135deg,#D4AF6A 0%,#9A7339 100%);
+      display:inline-flex;align-items:center;justify-content:center;
+      color:#0D1422;flex-shrink:0;
+      box-shadow:0 2px 10px rgba(212,175,106,.35);
+    }
+    .brand-title{
+      font-family:var(--font-serif);
+      font-size:23px;font-weight:700;letter-spacing:.01em;line-height:1.15;
+      color:#FAF7F0;
+    }
+    .brand-pill{
+      background:rgba(212,175,106,.16);
+      color:#E8CA8C;
+      border:1px solid rgba(212,175,106,.45);
+      font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;
+      letter-spacing:.06em;text-transform:uppercase;
+      display:inline-flex;align-items:center;gap:5px;
+    }
+    .live-dot{width:6px;height:6px;border-radius:50%;background:#34D399;box-shadow:0 0 8px #34D399;}
+    .header-right{display:flex;align-items:center;gap:8px;font-size:12px;color:#CBD5E1;flex-wrap:wrap;}
+    .header-sub{color:#B8B2A6;letter-spacing:.01em;margin-right:4px;}
+    .hdr-btn{
+      background:rgba(255,255,255,.08);
+      color:#F8F5EF;
+      border:1px solid rgba(212,175,106,.35);
+      border-radius:20px;
+      padding:5px 12px;font-size:12px;font-weight:600;cursor:pointer;
+      display:inline-flex;align-items:center;gap:5px;
+      transition:all .16s ease;
+    }
+    .hdr-btn:hover{background:rgba(212,175,106,.2);border-color:#E8CA8C;}
+
+    /* Tabs */
+    .tabs-bar{
+      background:var(--card);
+      border-bottom:1px solid var(--border);
+      position:sticky;top:65px;z-index:40;
+      transition:background .22s ease,border-color .22s ease;
+    }
+    .tabs-inner{max-width:1320px;margin:0 auto;padding:0 18px;display:flex;gap:6px;overflow-x:auto;}
+    .tab-btn{
+      border:none;background:transparent;
+      padding:13px 16px;font-size:13px;font-weight:600;color:var(--muted);
+      cursor:pointer;border-bottom:2.5px solid transparent;white-space:nowrap;
+      transition:color .16s ease,border-color .16s ease;
+    }
+    .tab-btn.active{color:var(--primary);border-bottom-color:var(--gold);font-weight:700;}
     .tab-btn:hover{color:var(--text);}
 
-    .wrap{max-width:1300px;margin:18px auto 32px;padding:0 16px;}
+    .wrap{max-width:1320px;margin:20px auto 38px;padding:0 18px;}
     .tab-pane{display:none;}
     .tab-pane.active{display:block;}
 
-    .kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px;}
-    .kpi-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);}
-    .kpi-label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;}
-    .kpi-val{font-size:25px;font-weight:800;color:var(--navy);margin-top:2px;line-height:1.2;}
-    .kpi-sub{font-size:11px;color:var(--green);font-weight:600;margin-top:3px;}
+    /* Hero Takeaways */
+    .hero-card{
+      background:var(--card-elev);
+      border:1px solid var(--gold-border);
+      border-top:3px solid var(--gold);
+      border-radius:var(--radius);
+      padding:18px 20px;
+      box-shadow:var(--shadow);
+      margin-bottom:16px;
+    }
+    .hero-title{
+      font-family:var(--font-serif);
+      font-size:21px;font-weight:700;color:var(--navy);
+      letter-spacing:.01em;
+    }
+    .takeaway-grid{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:12px;margin-top:12px;
+    }
+    .takeaway-item{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:11px;padding:12px 14px;
+      font-size:12.5px;color:var(--text);
+      transition:border-color .16s ease,transform .16s ease;
+    }
+    .takeaway-item:hover{border-color:var(--gold-border);transform:translateY(-1px);}
+
+    /* 10 Major Hotel Groups Clickable Logo Wall */
+    .brand-wall-card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      padding:14px 18px 16px;
+      box-shadow:var(--shadow);
+      margin-bottom:16px;
+    }
+    .brand-wall-head{
+      display:flex;justify-content:space-between;align-items:center;
+      flex-wrap:wrap;gap:8px;margin-bottom:10px;
+    }
+    .brand-wall-label{
+      font-size:11.5px;font-weight:700;letter-spacing:.08em;
+      text-transform:uppercase;color:var(--muted);
+    }
+    .brand-grid{
+      display:grid;
+      grid-template-columns:repeat(5,minmax(0,1fr));
+      gap:8px;
+    }
+    .brand-tile{
+      display:flex;align-items:center;gap:9px;
+      padding:8px 10px;
+      border-radius:10px;
+      border:1px solid var(--border);
+      background:var(--bg);
+      color:var(--text);
+      cursor:pointer;text-align:left;
+      transition:all .16s ease;
+    }
+    .brand-tile:hover{
+      border-color:var(--gold);
+      background:var(--gold-soft);
+      transform:translateY(-1px);
+      box-shadow:var(--shadow-hover);
+    }
+    .brand-tile.active{
+      border-color:var(--gold);
+      background:var(--gold-soft);
+      box-shadow:0 0 0 1.5px var(--gold);
+    }
+    .brand-svg-wrap{
+      width:30px;height:30px;border-radius:8px;
+      background:var(--card);
+      border:1px solid var(--border);
+      display:inline-flex;align-items:center;justify-content:center;
+      color:var(--gold);flex-shrink:0;
+    }
+    .brand-tile.active .brand-svg-wrap{
+      background:var(--gold);color:#0D1422;border-color:var(--gold);
+    }
+    .brand-meta{min-width:0;flex:1;}
+    .brand-name{font-size:12px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25;}
+    .brand-cnt{font-size:10.5px;color:var(--muted);font-family:var(--font-mono);}
+
+    /* KPI Cards */
+    .kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px;}
+    .kpi-card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-top:2.5px solid var(--gold);
+      border-radius:var(--radius);
+      padding:15px 17px;
+      box-shadow:var(--shadow);
+      transition:transform .16s ease,box-shadow .16s ease;
+    }
+    .kpi-card:hover{transform:translateY(-1px);box-shadow:var(--shadow-hover);}
+    .kpi-label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;}
+    .kpi-val{
+      font-family:var(--font-mono);font-variant-numeric:tabular-nums;
+      font-size:27px;font-weight:700;color:var(--navy);margin-top:4px;line-height:1.15;
+    }
+    .kpi-sub{font-size:11.5px;color:var(--green);font-weight:600;margin-top:4px;font-family:var(--font-mono);}
+    .kpi-bar{height:4px;background:var(--border-soft);border-radius:4px;margin-top:8px;overflow:hidden;}
+    .kpi-bar-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--gold),var(--gold-bright));transition:width .4s ease;}
 
     .charts-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px;}
     .charts-grid-2{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;margin-bottom:14px;}
-    .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);margin-bottom:14px;}
-    .chart-card{height:270px;display:flex;flex-direction:column;margin-bottom:0;}
-    .card-title{font-size:14px;font-weight:800;color:var(--text);margin-bottom:4px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      padding:17px 19px;
+      box-shadow:var(--shadow);
+      margin-bottom:16px;
+    }
+    .chart-card{height:282px;display:flex;flex-direction:column;margin-bottom:0;}
+    .card-title{
+      font-family:var(--font-serif);
+      font-size:18px;font-weight:700;color:var(--navy);
+      margin-bottom:4px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;
+    }
     .card-sub{font-size:12px;color:var(--muted);margin-bottom:8px;}
     .chart-box{position:relative;flex:1;min-height:0;}
 
     .controls-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:10px;}
-    .toggle-pill{display:inline-flex;align-items:center;gap:6px;background:#f1f5f9;border:1px solid var(--border);border-radius:18px;padding:5px 12px;font-size:12px;font-weight:600;cursor:pointer;}
-    .badge{display:inline-block;padding:2px 7px;border-radius:10px;font-size:11px;font-weight:700;white-space:nowrap;}
+    .toggle-pill{
+      display:inline-flex;align-items:center;gap:6px;
+      background:var(--bg-subtle);border:1px solid var(--border);
+      border-radius:20px;padding:5px 12px;font-size:12px;font-weight:600;color:var(--text);cursor:pointer;
+    }
+    .badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:700;white-space:nowrap;}
     .b-green{background:var(--green-soft);color:var(--green);}
     .b-amber{background:var(--amber-soft);color:var(--amber);}
     .b-red{background:var(--red-soft);color:var(--red);}
-    .b-blue{background:#e0f2fe;color:#0369a1;}
+    .b-blue{background:var(--gold-soft);color:var(--primary);border:1px solid var(--gold-border);}
     .b-purple{background:var(--purple-soft);color:var(--purple);}
-    .b-gray{background:#f1f5f9;color:#475569;}
+    .b-gray{background:var(--bg-subtle);color:var(--sub);}
+
+    .details-summary{
+      cursor:pointer;list-style:none;
+      display:inline-flex;align-items:center;gap:9px;
+      background:linear-gradient(135deg,#0D1422 0%,#1E2B45 100%);
+      color:#F6E7C8;
+      border:1px solid rgba(212,175,106,.45);
+      padding:10px 18px;border-radius:11px;
+      font-size:13px;font-weight:700;margin-bottom:14px;
+      box-shadow:0 4px 14px rgba(13,20,34,.18);
+      transition:all .16s ease;
+    }
+    .details-summary:hover{border-color:#E8CA8C;transform:translateY(-1px);}
+    .details-summary::-webkit-details-marker{display:none;}
 
     .table-scroll{overflow-x:auto;}
     table{width:100%;border-collapse:collapse;font-size:12.5px;}
-    th{text-align:left;padding:9px 10px;background:#f8fafc;border-bottom:1px solid var(--border);color:var(--sub);font-weight:700;white-space:nowrap;}
-    td{padding:10px;border-bottom:1px solid #f1f5f9;vertical-align:top;}
-    .offer-chip{display:inline-flex;align-items:center;gap:4px;background:#f8fafc;border:1px solid var(--border);border-radius:6px;padding:2px 7px;margin:2px 3px 2px 0;text-decoration:none;color:var(--text);font-size:11.5px;white-space:nowrap;}
-    .offer-chip:hover{border-color:var(--primary);color:var(--primary);}
-    .offer-chip.is-best{background:var(--red-soft);border-color:#fecdd3;color:var(--red);font-weight:700;}
-    .offer-chip.is-wholesaler{border-style:dashed;}
+    th{
+      text-align:left;padding:10px;
+      background:var(--bg-subtle);
+      border-bottom:1px solid var(--border);
+      color:var(--sub);font-weight:700;font-size:11.5px;
+      text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;
+    }
+    td{padding:10px;border-bottom:1px solid var(--border-soft);vertical-align:top;}
+    tbody tr:hover td{background:var(--gold-soft);}
 
-    .parity-banner{padding:10px 14px;border-radius:10px;font-size:12.5px;font-weight:600;margin:10px 0;border:1px solid var(--border);background:#f8fafc;color:var(--sub);}
-    .legend-row{display:flex;flex-wrap:wrap;gap:8px;font-size:11px;color:var(--muted);margin-top:6px;}
+    /* OTA Offer Chips with Brand Icons */
+    .offer-chip{
+      display:inline-flex;align-items:center;gap:5px;
+      background:var(--bg);
+      border:1px solid var(--border);
+      border-radius:7px;padding:3px 8px;margin:2px 4px 2px 0;
+      text-decoration:none;color:var(--text);
+      font-size:11.5px;white-space:nowrap;
+      font-family:var(--font-mono);font-variant-numeric:tabular-nums;
+      transition:all .14s ease;
+    }
+    .offer-chip:hover{border-color:var(--gold);color:var(--primary);transform:translateY(-1px);}
+    .offer-chip.is-best{background:var(--red-soft);border-color:var(--red);color:var(--red);font-weight:700;}
+    .offer-chip.is-wholesaler{border-style:dashed;}
+    .ota-ico{width:14px;height:14px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;}
+    .hotel-row-head{display:flex;align-items:center;gap:7px;}
+    .mini-brand-dot{
+      width:20px;height:20px;border-radius:6px;
+      background:var(--gold-soft);border:1px solid var(--gold-border);
+      color:var(--gold);
+      display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
+    }
+
+    .parity-banner{
+      padding:11px 15px;border-radius:11px;font-size:12.5px;font-weight:600;
+      margin:10px 0;border:1px solid var(--border);background:var(--bg-subtle);color:var(--sub);
+    }
 
     /* Tab 2 Explorer */
-    .filter-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow);margin-bottom:14px;}
+    .filter-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:15px;box-shadow:var(--shadow);margin-bottom:16px;}
     .search-row{display:grid;grid-template-columns:minmax(220px,2fr) 150px 150px 210px;gap:8px;margin-bottom:10px;}
     .filter-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) auto;gap:8px;align-items:end;}
     .search-wrap{position:relative;display:flex;align-items:center;}
     .search-icon{position:absolute;left:11px;width:15px;height:15px;color:var(--muted);pointer-events:none;}
-    input[type=text],input[type=date],select{width:100%;padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:13px;background:#fff;outline:none;}
+    input[type=text],input[type=date],select{
+      width:100%;padding:8px 10px;
+      border:1px solid var(--border);border-radius:8px;font-size:13px;
+      background:var(--bg);color:var(--text);outline:none;
+    }
+    input[type=text]:focus,input[type=date]:focus,select:focus{border-color:var(--gold);}
     #qInput{padding-left:34px;}
-    label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:3px;}
-    .btn{padding:8px 12px;border-radius:8px;border:1px solid var(--border);background:#f1f5f9;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;}
-    .btn-primary{background:var(--primary);border-color:var(--primary);color:#fff;}
+    label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:3px;text-transform:uppercase;letter-spacing:.03em;}
+    .btn{
+      padding:8px 13px;border-radius:8px;border:1px solid var(--border);
+      background:var(--bg-subtle);color:var(--text);font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;
+    }
+    .btn:hover{border-color:var(--gold);}
+    .btn-primary{background:linear-gradient(135deg,#0D1422 0%,#1E2B45 100%);border-color:var(--gold);color:#F6E7C8;}
     .explorer-grid{display:grid;grid-template-columns:minmax(320px,460px) minmax(0,1fr);gap:14px;align-items:start;}
     .list-col{display:flex;flex-direction:column;gap:9px;max-height:680px;overflow-y:auto;}
-    .h-card{background:#fff;border:1.5px solid var(--border);border-radius:var(--radius);padding:12px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;box-shadow:var(--shadow);}
-    .h-card:hover{border-color:var(--primary);}
-    .h-card.active{border-color:var(--accent);background:var(--accent-soft);}
-    .detail-sticky{position:sticky;top:116px;}
+    .h-card{
+      background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+      padding:12px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;
+      box-shadow:var(--shadow);transition:all .14s ease;
+    }
+    .h-card:hover{border-color:var(--gold);}
+    .h-card.active{border-color:var(--gold);background:var(--gold-soft);box-shadow:0 0 0 1px var(--gold);}
+    .detail-sticky{position:sticky;top:120px;}
     .ota-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px;}
-    .ota-card{border:1px solid var(--border);border-radius:10px;padding:12px;background:#f8fafc;display:flex;flex-direction:column;gap:6px;}
-    .ota-btn{display:block;text-align:center;text-decoration:none;background:var(--navy);color:#fff;padding:7px 10px;border-radius:6px;font-size:12px;font-weight:700;}
+    .ota-card{border:1px solid var(--border);border-radius:10px;padding:12px;background:var(--bg-subtle);display:flex;flex-direction:column;gap:6px;}
+    .ota-card-title{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--text);}
+    .ota-btn{
+      display:block;text-align:center;text-decoration:none;
+      background:linear-gradient(135deg,#0D1422 0%,#1C2A44 100%);
+      color:#F8F3E6;border:1px solid rgba(212,175,106,.35);
+      padding:7px 10px;border-radius:7px;font-size:12px;font-weight:700;
+    }
+    .ota-btn:hover{border-color:#E8CA8C;}
 
     /* Tab 3 Brief */
-    .brief-paper{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:28px 34px;box-shadow:var(--shadow);max-width:960px;margin:0 auto;}
-    .brief-paper h1{font-size:22px;color:var(--navy);margin-bottom:4px;}
-    .brief-paper h2{font-size:15px;color:var(--navy);margin:18px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--border);}
+    .brief-paper{
+      background:var(--card);border:1px solid var(--border);border-top:3px solid var(--gold);
+      border-radius:var(--radius);padding:30px 36px;box-shadow:var(--shadow);max-width:960px;margin:0 auto;
+    }
+    .brief-paper h1{font-family:var(--font-serif);font-size:27px;color:var(--navy);margin-bottom:4px;line-height:1.2;}
+    .brief-paper h2{font-family:var(--font-serif);font-size:19px;color:var(--navy);margin:20px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--gold-border);}
     .brief-paper p,.brief-paper li{font-size:13.5px;color:var(--text);margin-bottom:6px;}
     .brief-paper ul{padding-left:20px;}
 
-    footer{text-align:center;font-size:12px;color:var(--muted);padding:22px 16px;}
-    @media(max-width:1024px){
+    /* Modal */
+    .modal-backdrop{
+      display:none;position:fixed;inset:0;background:rgba(9,13,22,.72);
+      backdrop-filter:blur(4px);z-index:200;align-items:center;justify-content:center;padding:16px;
+    }
+    .modal-box{
+      background:var(--card);color:var(--text);border:1px solid var(--gold-border);
+      border-radius:14px;max-width:640px;width:100%;padding:22px 24px;
+      box-shadow:0 24px 60px rgba(0,0,0,.4);
+    }
+
+    footer{text-align:center;font-size:12px;color:var(--muted);padding:24px 16px;border-top:1px solid var(--border-soft);}
+    footer a{color:var(--primary);text-decoration:none;font-weight:600;}
+    footer a:hover{text-decoration:underline;}
+
+    @media(max-width:1080px){
+      .brand-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
       .kpi-grid{grid-template-columns:repeat(2,1fr);}
       .charts-grid-3,.charts-grid-2,.explorer-grid,.search-row{grid-template-columns:1fr;}
       .filter-row{grid-template-columns:repeat(2,1fr);}
       .detail-sticky{position:static;}
-      .tabs-bar{top:56px;}
+      .tabs-bar{top:60px;}
     }
     @media print{
+      html,body,[data-theme="dark"]{background:#fff!important;color:#0f172a!important;--card:#fff;--bg:#fff;--bg-subtle:#f8fafc;--text:#0f172a;--navy:#0f172a;--sub:#334155;--muted:#475569;--border:#cbd5e1;--gold-border:#cbd5e1;}
       header,.tabs-bar,.no-print,footer{display:none!important;}
-      body{background:#fff;}
       .wrap{margin:0;padding:0;max-width:none;}
       .tab-pane{display:none!important;}
       #tab-brief{display:block!important;}
@@ -119,30 +428,38 @@
   <header>
     <div class="header-inner">
       <div class="brand">
-        <span id="brandTitle">Beijing Hotel Rate Parity Observatory</span>
-        <span class="brand-pill" data-en="Live Panel" data-zh="实时面板 · Live">Live Panel</span>
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/><path d="M9 10h.01M15 10h.01M9 14h.01M15 14h.01"/></svg>
+        </span>
+        <div>
+          <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap;">
+            <span id="brandTitle" class="brand-title">Beijing Hotel Rate Parity Observatory</span>
+            <span class="brand-pill"><span class="live-dot"></span><span data-en="Live Panel" data-zh="实时面板">Live Panel</span></span>
+          </div>
+        </div>
       </div>
       <div class="header-right">
-        <span id="headerSub">Serverless Longitudinal Pipeline · Beijing Hospitality Institute</span>
-        <button id="demoBtn" class="lang-btn" type="button" onclick="document.getElementById('demoModal').style.display='flex'" data-en="60s Live Demo" data-zh="60s 本地演示 · Demo">60s Live Demo</button>
-        <button id="langBtn" class="lang-btn" type="button">EN / 中文</button>
+        <span id="headerSub" class="header-sub">Serverless Longitudinal Pipeline · Beijing Hospitality Institute</span>
+        <button id="themeBtn" class="hdr-btn" type="button" title="Toggle Light / Dark Theme">🌙 Dark</button>
+        <button id="demoBtn" class="hdr-btn" type="button" onclick="document.getElementById('demoModal').style.display='flex'" data-en="60s Live Demo" data-zh="60s 本地演示">60s Live Demo</button>
+        <button id="langBtn" class="hdr-btn" type="button">EN / 中文</button>
       </div>
     </div>
   </header>
 
-  <div id="demoModal" class="no-print" style="display:none;position:fixed;inset:0;background:rgba(11,27,58,.65);z-index:200;align-items:center;justify-content:center;padding:16px;" onclick="if(event.target===this)this.style.display='none'">
-    <div style="background:#fff;border-radius:14px;max-width:640px;width:100%;padding:22px 24px;box-shadow:0 20px 50px rgba(0,0,0,.28);">
+  <div id="demoModal" class="modal-backdrop no-print" onclick="if(event.target===this)this.style.display='none'">
+    <div class="modal-box">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <h3 style="font-size:16px;color:var(--navy);margin:0;" data-en="60s Local FastAPI Live Demo" data-zh="60 秒本地实时引擎演示 · 60s Local FastAPI Live Demo">60s Local FastAPI Live Demo</h3>
+        <h3 style="font-family:var(--font-serif);font-size:20px;color:var(--navy);margin:0;" data-en="60s Local FastAPI Live Demo" data-zh="60 秒本地实时引擎演示 · 60s Local FastAPI Live Demo">60s Local FastAPI Live Demo</h3>
         <button type="button" class="btn" onclick="document.getElementById('demoModal').style.display='none'" data-en="Close" data-zh="关闭 · Close">Close</button>
       </div>
       <p style="font-size:13px;color:var(--sub);margin-bottom:10px;" data-en="This public GitHub Pages site serves a serverless static longitudinal panel updated daily by GitHub Actions. The full interactive live-rate engine runs locally via FastAPI + SQLite + Xotelo." data-zh="本线上站点为无服务器静态纵向面板（GitHub Actions 每日自动更新）；完整的按需实时抓取引擎通过本地 FastAPI + SQLite + Xotelo 运行。This public site serves the daily longitudinal panel; run FastAPI locally for on-demand refreshes.">
         This public GitHub Pages site serves a serverless static longitudinal panel updated daily by GitHub Actions. The full interactive live-rate engine runs locally via FastAPI + SQLite + Xotelo.
       </p>
-      <div style="background:#f8fafc;border:1px dashed var(--border);border-radius:10px;padding:18px;text-align:center;color:var(--muted);font-size:12.5px;margin-bottom:12px;" data-en="Demo GIF / Video slot reserved — record a 60s walkthrough of real-time multi-OTA fetching on http://127.0.0.1:8000 and embed it here." data-zh="预留 60 秒实时引擎演示视频位（录制本地 http://127.0.0.1:8000 多渠道实时拉价过程后嵌入此处）· Demo GIF / Video slot reserved.">
+      <div style="background:var(--bg-subtle);border:1px dashed var(--gold-border);border-radius:10px;padding:18px;text-align:center;color:var(--muted);font-size:12.5px;margin-bottom:12px;" data-en="Demo GIF / Video slot reserved — record a 60s walkthrough of real-time multi-OTA fetching on http://127.0.0.1:8000 and embed it here." data-zh="预留 60 秒实时引擎演示视频位（录制本地 http://127.0.0.1:8000 多渠道实时拉价过程后嵌入此处）· Demo GIF / Video slot reserved.">
         Demo GIF / Video slot reserved — record a 60s walkthrough of real-time multi-OTA fetching on http://127.0.0.1:8000 and embed it here.
       </div>
-      <pre style="background:#0f172a;color:#e2e8f0;padding:10px 12px;border-radius:8px;font-size:12px;overflow-x:auto;margin-bottom:8px;">pip install -r requirements.txt
+      <pre style="background:#0B1120;color:#E8CA8C;padding:11px 13px;border-radius:8px;font-size:12px;font-family:var(--font-mono);overflow-x:auto;margin-bottom:8px;">pip install -r requirements.txt
 uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload</pre>
       <div style="font-size:12px;color:var(--muted);" data-en="Tip: Use GitHub Pages for static portfolio review and local FastAPI for live on-demand price refreshes." data-zh="提示：线上 GitHub Pages 用于作品集展示，本地 FastAPI 用于按需实时查价。Tip: Use GitHub Pages for portfolio review and local FastAPI for live refreshes.">Tip: Use GitHub Pages for static portfolio review and local FastAPI for live on-demand price refreshes.</div>
     </div>
@@ -159,16 +476,25 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload</pre>
   <main class="wrap">
     <!-- TAB 1: Empirical Parity Observatory -->
     <section id="tab-observatory" class="tab-pane active">
-      <div class="card" style="background:linear-gradient(135deg,#f8fafc 0%,#eff6ff 100%);border-color:#bfdbfe;margin-bottom:14px;">
-        <div class="card-title" style="color:var(--navy);font-size:15px;">
-          <span data-en="30-Second Executive Takeaways" data-zh="30 秒核心结论速览 · 30-Second Executive Takeaways">30-Second Executive Takeaways</span>
+      <div class="hero-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <span class="hero-title" data-en="30-Second Executive Takeaways" data-zh="30 秒核心结论速览 · 30-Second Executive Takeaways">30-Second Executive Takeaways</span>
           <span class="badge b-blue" data-en="Auto-Synced Summary" data-zh="动态同步摘要 · Auto-Synced">Auto-Synced Summary</span>
         </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:8px;font-size:12.5px;color:var(--text);">
-          <div style="background:#fff;border:1px solid #dbeafe;border-radius:10px;padding:10px 12px;" id="tkPipe">Loading live panel summary...</div>
-          <div style="background:#fff;border:1px solid #dbeafe;border-radius:10px;padding:10px 12px;" id="tkFind">Loading empirical findings...</div>
-          <div style="background:#fff;border:1px solid #dbeafe;border-radius:10px;padding:10px 12px;" id="tkBiz">Loading revenue management takeaway...</div>
+        <div class="takeaway-grid">
+          <div class="takeaway-item" id="tkPipe">Loading live panel summary...</div>
+          <div class="takeaway-item" id="tkFind">Loading empirical findings...</div>
+          <div class="takeaway-item" id="tkBiz">Loading revenue management takeaway...</div>
         </div>
+      </div>
+
+      <!-- 10 Major Hospitality Groups Clickable Brand Logo Wall -->
+      <div class="brand-wall-card">
+        <div class="brand-wall-head">
+          <span class="brand-wall-label" data-en="Monitored Hospitality Groups — Click Any Brand to Filter Top 50 Matrix" data-zh="监测覆盖的 10 大酒店集团 — 点击任意徽标筛选下方 Top 50 报价矩阵 · Monitored Hospitality Groups">Monitored Hospitality Groups — Click Any Brand to Filter Top 50 Matrix</span>
+          <div id="brandFilterStatus" style="display:flex;align-items:center;gap:6px;"></div>
+        </div>
+        <div class="brand-grid" id="brandWallGrid"></div>
       </div>
 
       <div class="kpi-grid">
@@ -176,25 +502,29 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload</pre>
           <div class="kpi-label" id="kObsLabel">Total Observations (N)</div>
           <div class="kpi-val" id="kObs">—</div>
           <div class="kpi-sub" id="kObsSub">Loading panel CSV...</div>
+          <div class="kpi-bar"><div class="kpi-bar-fill" id="kObsBar" style="width:100%;"></div></div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label" id="kDispLabel">Median Undercut vs. Benchmark</div>
           <div class="kpi-val" id="kDisp">—</div>
           <div class="kpi-sub" id="kDispSub">Benchmark: Major OTA Median</div>
+          <div class="kpi-bar"><div class="kpi-bar-fill" id="kDispBar" style="width:20%;"></div></div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label" id="kUnderLabel">Severe Leakage Rate (&gt;5%)</div>
           <div class="kpi-val" id="kUnder">—</div>
           <div class="kpi-sub" id="kUnderSub">Wholesaler Win Share: —</div>
+          <div class="kpi-bar"><div class="kpi-bar-fill" id="kUnderBar" style="width:80%;background:linear-gradient(90deg,var(--amber),var(--red));"></div></div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label" id="kUpdLabel">Latest Automated Run (UTC+8)</div>
-          <div class="kpi-val" id="kUpd" style="font-size:18px;padding-top:4px;">—</div>
+          <div class="kpi-val" id="kUpd" style="font-size:19px;padding-top:5px;">—</div>
           <div class="kpi-sub" id="kUpdSub">GitHub Actions Daily Cron</div>
+          <div class="kpi-bar"><div class="kpi-bar-fill" style="width:100%;background:linear-gradient(90deg,var(--green),var(--gold));"></div></div>
         </div>
       </div>
 
-      <div id="earlyPanelBanner" class="parity-banner" style="background:#eff6ff;border-color:#bfdbfe;color:#1e40af;margin-top:0;margin-bottom:12px;" hidden></div>
+      <div id="earlyPanelBanner" class="parity-banner" style="background:var(--gold-soft);border-color:var(--gold-border);color:var(--text);margin-top:0;margin-bottom:14px;" hidden></div>
 
       <div class="card" id="fenceCard">
         <div class="card-title">
@@ -204,18 +534,18 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload</pre>
         <div id="fenceBody" class="card-sub" style="margin-bottom:0;">Loading audit status...</div>
       </div>
 
-      <div class="card chart-card" style="margin-bottom:14px;">
+      <div class="card chart-card" style="margin-bottom:16px;">
         <div class="card-title" id="cTrendTitle">Daily High–Low Spread Trend (%)</div>
-        <div class="card-sub" id="cTrendSub" style="margin-bottom:6px;">High–Low Spread = (Max − Min) / Max across all channels; KPI above tracks Median Undercut vs. Major OTA median.</div>
+        <div class="card-sub" id="cTrendSub">High–Low Spread = (Max − Min) / Max across all channels; KPI above tracks Median Undercut vs. Major OTA median.</div>
         <div class="chart-box"><canvas id="trendChart"></canvas></div>
       </div>
 
       <details id="detailToggle" style="margin-bottom:14px;">
-        <summary style="cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;background:var(--primary);color:#fff;padding:9px 16px;border-radius:10px;font-size:13px;font-weight:700;margin-bottom:12px;box-shadow:0 2px 6px rgba(0,102,255,.22);">
+        <summary class="details-summary">
           <span data-en="Show Detailed Analytics & Raw Matrix (5 Charts + Top 50 Table) ▾" data-zh="展开详细图表与明细 (5 张分析图 + Top 50 矩阵) · Detailed Analytics ▾">Show Detailed Analytics &amp; Raw Matrix (5 Charts + Top 50 Table) ▾</span>
         </summary>
 
-        <div class="charts-grid-2" style="margin-top:10px;">
+        <div class="charts-grid-2" style="margin-top:6px;">
           <div class="card chart-card">
             <div class="card-title" id="cWinTitle">Lowest-Rate Win Rate by Channel</div>
             <div class="chart-box"><canvas id="winChart"></canvas></div>
@@ -241,7 +571,7 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload</pre>
           </div>
         </div>
 
-        <div class="card">
+        <div class="card" id="matrixCard">
           <div class="controls-row">
             <div>
               <div class="card-title" id="matrixTitle">Latest Verified Cross-Channel Rate Matrix</div>
@@ -253,19 +583,10 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload</pre>
             </label>
           </div>
           <div class="parity-banner" id="parityLegend"></div>
-          <div class="controls-row" style="margin-bottom:8px;">
+          <div class="controls-row" style="margin-bottom:10px;">
             <input id="matrixSearch" type="text" placeholder="Search Top 50 matrix..." style="max-width:260px;padding:6px 10px;font-size:12px;" />
-            <select id="matrixSource" style="width:auto;padding:6px 10px;font-size:12px;">
-              <option value="">All Ranking Sources</option>
-              <option value="Dual_Top">Dual Top</option>
-              <option value="TripAdvisor_Top">TripAdvisor Top</option>
-              <option value="Ctrip_Top">Ctrip Top</option>
-            </select>
-            <select id="matrixSort" style="width:auto;padding:6px 10px;font-size:12px;">
-              <option value="undercut_desc">Undercut % ↓</option>
-              <option value="lead_asc">Lead Time ↑ (T+1 First)</option>
-              <option value="price_asc">Lowest Price ↑</option>
-            </select>
+            <select id="matrixSource" style="width:auto;padding:6px 10px;font-size:12px;"></select>
+            <select id="matrixSort" style="width:auto;padding:6px 10px;font-size:12px;"></select>
           </div>
           <div class="table-scroll">
             <table>
@@ -288,7 +609,7 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload</pre>
 
     <!-- TAB 2: Beijing Market Explorer -->
     <section id="tab-explorer" class="tab-pane">
-      <div class="parity-banner" id="explorerNote" style="background:#f8fafc;border-color:#cbd5e1;color:var(--sub);margin-top:0;margin-bottom:12px;" data-en="Static Market Inventory Snapshot: 7,531 Beijing baseline properties (2,784 live-linked). Displayed prices are pre-tax baseline reference snapshots — click any OTA button on the right to check live rates." data-zh="静态市场库存快照 Static Market Inventory Snapshot：全城基准 7,531 家酒店（2,784 家绑定国际比价源）。参考价为税前静态基准，点击右侧渠道按钮可直达官网查实时价。">
+      <div class="parity-banner" id="explorerNote" style="margin-top:0;margin-bottom:14px;" data-en="Static Market Inventory Snapshot: 7,531 Beijing baseline properties (2,784 live-linked). Displayed prices are pre-tax baseline reference snapshots — click any OTA button on the right to check live rates." data-zh="静态市场库存快照 Static Market Inventory Snapshot：全城基准 7,531 家酒店（2,784 家绑定国际比价源）。参考价为税前静态基准，点击右侧渠道按钮可直达官网查实时价。">
         Static Market Inventory Snapshot: 7,531 Beijing baseline properties (2,784 live-linked). Displayed prices are pre-tax baseline reference snapshots — click any OTA button on the right to check live rates.
       </div>
       <div class="charts-grid-2">
@@ -319,7 +640,7 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload</pre>
           <div><label id="lTier">Tier Segment</label><select id="tierSel"></select></div>
           <div><label id="lRating">Guest Rating</label><select id="ratingSel"></select></div>
           <div>
-            <label for="priceRange"><span id="lPriceCap">Max Ref. Price</span>: <strong id="priceCapVal">¥2500</strong></label>
+            <label for="priceRange"><span id="lPriceCap">Max Ref. Price</span>: <strong id="priceCapVal" class="num">¥2500</strong></label>
             <input id="priceRange" type="range" min="200" max="2500" step="50" value="2500" />
           </div>
           <button id="resetBtn" class="btn" type="button" data-en="Reset" data-zh="重置 · Reset">Reset</button>
@@ -360,9 +681,99 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload</pre>
     let PANEL = null;
     let DATA = null;
     let LANG = localStorage.getItem("bhi_lang") || "en";
+    let THEME = localStorage.getItem("bhi_theme") || "light";
     let SHOW_TAX_INCL = false;
     let SELECTED_ID = null;
+    let SELECTED_GROUP = "";
     let charts = {};
+
+    /* 10 Major Hospitality Groups — Bespoke Monochrome Vector Marks */
+    const BRAND_GROUPS = [
+      {
+        id: "marriott", en: "Marriott", zh: "万豪国际 · Marriott",
+        keys: ["marriott", "ritz-carlton", "st. regis", "westin", "renaissance", "bulgari", "bvlgari", "万豪", "丽思", "瑞吉", "威斯汀", "万丽", "宝格丽"],
+        svg: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V6l5.5 8L15 6v13"/><path d="M15 6l5 13"/><path d="M2 19h20" stroke-width="1.3"/></svg>`
+      },
+      {
+        id: "mo", en: "Mandarin Oriental", zh: "文华东方 · MO",
+        keys: ["mandarin oriental", "文华东方"],
+        svg: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 19L4 10"/><path d="M12 19L7 7"/><path d="M12 19L10.5 5.5"/><path d="M12 19L13.5 5.5"/><path d="M12 19L17 7"/><path d="M12 19L20 10"/><path d="M4 10a10 10 0 0 1 16 0"/></svg>`
+      },
+      {
+        id: "hilton", en: "Hilton", zh: "希尔顿 · Hilton",
+        keys: ["hilton", "waldorf", "conrad", "希尔顿", "华尔道夫", "康莱德"],
+        svg: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M5 5v14M10 5v14M5 12h14M14 5v14M19 5v14"/></svg>`
+      },
+      {
+        id: "hyatt", en: "Hyatt", zh: "凯悦 · Hyatt",
+        keys: ["hyatt", "凯悦", "柏悦", "君悦"],
+        svg: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 5v14M18 5v14"/><path d="M6 12c3.5-2.5 8.5-2.5 12 0"/><circle cx="12" cy="7" r="1.4" fill="currentColor"/></svg>`
+      },
+      {
+        id: "ihg", en: "IHG Hotels", zh: "洲际酒店 · IHG",
+        keys: ["ihg", "intercontinental", "regent", "holiday inn", "洲际", "丽晶", "假日"],
+        svg: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9v6M11 9v6M11 12h3M14 9v6M17.5 10.5a2 2 0 1 0 0 3h-.5"/></svg>`
+      },
+      {
+        id: "shangrila", en: "Shangri-La", zh: "香格里拉 · Shangri-La",
+        keys: ["shangri-la", "kerry", "china world summit", "jen beijing", "香格里拉", "嘉里", "国贸", "新国贸"],
+        svg: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 4c3 3 3 6 0 8s-3 5 0 8"/><path d="M7 7c2.5 1.5 2.5 4 0 5.5S4.5 16 7 17.5"/><path d="M17 7c-2.5 1.5-2.5 4 0 5.5S19.5 16 17 17.5"/></svg>`
+      },
+      {
+        id: "peninsula", en: "The Peninsula", zh: "半岛酒店 · Peninsula",
+        keys: ["peninsula", "半岛"],
+        svg: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 19V6h5a4 4 0 0 1 0 8H6"/><path d="M13 19V9h4a3 3 0 0 1 0 6h-4"/><path d="M4 19h16" stroke-width="1.3"/></svg>`
+      },
+      {
+        id: "accor", en: "Accor", zh: "雅高 · Accor",
+        keys: ["accor", "sofitel", "fairmont", "pullman", "novotel", "雅高", "索菲特", "费尔蒙"],
+        svg: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18L12 5l7 13"/><path d="M8.5 13h7"/><circle cx="12" cy="17" r="1.2" fill="currentColor"/></svg>`
+      },
+      {
+        id: "hworld", en: "H World", zh: "华住集团 · H World",
+        keys: ["ji hotel", "blossom house", "hanting", "orange", "全季", "花间堂", "汉庭", "桔子", "华住"],
+        svg: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9" stroke-width="1.5"/><path d="M8.5 8v8M15.5 8v8M8.5 12h7"/></svg>`
+      },
+      {
+        id: "atour", en: "Atour", zh: "亚朵集团 · Atour",
+        keys: ["atour", "亚朵"],
+        svg: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4C8 8 6 12 6 15a6 6 0 0 0 12 0c0-3-2-7-6-11z"/><path d="M12 10v8"/></svg>`
+      }
+    ];
+
+    function detectGroup(nameEn, nameZh = "", brand = "") {
+      const s = `${nameEn || ""} ${nameZh || ""} ${brand || ""}`.toLowerCase();
+      for (const g of BRAND_GROUPS) {
+        if (g.keys.some(k => s.includes(k))) return g;
+      }
+      return null;
+    }
+
+    function otaIconSvg(vendor, category) {
+      const v = (vendor || "").toLowerCase();
+      if (v.includes("booking")) {
+        return `<span class="ota-ico" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16"><rect width="16" height="16" rx="3.5" fill="#003580"/><text x="4.2" y="12" fill="#fff" font-size="10.5" font-weight="800" font-family="Inter,sans-serif">B</text><circle cx="12.2" cy="11.2" r="1.3" fill="#00AEEF"/></svg></span>`;
+      }
+      if (v.includes("trip.com") || v.includes("ctrip")) {
+        return `<span class="ota-ico" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16"><rect width="16" height="16" rx="3.5" fill="#287DFA"/><circle cx="8" cy="8" r="4.2" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M5.5 8h5M8 4.2v7.6" stroke="#FFB400" stroke-width="1.2"/></svg></span>`;
+      }
+      if (v.includes("agoda")) {
+        return `<span class="ota-ico" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16"><circle cx="4.5" cy="5.5" r="2.1" fill="#EF4444"/><circle cx="11.5" cy="5.5" r="2.1" fill="#F59E0B"/><circle cx="8" cy="11.2" r="2.1" fill="#10B981"/><circle cx="3.8" cy="10.8" r="1.6" fill="#8B5CF6"/><circle cx="12.2" cy="10.8" r="1.6" fill="#3B82F6"/></svg></span>`;
+      }
+      if (v.includes("expedia")) {
+        return `<span class="ota-ico" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16"><rect width="16" height="16" rx="3.5" fill="#000099"/><path d="M4 11.5L11.8 4.2M7.5 4.2h4.3v4.3" stroke="#FFCC00" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></span>`;
+      }
+      if (v === "hotels.com") {
+        return `<span class="ota-ico" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16"><rect width="16" height="16" rx="3.5" fill="#D32F2F"/><text x="4.1" y="12" fill="#fff" font-size="10.5" font-weight="800" font-family="Inter,sans-serif">H</text></svg></span>`;
+      }
+      if (v.includes("tripadvisor")) {
+        return `<span class="ota-ico" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16"><rect width="16" height="16" rx="3.5" fill="#00AF87"/><circle cx="5.6" cy="8.4" r="2.2" fill="#fff"/><circle cx="10.4" cy="8.4" r="2.2" fill="#fff"/><circle cx="5.6" cy="8.4" r="1" fill="#000"/><circle cx="10.4" cy="8.4" r="1" fill="#000"/></svg></span>`;
+      }
+      if (category === "Official / Direct") {
+        return `<span class="ota-ico" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16"><rect width="16" height="16" rx="3.5" fill="#146B4E"/><path d="M4.5 8.2l2.3 2.3 4.7-5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
+      }
+      return `<span class="ota-ico" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16"><rect width="16" height="16" rx="3.5" fill="#B68D4C"/><path d="M8 4.2v4.6M8 11.4v.6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>`;
+    }
 
     const DIST_EN = {
       "东城区":"Dongcheng","西城区":"Xicheng","朝阳区":"Chaoyang","海淀区":"Haidian",
@@ -493,6 +904,91 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload</pre>
       return "";
     }
 
+    function chartTheme(){
+      const dark = THEME === "dark";
+      return {
+        tick: dark ? "#B8B4AA" : "#52525B",
+        grid: dark ? "rgba(212,175,106,0.10)" : "rgba(182,141,76,0.14)",
+        tooltipBg: dark ? "#05080F" : "#0D1422",
+        tooltipBorder: "#D4AF6A",
+      };
+    }
+
+    function applyTheme(reRender = true){
+      document.documentElement.setAttribute("data-theme", THEME);
+      const tb = document.getElementById("themeBtn");
+      if (tb) {
+        tb.textContent = THEME === "dark"
+          ? (LANG === "en" ? "☀️ Light" : "☀️ 浅色")
+          : (LANG === "en" ? "🌙 Dark" : "🌙 暗黑");
+      }
+      if (reRender) {
+        if (PANEL) renderPanel();
+        if (DATA) initExplorerCharts(DATA.analytics);
+      }
+    }
+
+    function renderBrandWall(){
+      const grid = document.getElementById("brandWallGrid");
+      const status = document.getElementById("brandFilterStatus");
+      if (!grid) return;
+      const matrixRows = (PANEL && PANEL.latest_matrix) || [];
+      const uniqueProps = new Map();
+      matrixRows.forEach(r => uniqueProps.set(r.hotel_key, r));
+
+      grid.innerHTML = BRAND_GROUPS.map(g => {
+        let count = 0;
+        uniqueProps.forEach(r => {
+          const hit = detectGroup(r.hotel_en, r.hotel_zh);
+          if (hit && hit.id === g.id) count++;
+        });
+        const label = LANG === "en" ? g.en : g.zh;
+        const cntTxt = LANG === "en" ? `${count} ${count === 1 ? "property" : "properties"}` : `${count} 家门店`;
+        return `
+          <button type="button" class="brand-tile ${SELECTED_GROUP === g.id ? "active" : ""}" data-gid="${g.id}">
+            <span class="brand-svg-wrap" aria-hidden="true">${g.svg}</span>
+            <span class="brand-meta">
+              <div class="brand-name">${esc(label)}</div>
+              <div class="brand-cnt">${esc(cntTxt)}</div>
+            </span>
+          </button>
+        `;
+      }).join("");
+
+      if (status) {
+        if (SELECTED_GROUP) {
+          const g = BRAND_GROUPS.find(x => x.id === SELECTED_GROUP);
+          const lbl = g ? (LANG === "en" ? g.en : g.zh) : SELECTED_GROUP;
+          status.innerHTML = `<span class="badge b-blue">${LANG === "en" ? "Filtered" : "已筛选"}: ${esc(lbl)}</span> <button type="button" class="btn" style="padding:3px 9px;font-size:11px;" id="clearGroupBtn">${LANG === "en" ? "Clear" : "清除"}</button>`;
+          document.getElementById("clearGroupBtn").onclick = () => {
+            SELECTED_GROUP = "";
+            renderBrandWall();
+            renderMatrix();
+          };
+        } else {
+          status.innerHTML = `<span style="font-size:11px;color:var(--muted);">${LANG === "en" ? "All 53 tracked properties active" : "当前显示全部 53 家监测酒店"}</span>`;
+        }
+      }
+
+      grid.querySelectorAll(".brand-tile").forEach(btn => {
+        btn.onclick = () => {
+          const gid = btn.dataset.gid;
+          SELECTED_GROUP = (SELECTED_GROUP === gid) ? "" : gid;
+          renderBrandWall();
+          renderMatrix();
+          if (SELECTED_GROUP) {
+            const dt = document.getElementById("detailToggle");
+            if (dt && !dt.open) {
+              dt.open = true;
+              setTimeout(() => Object.values(charts).forEach(c => c && c.resize()), 30);
+            }
+            const mc = document.getElementById("matrixCard");
+            if (mc) mc.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        };
+      });
+    }
+
     function updateDynamicSelects(){
       const ms = document.getElementById("matrixSource");
       if (ms) {
@@ -569,10 +1065,8 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload</pre>
       document.querySelectorAll("[data-en][data-zh]").forEach(el => {
         el.textContent = LANG === "en" ? el.getAttribute("data-en") : el.getAttribute("data-zh");
       });
-      document.querySelectorAll("[data-zh-only]").forEach(el => {
-        el.style.display = LANG === "en" ? "none" : "";
-      });
       document.getElementById("langBtn").textContent = LANG === "en" ? "EN / 中文" : "中文 / EN";
+      applyTheme(false);
       document.getElementById("brandTitle").textContent = t.brandTitle;
       document.getElementById("headerSub").textContent = t.headerSub;
       document.getElementById("tabBtn1").textContent = t.tab1;
@@ -622,6 +1116,34 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload</pre>
 
     function destroyChart(id){ if (charts[id]) { charts[id].destroy(); delete charts[id]; } }
 
+    function commonScales(ct, horizontal = false){
+      const axis = {
+        beginAtZero: true,
+        ticks: { color: ct.tick, font: { family: "JetBrains Mono, monospace", size: 10.5 } },
+        grid: { color: ct.grid, borderDash: [3, 3] },
+      };
+      const catAxis = {
+        ticks: { color: ct.tick, font: { family: "Inter, sans-serif", size: 10.5 } },
+        grid: { display: false },
+      };
+      return horizontal ? { x: axis, y: catAxis } : { x: catAxis, y: axis };
+    }
+
+    function commonPlugins(ct, showLegend = true, legendPos = "bottom"){
+      return {
+        legend: showLegend ? { position: legendPos, labels: { color: ct.tick, boxWidth: 10, padding: 10, font: { family: "Inter, sans-serif", size: 10.5 } } } : { display: false },
+        tooltip: {
+          backgroundColor: ct.tooltipBg,
+          borderColor: ct.tooltipBorder,
+          borderWidth: 1,
+          titleColor: "#F8F5EF",
+          bodyColor: "#E2DED5",
+          padding: 9,
+          cornerRadius: 8,
+        }
+      };
+    }
+
     function renderPanel(){
       if (!PANEL) return;
       const k = PANEL.kpis || {};
@@ -629,24 +1151,28 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload</pre>
       const obsNum = Number(k.observations || 0).toLocaleString();
       const hotelsNum = k.sample_hotels || 0;
       const daysNum = Number(k.sample_days || 0);
-      const medPct = Number(k.median_disparity_pct ?? k.mean_disparity_pct ?? 0).toFixed(1);
+      const medVal = Number(k.median_disparity_pct ?? k.mean_disparity_pct ?? 0);
+      const medPct = medVal.toFixed(1);
+      const leakVal = Number(k.undercut_rate_pct || 0);
       const zeroGapCount = auditRows.filter(a => parseFloat(a.fence_gap_pct) === 0).length;
+      const ct = chartTheme();
 
-      // Dynamic 30-Second Executive Takeaways (zero hardcoded numbers!)
       const tkPipe = document.getElementById("tkPipe");
       const tkFind = document.getElementById("tkFind");
       const tkBiz = document.getElementById("tkBiz");
       if (tkPipe && tkFind && tkBiz) {
         if (LANG === "en") {
-          tkPipe.innerHTML = `<strong>1. Data Pipeline</strong><br/>Automated daily tracking of <strong>${hotelsNum} Beijing benchmark hotels</strong> (Top 50 cohort) across Booking, Trip.com, Agoda &amp; wholesalers (<strong>${obsNum}</strong> observations over <strong>${daysNum}</strong> day(s)).`;
-          tkFind.innerHTML = `<strong>2. Key Finding</strong><br/>Raw pre-tax feeds show <strong>${medPct}% median undercut</strong>, yet our <strong>n=${auditRows.length} tax-inclusive audit</strong> found <strong>0.0% true gap</strong> at <strong>${zeroGapCount}</strong> flagship hotels.`;
-          tkBiz.innerHTML = `<strong>3. Business Takeaway</strong><br/>Revenue managers must normalize <strong>room type + 16.6% tax/service fee</strong> before acting on raw parity alerts.`;
+          tkPipe.innerHTML = `<strong>1. Data Pipeline</strong><br/>Automated daily tracking of <strong>${hotelsNum} Beijing benchmark hotels</strong> (Top 50 cohort) across Booking, Trip.com, Agoda &amp; wholesalers (<strong class="num">${obsNum}</strong> observations over <strong class="num">${daysNum}</strong> day(s)).`;
+          tkFind.innerHTML = `<strong>2. Key Finding</strong><br/>Raw pre-tax feeds show <strong class="num">${medPct}%</strong> median undercut, yet our <strong class="num">n=${auditRows.length}</strong> tax-inclusive audit found <strong class="num">0.0%</strong> true gap at <strong class="num">${zeroGapCount}</strong> flagship hotels.`;
+          tkBiz.innerHTML = `<strong>3. Business Takeaway</strong><br/>Revenue managers must normalize <strong>room type + <span class="num">16.6%</span> tax/service fee</strong> before acting on raw parity alerts.`;
         } else {
-          tkPipe.innerHTML = `<strong>1. 数据来源 · Data Pipeline</strong><br/>Automated daily tracking of <strong>${hotelsNum} Beijing benchmark hotels</strong> (<strong>${obsNum}</strong> observations, <strong>${daysNum}</strong> day(s)).<br/><span style="color:var(--muted);font-size:11.5px;">自动化每日采集北京 ${hotelsNum} 家标杆酒店（累计 ${obsNum} 条报价、连续 ${daysNum} 天）。</span>`;
-          tkFind.innerHTML = `<strong>2. 核心发现 · Key Finding</strong><br/>Raw pre-tax feeds show <strong>${medPct}% median undercut</strong>; our <strong>n=${auditRows.length} tax-inclusive audit</strong> found <strong>0.0% true gap</strong> at ${zeroGapCount} flagship hotels.<br/><span style="color:var(--muted);font-size:11.5px;">原始税前看似破价 ${medPct}%，拉齐含税终价后 ${zeroGapCount} 家旗舰店实为 0.0%。</span>`;
-          tkBiz.innerHTML = `<strong>3. 业务价值 · Business Takeaway</strong><br/>Normalize <strong>room type + 16.6% tax/service fee</strong> before acting on raw parity alerts.<br/><span style="color:var(--muted);font-size:11.5px;">控价前必须拉齐同房型与含税口径，避免误判。</span>`;
+          tkPipe.innerHTML = `<strong>1. 数据来源 · Data Pipeline</strong><br/>Automated daily tracking of <strong>${hotelsNum} Beijing benchmark hotels</strong> (<strong class="num">${obsNum}</strong> observations, <strong class="num">${daysNum}</strong> day(s)).<br/><span style="color:var(--muted);font-size:11.5px;">自动化每日采集北京 ${hotelsNum} 家标杆酒店（累计 ${obsNum} 条报价、连续 ${daysNum} 天）。</span>`;
+          tkFind.innerHTML = `<strong>2. 核心发现 · Key Finding</strong><br/>Raw pre-tax feeds show <strong class="num">${medPct}%</strong> median undercut; our <strong class="num">n=${auditRows.length}</strong> tax-inclusive audit found <strong class="num">0.0%</strong> true gap at ${zeroGapCount} flagship hotels.<br/><span style="color:var(--muted);font-size:11.5px;">原始税前看似破价 ${medPct}%，拉齐含税终价后 ${zeroGapCount} 家旗舰店实为 0.0%。</span>`;
+          tkBiz.innerHTML = `<strong>3. 业务价值 · Business Takeaway</strong><br/>Normalize <strong>room type + <span class="num">16.6%</span> tax/service fee</strong> before acting on raw parity alerts.<br/><span style="color:var(--muted);font-size:11.5px;">控价前必须拉齐同房型与含税口径，避免误判。</span>`;
         }
       }
+
+      renderBrandWall();
 
       document.getElementById("kObs").textContent = obsNum;
       document.getElementById("kObsSub").textContent = LANG === "en"
@@ -655,11 +1181,13 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload</pre>
       document.getElementById("kDisp").textContent = `${medPct}%`;
       document.getElementById("kDispSub").textContent = LANG === "en"
         ? `Mean ${Number(k.mean_disparity_pct || 0).toFixed(1)}% · IQR ${Number(k.iqr_pct || 0).toFixed(1)} pp · Max ${Number(k.max_undercut_pct || 0).toFixed(1)}%`
-        : `均值 ${Number(k.mean_disparity_pct || 0).toFixed(1)}% · 四分位距 IQR ${Number(k.iqr_pct || 0).toFixed(1)} pp · 极值 Max ${Number(k.max_undercut_pct || 0).toFixed(1)}%`;
-      document.getElementById("kUnder").textContent = `${Number(k.undercut_rate_pct || 0).toFixed(1)}%`;
+        : `均值 ${Number(k.mean_disparity_pct || 0).toFixed(1)}% · IQR ${Number(k.iqr_pct || 0).toFixed(1)} pp · Max ${Number(k.max_undercut_pct || 0).toFixed(1)}%`;
+      document.getElementById("kDispBar").style.width = `${Math.min(100, Math.max(8, medVal * 3.5))}%`;
+      document.getElementById("kUnder").textContent = `${leakVal.toFixed(1)}%`;
       document.getElementById("kUnderSub").textContent = LANG === "en"
         ? `Wholesaler Win Share: ${Number(k.wholesaler_win_share_pct || 0).toFixed(1)}%`
-        : `批发商最低价胜率 · Wholesaler Share: ${Number(k.wholesaler_win_share_pct || 0).toFixed(1)}%`;
+        : `批发商最低价胜率 · Wholesaler: ${Number(k.wholesaler_win_share_pct || 0).toFixed(1)}%`;
+      document.getElementById("kUnderBar").style.width = `${Math.min(100, leakVal)}%`;
       document.getElementById("kUpd").textContent = (k.latest_sampled_at || k.latest_date || "—").slice(0, 16).replace("T", " ");
       document.getElementById("kUpdSub").textContent = LANG === "en" ? "GitHub Actions Daily Cron" : "GitHub Actions 每日定时采集";
 
@@ -687,17 +1215,17 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload</pre>
           datasets: [{
             label: "Win Rate (%)",
             data: wins.map(w => w.win_rate_pct),
-            backgroundColor: wins.map(w => w.category === "Major OTA" ? "#0066ff" : (w.category === "Official / Direct" ? "#059669" : "#e11d48")),
-            borderRadius: 5,
+            backgroundColor: wins.map(w => w.category === "Major OTA" ? "#2563EB" : (w.category === "Official / Direct" ? "#146B4E" : "#B68D4C")),
+            borderRadius: 6,
           }]
         },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+        options: { responsive: true, maintainAspectRatio: false, plugins: commonPlugins(ct, false), scales: commonScales(ct) }
       });
 
-      // Daily Trend Chart (preserve null gaps instead of plotting fake zeros!)
+      // Daily Trend Chart (preserve null gaps!)
       destroyChart("trend");
       const tr = PANEL.daily_trend || [];
-      const colors = { Luxury: "#0b1b3a", "Upper Upscale": "#6d28d9", Upscale: "#0066ff", Midscale: "#059669", Boutique: "#e11d48", Overall: "#64748b" };
+      const colors = { Luxury: "#B68D4C", "Upper Upscale": "#8B5CF6", Upscale: "#2563EB", Midscale: "#146B4E", Boutique: "#E11D48", Overall: THEME === "dark" ? "#E2E8F0" : "#1E293B" };
       const seriesKeys = tr.length > 0 ? ["Overall", ...(PANEL.tiers_present || [])] : [];
       charts.trend = new Chart(document.getElementById("trendChart"), {
         type: tr.length <= 1 ? "bar" : "line",
@@ -706,13 +1234,15 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload</pre>
           datasets: seriesKeys.map(sk => ({
             label: sk,
             data: tr.map(x => (x[sk] === undefined ? null : x[sk])),
-            borderColor: colors[sk] || "#475569",
-            backgroundColor: colors[sk] || "#475569",
-            tension: 0.25,
+            borderColor: colors[sk] || "#64748B",
+            backgroundColor: colors[sk] || "#64748B",
+            borderWidth: sk === "Overall" ? 2.6 : 1.9,
+            pointRadius: sk === "Overall" ? 4 : 3,
+            tension: 0.28,
             spanGaps: false,
           }))
         },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom", labels: { boxWidth: 10, font: { size: 10 } } } }, scales: { y: { beginAtZero: true } } }
+        options: { responsive: true, maintainAspectRatio: false, plugins: commonPlugins(ct, true), scales: commonScales(ct) }
       });
 
       // Lead-Time Chart
@@ -723,11 +1253,11 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload</pre>
         data: {
           labels: lt.map(x => x.tier),
           datasets: [
-            { label: LANG === "en" ? "T+1 (Last-Minute)" : "T+1 临期 · Last-Minute", data: lt.map(x => x.t1_avg_spread_pct), backgroundColor: "#0b1b3a", borderRadius: 4 },
-            { label: LANG === "en" ? "T+7 (Advance)" : "T+7 提前一周 · Advance", data: lt.map(x => x.t7_avg_spread_pct), backgroundColor: "#0066ff", borderRadius: 4 },
+            { label: LANG === "en" ? "T+1 (Last-Minute)" : "T+1 临期 · Last-Minute", data: lt.map(x => x.t1_avg_spread_pct), backgroundColor: THEME === "dark" ? "#D4AF6A" : "#0D1422", borderRadius: 5 },
+            { label: LANG === "en" ? "T+7 (Advance)" : "T+7 提前一周 · Advance", data: lt.map(x => x.t7_avg_spread_pct), backgroundColor: "#2563EB", borderRadius: 5 },
           ]
         },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom", labels: { boxWidth: 10, font: { size: 10 } } } }, scales: { y: { beginAtZero: true } } }
+        options: { responsive: true, maintainAspectRatio: false, plugins: commonPlugins(ct, true), scales: commonScales(ct) }
       });
 
       // Top 15 Undercut Chart
@@ -742,11 +1272,11 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload</pre>
               return raw.length > (LANG === "en" ? 20 : 12) ? raw.slice(0, LANG === "en" ? 19 : 11) + "…" : raw;
             }),
             datasets: [
-              { label: "Median %", data: t15.map(x => x.median), backgroundColor: "#e11d48", borderRadius: 3 },
-              { label: "Max %", data: t15.map(x => x.max), backgroundColor: "rgba(11,27,58,0.28)", borderRadius: 3 },
+              { label: "Median %", data: t15.map(x => x.median), backgroundColor: "#A81D3A", borderRadius: 4 },
+              { label: "Max %", data: t15.map(x => x.max), backgroundColor: THEME === "dark" ? "rgba(212,175,106,0.36)" : "rgba(182,141,76,0.38)", borderRadius: 4 },
             ]
           },
-          options: { indexAxis: "y", responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom", labels: { boxWidth: 10, font: { size: 10 } } } }, scales: { x: { beginAtZero: true } } }
+          options: { indexAxis: "y", responsive: true, maintainAspectRatio: false, plugins: commonPlugins(ct, true), scales: commonScales(ct, true) }
         });
       }
 
@@ -759,11 +1289,11 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload</pre>
           data: {
             labels: rs.map(x => (GROUP_LABEL[LANG][x.group] || x.group)),
             datasets: [
-              { label: "Median %", data: rs.map(x => x.median), backgroundColor: "#0066ff", borderRadius: 4 },
-              { label: "IQR (pp)", data: rs.map(x => x.iqr), backgroundColor: "#10b981", borderRadius: 4 },
+              { label: "Median %", data: rs.map(x => x.median), backgroundColor: "#B68D4C", borderRadius: 5 },
+              { label: "IQR (pp)", data: rs.map(x => x.iqr), backgroundColor: "#146B4E", borderRadius: 5 },
             ]
           },
-          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom", labels: { boxWidth: 10, font: { size: 10 } } } }, scales: { y: { beginAtZero: true } } }
+          options: { responsive: true, maintainAspectRatio: false, plugins: commonPlugins(ct, true), scales: commonScales(ct) }
         });
       }
 
@@ -776,11 +1306,11 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload</pre>
           data: {
             labels: bs.map(x => (GROUP_LABEL[LANG][x.group] || x.group)),
             datasets: [
-              { label: "Median %", data: bs.map(x => x.median), backgroundColor: "#0b1b3a", borderRadius: 4 },
-              { label: "IQR (pp)", data: bs.map(x => x.iqr), backgroundColor: "#f59e0b", borderRadius: 4 },
+              { label: "Median %", data: bs.map(x => x.median), backgroundColor: THEME === "dark" ? "#D4AF6A" : "#0D1422", borderRadius: 5 },
+              { label: "IQR (pp)", data: bs.map(x => x.iqr), backgroundColor: "#A81D3A", borderRadius: 5 },
             ]
           },
-          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom", labels: { boxWidth: 10, font: { size: 10 } } } }, scales: { y: { beginAtZero: true } } }
+          options: { responsive: true, maintainAspectRatio: false, plugins: commonPlugins(ct, true), scales: commonScales(ct) }
         });
       }
 
@@ -802,7 +1332,13 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload</pre>
           const th = LANG === "en"
             ? "<tr><th>Date</th><th>Hotel</th><th>Policy Match</th><th>Ctrip CN (Tax-Incl.)</th><th>Trip.com</th><th>Booking</th><th>Xotelo Apparent %</th><th>Fence Gap %</th></tr>"
             : "<tr><th>日期 Date</th><th>酒店 Hotel</th><th>房型与政策 Policy Match</th><th>携程国内含税</th><th>Trip.com 含税</th><th>Booking 含税</th><th>Xotelo 税前表观%</th><th>实际围栏差%</th></tr>";
-          fenceEl.innerHTML = `<div class="table-scroll" style="margin-top:8px;"><table><thead>${th}</thead><tbody>${auditRows.map(a => `<tr><td>${esc(a.audit_date)}</td><td>${esc(fmtAudit(a.hotel_name))}</td><td>${esc(fmtAudit(a.room_policy_match||""))}</td><td>¥${esc(a.ctrip_cn_tax_incl_cny)}</td><td>¥${esc(a.trip_com_est_tax_incl_cny)}</td><td>¥${esc(a.booking_est_tax_incl_cny)}</td><td>${esc(a.xotelo_apparent_disparity_pct||"")}%</td><td><strong>${esc(a.fence_gap_pct)}%</strong></td></tr>`).join("")}</tbody></table></div>`;
+          fenceEl.innerHTML = `<div class="table-scroll" style="margin-top:8px;"><table><thead>${th}</thead><tbody>${auditRows.map(a => {
+            const g = detectGroup(AUDIT_EN[a.hotel_name] || a.hotel_name, a.hotel_name);
+            const gIco = g ? `<span class="mini-brand-dot" aria-hidden="true">${g.svg}</span>` : "";
+            const gap = parseFloat(a.fence_gap_pct || 0);
+            const gapCls = gap < 2 ? "b-green" : (gap <= 5 ? "b-amber" : "b-red");
+            return `<tr><td class="num">${esc(a.audit_date)}</td><td><div class="hotel-row-head">${gIco}<strong>${esc(fmtAudit(a.hotel_name))}</strong></div></td><td>${esc(fmtAudit(a.room_policy_match||""))}</td><td class="num">¥${Number(a.ctrip_cn_tax_incl_cny).toLocaleString()}</td><td class="num">¥${Number(a.trip_com_est_tax_incl_cny).toLocaleString()}</td><td class="num">¥${Number(a.booking_est_tax_incl_cny).toLocaleString()}</td><td class="num">${esc(a.xotelo_apparent_disparity_pct||"")}%</td><td><span class="badge ${gapCls} num">${esc(a.fence_gap_pct)}%</span></td></tr>`;
+          }).join("")}</tbody></table></div>`;
         }
       }
 
@@ -816,6 +1352,12 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload</pre>
       const mq = (document.getElementById("matrixSearch")?.value || "").trim().toLowerCase();
       const ms = document.getElementById("matrixSource")?.value || "";
       const msort = document.getElementById("matrixSort")?.value || "undercut_desc";
+      if (SELECTED_GROUP) {
+        rows = rows.filter(r => {
+          const hit = detectGroup(r.hotel_en, r.hotel_zh);
+          return hit && hit.id === SELECTED_GROUP;
+        });
+      }
       if (mq) rows = rows.filter(r => (r.hotel_zh || "").toLowerCase().includes(mq) || (r.hotel_en || "").toLowerCase().includes(mq));
       if (ms) rows = rows.filter(r => r.ranking_source === ms);
       if (msort === "undercut_desc") rows.sort((a, b) => b.undercut_pct - a.undercut_pct);
@@ -826,24 +1368,24 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload</pre>
         return;
       }
       tbody.innerHTML = rows.map(r => {
+        const g = detectGroup(r.hotel_en, r.hotel_zh);
+        const gIco = g ? `<span class="mini-brand-dot" aria-hidden="true">${g.svg}</span>` : "";
         const flagCls = r.parity_flag === "in_parity" ? "b-green" : (r.parity_flag === "minor_variance" ? "b-amber" : "b-red");
         const flagText = LANG === "en"
           ? (r.parity_flag === "in_parity" ? "In Parity" : (r.parity_flag === "minor_variance" ? `Minor (${r.undercut_pct}%)` : `Undercut -${r.undercut_pct}%`))
           : (r.parity_flag === "in_parity" ? "价格一致 · In Parity" : (r.parity_flag === "minor_variance" ? `轻度价差 · Minor (${r.undercut_pct}%)` : `严重破价 · Undercut -${r.undercut_pct}%`));
         const chips = (r.offers || []).map((o, idx) => {
           const cls = `offer-chip ${idx === 0 ? "is-best" : ""} ${o.category === "Wholesaler / Meta" ? "is-wholesaler" : ""}`;
-          return `<a class="${cls}" href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.vendor)} ${fmtPrice(o.price)} ↗</a>`;
+          return `<a class="${cls}" href="${esc(o.url)}" target="_blank" rel="noopener">${otaIconSvg(o.vendor, o.category)}<span>${esc(o.vendor)} ${fmtPrice(o.price)} ↗</span></a>`;
         }).join("");
-        const subLine = LANG === "en"
-          ? `${esc(r.tier)}`
-          : `${esc(r.hotel_zh)} · ${esc(r.tier)}`;
+        const subLine = LANG === "en" ? `${esc(r.tier)}` : `${esc(r.hotel_zh)} · ${esc(r.tier)}`;
         return `
           <tr>
-            <td><strong>${esc(r.hotel_en)}</strong><br/><span style="font-size:11px;color:var(--muted);">${subLine}</span></td>
-            <td><span class="badge b-blue">T+${r.lead_days}</span><br/><span style="font-size:11px;color:var(--muted);">${esc(r.checkin)}</span></td>
-            <td><strong>${fmtPrice(r.benchmark_price)}</strong></td>
-            <td><strong>${fmtPrice(r.lowest_price)}</strong><br/><span style="font-size:11px;color:var(--sub);">${esc(r.lowest_vendor)}</span></td>
-            <td><span class="badge ${flagCls}">${esc(flagText)}</span><br/><span style="font-size:10.5px;color:var(--muted);">Spread ${r.spread_pct}%</span></td>
+            <td><div class="hotel-row-head">${gIco}<div><strong>${esc(r.hotel_en)}</strong><br/><span style="font-size:11px;color:var(--muted);">${subLine}</span></div></div></td>
+            <td><span class="badge b-blue num">T+${r.lead_days}</span><br/><span style="font-size:11px;color:var(--muted);" class="num">${esc(r.checkin)}</span></td>
+            <td class="num"><strong>${fmtPrice(r.benchmark_price)}</strong></td>
+            <td><strong class="num">${fmtPrice(r.lowest_price)}</strong><br/><span style="font-size:11px;color:var(--sub);">${esc(r.lowest_vendor)}</span></td>
+            <td><span class="badge ${flagCls} num">${esc(flagText)}</span><br/><span style="font-size:10.5px;color:var(--muted);" class="num">Spread ${r.spread_pct}%</span></td>
             <td>${chips}</td>
           </tr>
         `;
@@ -867,7 +1409,7 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload</pre>
               <tr><td><strong>Severe Leakage / Rate Undercutting</strong></td><td>Third-party rate falling &gt;5% below benchmark, typically caused by unauthorized B2B wholesaler redistribution or OTA subsidies.</td></tr>
               <tr><td><strong>RAG Alert Threshold</strong></td><td>Industry traffic-light rule: &lt;2% In Parity (Green), 2–5% Minor Variance (Amber), &gt;5% Severe Leakage (Red).</td></tr>
               <tr><td><strong>Major OTA</strong></td><td>Primary retail online travel agencies: Booking.com, Trip.com, Agoda, Expedia, Hotels.com.</td></tr>
-              <tr><td><strong>Wholesaler / Bedbank</strong></td><td>B2B static-allotment resellers (e.g., Prestigia, StayForLong) that frequently leak discounted rates onto public metasearch.</td></tr>
+              <tr><td><strong>Wholesaler / Bedbank</strong></td><td>B2B static-allotment resellers (e.g., Prestigia, ZenHotels, StayForLong, Vio) that frequently leak discounted rates onto public metasearch.</td></tr>
               <tr><td><strong>Official / Direct Channel</strong></td><td>Brand website direct booking with lowest acquisition cost and direct loyalty capture.</td></tr>
               <tr><td><strong>Booking Lead Time (T+1 / T+7)</strong></td><td>Days between shopping date and check-in (T+1 last-minute distress vs. T+7 advance purchase).</td></tr>
               <tr><td><strong>Apparent vs. True Disparity</strong></td><td>Tax/service-fee display differences create apparent disparity; true disparity is measured only after tax-inclusive normalization.</td></tr>
@@ -885,7 +1427,7 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload</pre>
               <tr><td><strong>Severe Leakage / Rate Undercutting</strong></td><td>严重破价 / 渠道串货</td><td>第三方低价低于基准价超过 5%，通常源于批发商静态配额流出或补贴。</td></tr>
               <tr><td><strong>RAG Alert Threshold</strong></td><td>红黄绿预警阈值</td><td>酒店集团常用标准：&lt;2% 绿灯一致，2–5% 黄灯轻度价差，&gt;5% 红灯破价。</td></tr>
               <tr><td><strong>Major OTA</strong></td><td>主流在线旅行社</td><td>如 Booking.com、Trip.com、Agoda、Expedia、Hotels.com。</td></tr>
-              <tr><td><strong>Wholesaler / Bedbank</strong></td><td>批发商 / 房源转售商</td><td>如 Prestigia、StayForLong 等，常通过 B2B 合约房源产生公网破价。</td></tr>
+              <tr><td><strong>Wholesaler / Bedbank</strong></td><td>批发商 / 房源转售商</td><td>如 Prestigia、ZenHotels、StayForLong、Vio 等，常通过 B2B 合约房源产生公网破价。</td></tr>
               <tr><td><strong>Official / Direct Channel</strong></td><td>酒店官网直订渠道</td><td>佣金成本最低、能沉淀忠诚度会员的直销渠道（如品牌官网）。</td></tr>
               <tr><td><strong>Booking Lead Time (T+1 / T+7)</strong></td><td>预订提前期</td><td>从查询/预订日到实际入住日的间隔（T+1 临期 / T+7 提前一周）。</td></tr>
               <tr><td><strong>Apparent vs. True Disparity</strong></td><td>表观价差 vs 真实价差</td><td>含税/不含税展示差异会造成“表观价差”，剔除税费口径后才是真实破价。</td></tr>
@@ -901,8 +1443,9 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload</pre>
           <table>
             <thead><tr><th>Version</th><th>Key Issue Identified</th><th>Iterative Fix &amp; Outcome</th></tr></thead>
             <tbody>
+              <tr><td><strong>v0.7</strong><br/><span style="font-size:11px;color:var(--muted);">2026-12-28</span></td><td>Substring channel rule misclassified ZenHotels/Radisson; UI needed luxury hospitality visual identity and brand anchors.</td><td>Upgraded channel classifier to <strong>exact allowlist sets</strong> (fixing 177 historical rows; Wholesaler Win Share updated to 46.7%), launched <strong>Editorial Warm Gold Luxury UI</strong> with Dark Obsidian toggle, 10 clickable hotel-group logos, and OTA brand icons.</td></tr>
               <tr><td><strong>v0.6</strong><br/><span style="font-size:11px;color:var(--muted);">2026-12-28</span></td><td>Pre-tax apparent spreads needed real-world tax-inclusive validation; portfolio needed 30s readability and pure EN PDF output.</td><td>Completed <strong>n=${auditRows.length} 3-platform tax-inclusive rate fence audit</strong> (verifying 0.0% true gap at 3 flagship properties and 16.6% tax/service fee math), dynamic date deep links (34/36 exact URLs), and collapsible executive UX.</td></tr>
-              <tr><td><strong>v0.5</strong><br/><span style="font-size:11px;color:var(--muted);">2026-12-28</span></td><td>Chinese-name-first sorting buried English-indexed Beijing flagship icons.</td><td>Re-queried full inventory to finalize the <strong>Top 50 Dual-Ranking Golden Cohort</strong> (Dual 34 / TA 8 / Ctrip 8), CSV-driven sampler with random jitter and exponential backoff (100/100 cloud success).</td></tr>
+              <tr><td><strong>v0.5</strong><br/><span style="font-size:11px;color:var(--muted);">2026-12-28</span></td><td>Chinese-name-first sorting buried English-indexed Beijing flagship icons.</td><td>Re-queried full inventory to finalize the <strong>Top 50 Dual-Ranking Golden Cohort</strong> (Dual 34 / TA 8 / Ctrip 8), CSV-driven sampler with random jitter and exponential backoff.</td></tr>
               <tr><td><strong>v0.4</strong><br/><span style="font-size:11px;color:var(--muted);">2026-12-28</span></td><td>Static catalog hid daily longitudinal CSV insights.</td><td>Launched <strong>3-Tab Empirical Observatory</strong>, RAG alerts, +16.6% tax toggle, RM glossary, and printable A4 PDF brief.</td></tr>
               <tr><td><strong>v0.3</strong><br/><span style="font-size:11px;color:var(--muted);">2026-12-24</span></td><td>Free PaaS tiers enforced card/SMS walls and cold starts.</td><td>Migrated to <strong>GitHub Pages + GitHub Actions</strong> serverless longitudinal pipeline (permanent HTTP 200, daily 10:00 CST cron).</td></tr>
               <tr><td><strong>v0.2</strong><br/><span style="font-size:11px;color:var(--muted);">2026-12-24</span></td><td>Pure &lt;250m matching caused cross-brand false merges; domestic OTAs enforced login walls.</td><td>Tightened entity resolution to <strong>&lt;150m + strict bilingual brand tokens</strong>; integrated Xotelo international API (2,784 live-linked hotels) with date-isolated SQLite snapshots.</td></tr>
@@ -915,8 +1458,9 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload</pre>
           <table>
             <thead><tr><th>Version 版本</th><th>Key Issue Identified 发现的问题</th><th>Iterative Fix &amp; Outcome 迭代方案与结果</th></tr></thead>
             <tbody>
+              <tr><td><strong>v0.7</strong><br/><span style="font-size:11px;color:var(--muted);">2026-12-28</span></td><td>子串规则导致 ZenHotels/丽笙误分类；原蓝白后台风格缺少奢华酒店审美与品牌图标锚点。</td><td>全量渠道分类升级为<strong>精确白名单集合</strong>（清洗 177 行历史标签，批发商胜率修正为 46.7%）；视觉升级为<strong>奢华暖金风 + 黑曜石暗黑一键切换</strong>、10 大酒店集团可点击徽标墙与 OTA 品牌图标。</td></tr>
               <tr><td><strong>v0.6</strong><br/><span style="font-size:11px;color:var(--muted);">2026-12-28</span></td><td>税前表观价差需含税实测校准；页面图表密集且 EN 模式需纯净无中文。</td><td>完成 <strong>n=${auditRows.length} 三平台含税围栏校准</strong>（实证 3 家旗舰 0.0% 真实价差与 16.6% 税费口径）、动态日期深链接（34/36 精确 URL）、30 秒速览首页与折叠区改造。</td></tr>
-              <tr><td><strong>v0.5</strong><br/><span style="font-size:11px;color:var(--muted);">2026-12-28</span></td><td>中文名优先排序导致郊区/重复门店混入，顶流被埋没。</td><td>忽略中文名全库补捞，人工核验定稿 <strong>Top 50 双榜黄金队列</strong>（Dual 34 / TA 8 / Ctrip 8），脚本改 CSV 驱动 + 随机延迟与退避重试（云端 100/100 成功）。</td></tr>
+              <tr><td><strong>v0.5</strong><br/><span style="font-size:11px;color:var(--muted);">2026-12-28</span></td><td>中文名优先排序导致郊区/重复门店混入，顶流被埋没。</td><td>忽略中文名全库补捞，人工核验定稿 <strong>Top 50 双榜黄金队列</strong>（Dual 34 / TA 8 / Ctrip 8），脚本改 CSV 驱动 + 随机延迟与退避重试。</td></tr>
               <tr><td><strong>v0.4</strong><br/><span style="font-size:11px;color:var(--muted);">2026-12-28</span></td><td>静态目录页隐藏了最稀缺的每日真实 CSV 资产。</td><td>上线 <strong>3 Tab 实证监测看板</strong>、RAG 红黄绿预警、+16.6% 含税参考开关、双语术语对照表及可导出 A4 PDF 简报。</td></tr>
               <tr><td><strong>v0.3</strong><br/><span style="font-size:11px;color:var(--muted);">2026-12-24</span></td><td>免费云主机存在绑卡/付费/风控限制。</td><td>重构为 <strong>GitHub Pages + GitHub Actions</strong> 无服务器纵向数据管道，零冷启动永久在线。</td></tr>
               <tr><td><strong>v0.2</strong><br/><span style="font-size:11px;color:var(--muted);">2026-12-24</span></td><td>纯 &lt;250m 距离匹配导致相邻连锁品牌错配；国内 OTA 反爬墙。</td><td>升级为 <strong>&lt;150m + 严格中英品牌词硬校验</strong>（宁缺毋滥），切至 Xotelo 国际源覆盖 2,784 家门店，并按日期隔离快照。</td></tr>
@@ -928,14 +1472,14 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload</pre>
       document.getElementById("briefPaper").innerHTML = `
         <h1>${esc(rb.title)}</h1>
         <div style="font-size:13px;color:var(--muted);margin-bottom:4px;">${esc(rb.subtitle)}</div>
-        <div style="font-size:12px;color:var(--sub);margin-bottom:14px;">${esc(rb.author)} · Latest Automated Snapshot: ${esc((k.latest_sampled_at || "").slice(0, 16).replace("T", " "))} (UTC+8)</div>
-        <div class="parity-banner" style="background:#eff6ff;border-color:#bfdbfe;color:#1e3a8a;margin-bottom:14px;">
+        <div style="font-size:12px;color:var(--sub);margin-bottom:14px;">${esc(rb.author)} · Latest Automated Snapshot: <span class="num">${esc((k.latest_sampled_at || "").slice(0, 16).replace("T", " "))}</span> (UTC+8)</div>
+        <div class="parity-banner" style="background:var(--gold-soft);border-color:var(--gold-border);color:var(--text);margin-bottom:14px;">
           <strong>${isEn ? "Executive Summary:" : "Executive Summary · 核心摘要 (中文)："}</strong> ${esc(execSummary)}
         </div>
         <h2>${isEn ? "1. Abstract" : "1. Abstract · 研究摘要"}</h2>
         <p>${esc(rb.abstract)}</p>
         <h2>${isEn ? "2. Methodology & Automated ETL Pipeline" : "2. Methodology & Automated ETL Pipeline · 研究方法与自动化管道"}</h2>
-        <p>Data are collected via a serverless longitudinal pipeline executed daily at 10:00 CST (02:00 UTC) using GitHub Actions. A manually verified <strong>Beijing Top 50 Dual-Ranking Golden Cohort</strong> (34 Dual_Top, 8 TripAdvisor_Top, 8 Ctrip_Top) is queried at two booking lead times (T+1 last-minute vs. T+7 advance purchase). Baseline market inventory comprises 7,531 Beijing properties (2,784 live-linked via Xotelo/TripAdvisor), with cross-platform entity resolution constrained by Haversine distance (&lt;150 m) and strict bilingual brand-token verification. To separate pre-tax display noise from true rate leakage, we conduct a paired <strong>n=${auditRows.length} cross-border tax-inclusive calibration audit</strong> comparing identical base room types and policies across Ctrip CN, Trip.com, and Booking.com.</p>
+        <p>Data are collected via a serverless longitudinal pipeline executed daily at 10:00 CST (02:00 UTC) using GitHub Actions. A manually verified <strong>Beijing Top 50 Dual-Ranking Golden Cohort</strong> (34 Dual_Top, 8 TripAdvisor_Top, 8 Ctrip_Top) is queried at two booking lead times (T+1 last-minute vs. T+7 advance purchase). Baseline market inventory comprises 7,531 Beijing properties (2,784 live-linked via Xotelo/TripAdvisor), with cross-platform entity resolution constrained by Haversine distance (&lt;150 m) and strict bilingual brand-token verification. Channel classification enforces exact domain/vendor allowlist sets to prevent substring misattribution. To separate pre-tax display noise from true rate leakage, we conduct a paired <strong>n=${auditRows.length} cross-border tax-inclusive calibration audit</strong> comparing identical base room types and policies across Ctrip CN, Trip.com, and Booking.com.</p>
         <h2>${isEn ? "3. Key Empirical Findings" : "3. Key Empirical Findings · 核心实证发现"}</h2>
         <ul>${(rb.findings || []).map(f => `<li>${esc(f)}</li>`).join("")}</ul>
         <h2>${isEn ? "4. Managerial Implications for Revenue Managers" : "4. Managerial Implications · 收益管理启示"}</h2>
@@ -949,23 +1493,24 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload</pre>
 
     function initExplorerCharts(an){
       if (!an) return;
+      const ct = chartTheme();
       destroyChart("dist");
       charts.dist = new Chart(document.getElementById("distChart"), {
         type: "bar",
         data: {
           labels: an.district_distribution.map(x => trDistShort(x.district)),
-          datasets: [{ data: an.district_distribution.map(x => x.count), backgroundColor: "rgba(0,102,255,.82)", borderRadius: 5 }]
+          datasets: [{ data: an.district_distribution.map(x => x.count), backgroundColor: "#B68D4C", borderRadius: 6 }]
         },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+        options: { responsive: true, maintainAspectRatio: false, plugins: commonPlugins(ct, false), scales: commonScales(ct) }
       });
       destroyChart("tier");
       charts.tier = new Chart(document.getElementById("tierChart"), {
         type: "doughnut",
         data: {
           labels: an.tier_distribution.map(x => trTier(x.tier)),
-          datasets: [{ data: an.tier_distribution.map(x => x.count), backgroundColor: ["#0b1b3a", "#0066ff", "#10b981", "#f59e0b"] }]
+          datasets: [{ data: an.tier_distribution.map(x => x.count), backgroundColor: [THEME === "dark" ? "#D4AF6A" : "#0D1422", "#B68D4C", "#146B4E", "#2563EB"], borderColor: THEME === "dark" ? "#121928" : "#FFFFFF", borderWidth: 2 }]
         },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "right", labels: { boxWidth: 10, font: { size: 11 } } } } }
+        options: { responsive: true, maintainAspectRatio: false, plugins: commonPlugins(ct, true, "right") }
       });
     }
 
@@ -1016,6 +1561,8 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload</pre>
       const list = document.getElementById("listCol");
       list.innerHTML = shown.map(h => {
         const verified = hasZh(h.n) && h.n !== h.e;
+        const g = detectGroup(h.e, h.n, h.b);
+        const gIco = g ? `<span class="mini-brand-dot" aria-hidden="true">${g.svg}</span>` : "";
         const primaryName = LANG === "en" ? (h.e || h.n) : h.n;
         const subName = LANG === "en" ? "" : (h.e !== h.n ? `<div style="font-size:11px;color:var(--muted);">${esc(h.e)}</div>` : "");
         const nsTxt = trNearestStation(h.ns);
@@ -1025,18 +1572,18 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload</pre>
         return `
           <div class="h-card ${h.id === SELECTED_ID ? "active" : ""}" data-id="${h.id}">
             <div style="min-width:0;flex:1;">
-              <div style="font-size:14px;font-weight:700;word-break:break-word;">${esc(primaryName)}</div>
+              <div class="hotel-row-head">${gIco}<div style="font-size:14px;font-weight:700;word-break:break-word;">${esc(primaryName)}</div></div>
               ${subName}
-              <div style="font-size:11px;color:#0369a1;margin:3px 0;">📍 ${esc(anchor.name)} ${h.dk.toFixed(1)} km ${nsTxt ? `· 🚇 ${esc(nsTxt)}` : ""}</div>
+              <div style="font-size:11px;color:var(--primary);margin:4px 0;">📍 ${esc(anchor.name)} <span class="num">${h.dk.toFixed(1)} km</span> ${nsTxt ? `· 🚇 ${esc(nsTxt)}` : ""}</div>
               <div style="display:flex;flex-wrap:wrap;gap:4px;">
                 <span class="badge b-blue">${esc(trDistShort(h.d))}</span>
                 <span class="badge b-gray">${esc(trBrand(h.b))}</span>
-                <span class="badge b-amber">★ ${h.r.toFixed(1)}</span>
+                <span class="badge b-amber num">★ ${h.r.toFixed(1)}</span>
                 <span class="badge ${verified ? "b-green" : "b-purple"}">${badgeTxt}</span>
               </div>
             </div>
             <div style="text-align:right;min-width:74px;flex-shrink:0;">
-              <div style="font-size:18px;font-weight:800;color:var(--accent);">¥${Math.round(h.sp?.p ?? h.ep)}</div>
+              <div style="font-size:18px;font-weight:800;color:var(--accent);" class="num">¥${Math.round(h.sp?.p ?? h.ep)}</div>
               <div style="font-size:10px;color:var(--muted);font-weight:600;">${LANG === "en" ? "Ref. Pre-tax" : "税前参考"}</div>
             </div>
           </div>
@@ -1069,18 +1616,20 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload</pre>
         ta: `https://www.tripadvisor.com/Hotel_Review-${h.k}.html`
       };
       const verified = hasZh(h.n) && h.n !== h.e;
+      const g = detectGroup(h.e, h.n, h.b);
+      const gIco = g ? `<span class="brand-svg-wrap" style="width:28px;height:28px;" aria-hidden="true">${g.svg}</span>` : "";
       const primaryName = isEn ? (h.e || h.n) : h.n;
       const subName = isEn ? "" : (h.e !== h.n ? `<div style="font-size:12.5px;color:var(--muted);margin-bottom:6px;">${esc(h.e)}</div>` : "");
       const badgeTxt = isEn
         ? (verified ? "Verified Bilingual" : "Heuristic Tier")
         : (verified ? "官方核验 · Verified Bilingual" : "规则推断 · Heuristic Tier");
       document.getElementById("detailPanel").innerHTML = `
-        <h2 style="font-size:19px;">${esc(primaryName)}</h2>
+        <div class="hotel-row-head" style="margin-bottom:6px;">${gIco}<h2 style="font-family:var(--font-serif);font-size:22px;color:var(--navy);line-height:1.2;">${esc(primaryName)}</h2></div>
         ${subName}
-        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;">
+        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px;">
           <span class="badge b-blue">${esc(trDistShort(h.d))}</span>
           <span class="badge b-gray">${esc(trBrand(h.b))}</span>
-          <span class="badge b-amber">${esc(trTier(h.t))} · ★ ${h.r.toFixed(1)}</span>
+          <span class="badge b-amber num">${esc(trTier(h.t))} · ★ ${h.r.toFixed(1)}</span>
           <span class="badge ${verified ? "b-green" : "b-purple"}">${badgeTxt}</span>
         </div>
         <div class="parity-banner">
@@ -1099,15 +1648,16 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload</pre>
           `}
         </div>
         <div class="ota-grid">
-          <div class="ota-card"><strong>Booking.com</strong><div style="font-size:11px;color:var(--muted);">${isEn ? "Pre-filled Date Search" : "预填日期搜索 · Pre-filled Search"}</div><a class="ota-btn" href="${urls.booking}" target="_blank" rel="noopener">${isEn ? "Search Live Rates ↗" : "前往搜索 · Search ↗"}</a></div>
-          <div class="ota-card"><strong>${isEn ? "Trip.com" : "Trip.com（携程海外版）"}</strong><div style="font-size:11px;color:var(--muted);">${isEn ? "Pre-filled Date Search (city=1)" : "预填日期搜索 · Pre-filled Search (city=1)"}</div><a class="ota-btn" href="${urls.trip}" target="_blank" rel="noopener">${isEn ? "Search Live Rates ↗" : "前往搜索 · Search ↗"}</a></div>
-          <div class="ota-card"><strong>Agoda</strong><div style="font-size:11px;color:var(--muted);">${isEn ? "Pre-filled Date Search (city=16440)" : "预填日期搜索 · Pre-filled Search (city=16440)"}</div><a class="ota-btn" href="${urls.agoda}" target="_blank" rel="noopener">${isEn ? "Search Live Rates ↗" : "前往搜索 · Search ↗"}</a></div>
-          <div class="ota-card"><strong>${isEn ? "TripAdvisor Official Page" : "TripAdvisor 官方单店页"}</strong><div style="font-size:11px;color:var(--muted);">${isEn ? `Exact Property ID (${esc(h.k)})` : `精确单店 ID · Exact Property (${esc(h.k)})`}</div><a class="ota-btn" style="background:var(--primary);" href="${urls.ta}" target="_blank" rel="noopener">${isEn ? "Direct Property Page ↗" : "直达酒店 · Direct Page ↗"}</a></div>
+          <div class="ota-card"><div class="ota-card-title">${otaIconSvg("Booking.com","Major OTA")}<span>Booking.com</span></div><div style="font-size:11px;color:var(--muted);">${isEn ? "Pre-filled Date Search" : "预填日期搜索 · Pre-filled Search"}</div><a class="ota-btn" href="${urls.booking}" target="_blank" rel="noopener">${isEn ? "Search Live Rates ↗" : "前往搜索 · Search ↗"}</a></div>
+          <div class="ota-card"><div class="ota-card-title">${otaIconSvg("Trip.com","Major OTA")}<span>${isEn ? "Trip.com" : "Trip.com（携程海外版）"}</span></div><div style="font-size:11px;color:var(--muted);">${isEn ? "Pre-filled Date Search (city=1)" : "预填日期搜索 · Pre-filled Search (city=1)"}</div><a class="ota-btn" href="${urls.trip}" target="_blank" rel="noopener">${isEn ? "Search Live Rates ↗" : "前往搜索 · Search ↗"}</a></div>
+          <div class="ota-card"><div class="ota-card-title">${otaIconSvg("Agoda.com","Major OTA")}<span>Agoda</span></div><div style="font-size:11px;color:var(--muted);">${isEn ? "Pre-filled Date Search (city=16440)" : "预填日期搜索 · Pre-filled Search (city=16440)"}</div><a class="ota-btn" href="${urls.agoda}" target="_blank" rel="noopener">${isEn ? "Search Live Rates ↗" : "前往搜索 · Search ↗"}</a></div>
+          <div class="ota-card"><div class="ota-card-title">${otaIconSvg("TripAdvisor","Wholesaler / Meta")}<span>${isEn ? "TripAdvisor Official Page" : "TripAdvisor 官方单店页"}</span></div><div style="font-size:11px;color:var(--muted);">${isEn ? `Exact Property ID (${esc(h.k)})` : `精确单店 ID · Exact Property (${esc(h.k)})`}</div><a class="ota-btn" style="background:linear-gradient(135deg,#9A7339,#B68D4C);color:#0D1422;border-color:var(--gold);" href="${urls.ta}" target="_blank" rel="noopener">${isEn ? "Direct Property Page ↗" : "直达酒店 · Direct Page ↗"}</a></div>
         </div>
       `;
     }
 
     (async () => {
+      applyTheme(false);
       const now = new Date(Date.now() + 8 * 3600e3), tmr = new Date(now.getTime() + 86400e3);
       document.getElementById("ciInput").value = now.toISOString().slice(0, 10);
       document.getElementById("coInput").value = tmr.toISOString().slice(0, 10);
@@ -1128,6 +1678,12 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload</pre>
           if (dt.open) setTimeout(() => Object.values(charts).forEach(c => c && c.resize()), 30);
         });
       }
+
+      document.getElementById("themeBtn").onclick = () => {
+        THEME = THEME === "dark" ? "light" : "dark";
+        localStorage.setItem("bhi_theme", THEME);
+        applyTheme(true);
+      };
 
       document.getElementById("langBtn").onclick = () => {
         LANG = LANG === "en" ? "zh" : "en";
