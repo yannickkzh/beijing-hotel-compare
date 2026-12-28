@@ -26,13 +26,57 @@ OUT_JSON = ROOT_DIR / "docs" / "panel_summary.json"
 _CST = timezone(timedelta(hours=8))
 
 
+MAJOR_OTA_NAMES = {
+    "booking.com", "booking", "trip.com", "ctrip", "ctrip.com",
+    "agoda", "agoda.com", "expedia", "expedia.com", "hotels.com",
+}
+MAJOR_OTA_CODES = {
+    "bookingcom", "ctripta", "ctrip", "agoda", "expedia", "hotelscom", "hotelscom2",
+}
+
+OFFICIAL_DIRECT_NAMES = {
+    "official site", "hoteljen.com", "ihg", "ritzcarlton.com", "jw marriott",
+    "the peninsula", "bvlgari", "waldorf astoria", "fourseasons.com", "stregis.com",
+    "renaissance hotels", "shangri-la.com", "sofitel", "hilton", "westin.com",
+    "radissonhotels.com", "marriott.com", "hyatt.com", "mandarinoriental.com",
+    "rosewoodhotels.com", "accor.com", "all.accor.com", "kempinski.com", "aman.com",
+    "parkhyatt.com", "grandhyatt.com", "intercontinental.com",
+}
+OFFICIAL_DIRECT_CODES = {
+    "shangri-lahotels", "sabrehotels", "ihg", "marriott1", "marriott", "derbysoft",
+    "hiltonapac", "hilton", "accor", "rezidor", "wihp", "hyatt", "mandarinoriental",
+    "fourseasons", "rosewood", "kempinski", "peninsula",
+}
+
+WHOLESALER_META_NAMES = {
+    "stayforlong", "stayforlong.com", "prestigia", "prestigia.com",
+    "zenhotels", "zenhotels.com", "vio", "vio.com", "ticati", "ticati.com",
+    "super.com", "traveluro", "destinia", "destinia.com",
+    "tripadvisor", "tripadvisor.com", "algotels", "roomdi", "splitty", "snaptravel",
+}
+WHOLESALER_META_CODES = {
+    "stayforlong", "prestigia", "zenhotels", "vio", "ticati",
+    "super", "traveluro", "destinia", "tripadvisor", "algotels", "roomdi", "splitty",
+}
+
+_WARNED_UNKNOWN_VENDORS: set = set()
+
+
 def classify_channel(vendor_name: str, vendor_code: str = "") -> str:
-    text = f"{vendor_name} {vendor_code}".lower()
-    if any(k in text for k in ("official", "hoteljen", "mandarinoriental", "peninsula", "hyatt", "hilton", "ihg", "shangri-la", "marriott", "rosewood", "fourseasons", "bulgari", "bvlgari")):
+    """严格基于精确白名单集合分类渠道，杜绝子串误匹配（如 hotels.com 误伤 zenhotels.com / radissonhotels.com）。"""
+    vn = (vendor_name or "").strip().lower()
+    vc = (vendor_code or "").strip().lower()
+    if vn in OFFICIAL_DIRECT_NAMES or vc in OFFICIAL_DIRECT_CODES:
         return "Official / Direct"
-    if any(k in text for k in ("booking", "trip.com", "ctrip", "agoda", "expedia", "hotels.com")):
+    if vn in MAJOR_OTA_NAMES or vc in MAJOR_OTA_CODES:
         return "Major OTA"
-    return "Wholesaler / Meta"
+    if vn in WHOLESALER_META_NAMES or vc in WHOLESALER_META_CODES:
+        return "Wholesaler / Meta"
+    key = (vn, vc)
+    if key not in _WARNED_UNKNOWN_VENDORS:
+        _WARNED_UNKNOWN_VENDORS.add(key)
+        print(f"[WARN] Unknown vendor encountered -> vendor_name={vendor_name!r}, vendor_code={vendor_code!r} (classified as 'Other / Meta')")
+    return "Other / Meta"
 
 
 def _parity_badge(undercut_pct: float) -> str:
@@ -179,7 +223,8 @@ def build_summary() -> Dict[str, Any]:
                 r["_price"] = price
                 r["_sample_date"] = sampled_at[:10]
                 r["_lead"] = int(r.get("lead_days") or 1)
-                r["_cat"] = (r.get("channel_category") or "").strip() or classify_channel(
+                # 始终按最新精确白名单重算渠道分类，防止历史 CSV 中旧规则误标残留
+                r["_cat"] = classify_channel(
                     r.get("vendor_name", ""), r.get("vendor_code", "")
                 )
                 r["_ranking_source"] = (r.get("ranking_source") or "").strip() or meta.get("ranking_source", "Unclassified")
